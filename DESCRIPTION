@@ -1,0 +1,53 @@
+Package: MAGER
+Type: Package
+Title: Mensuração e Análise do Gerenciamento de Resultados
+Version: 0.1.0
+Authors@R: person("Alexsandro", "Prado",
+                  email = "alexsandro.prado@ufersa.edu.br",
+                  role = c("aut", "cre"))
+Description: Mensuração e análise do gerenciamento de resultados com dados
+    abertos da Comissão de Valores Mobiliários (CVM). Baixa e organiza as
+    Demonstrações Financeiras Padronizadas (DFP) do Portal de Dados Abertos
+    da CVM e estima os principais modelos de accruals discricionários usados
+    na literatura: Jones (1991), Jones Modificado (Dechow, Sloan e Sweeney,
+    1995), Kothari, Leone e Wasley (2005), Kang e Sivaramakrishnan (1995) por
+    variáveis instrumentais, Dechow e Dichev (2002), McNichols (2002), Paulo
+    (2007), as atividades reais anormais de Roychowdhury (2006) e o modelo de
+    provisão discricionária para créditos de liquidação duvidosa de
+    instituições financeiras (Beatty, Ke e Petroni, 2002). Inclui testes de
+    especificação e de poder dos modelos (Dechow, Sloan e Sweeney, 1995;
+    Kothari, Leone e Wasley, 2005) e um layout de planilha para estimar
+    todos os modelos a partir de dados de outras fontes.
+License: MIT + file LICENSE
+URL: https://github.com/alexsandroprado/mager
+BugReports: https://github.com/alexsandroprado/mager/issues
+Encoding: UTF-8
+Language: pt-BR
+Depends: R (>= 4.1.0)
+Imports:
+    AER,
+    dplyr (>= 1.1.0),
+    purrr,
+    readr,
+    readxl,
+    rlang,
+    sandwich,
+    stats,
+    stringr,
+    tibble,
+    tools,
+    utils,
+    withr,
+    writexl
+Suggests:
+    DBI,
+    duckdb,
+    knitr,
+    modelsummary,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    tinytable
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

@@ -1,0 +1,191 @@
+# MAGER <img src="man/figures/logo.png" align="right" height="139" alt="Logotipo do MAGER" />
+
+**Mensuração e Análise do Gerenciamento de Resultados** com dados abertos da CVM.
+
+O pacote baixa e organiza as Demonstrações Financeiras Padronizadas (DFP) do
+Portal de Dados Abertos da CVM e estima os principais modelos de accruals
+discricionários da literatura. Também traz um layout de planilha para estimar
+todos os modelos com dados de outras fontes (Economatica, Refinitiv, IF.data)
+ou para conferir e completar os dados da CVM antes da estimação.
+
+| Modelo | Função | Referência |
+|---|---|---|
+| Jones | `gr_jones()` | Jones (1991) |
+| Jones Modificado | `gr_jones_modificado()` | Dechow, Sloan e Sweeney (1995) |
+| Desempenho (ROA) | `gr_kothari()` | Kothari, Leone e Wasley (2005) |
+| Variáveis instrumentais | `gr_kang_siva()` | Kang e Sivaramakrishnan (1995) |
+| Qualidade dos accruals | `gr_dechow_dichev()`, `gr_qualidade_accruals()` | Dechow e Dichev (2002) |
+| DD com regressores de Jones | `gr_mcnichols()` | McNichols (2002) |
+| Atividades reais anormais | `gr_roychowdhury()` | Roychowdhury (2006) |
+| Accruals com controle das atividades reais | `gr_paulo()` | Paulo (2007) |
+| PCLD discricionária (bancos) | `gr_dllp()` | Beatty, Ke e Petroni (2002) |
+
+## Instalação
+
+Pelo GitHub (instala também as dependências e a vinheta de metodologia):
+
+```r
+# install.packages("remotes")
+remotes::install_github("alexsandroprado/mager", build_vignettes = TRUE)
+```
+
+A vinheta exige os pacotes `knitr` e `rmarkdown` e o pandoc, que acompanha o
+RStudio e o Positron; sem eles, use `build_vignettes = FALSE`.
+
+A partir do arquivo do pacote (`.tar.gz`), instale primeiro as dependências
+do CRAN (a instalação de um arquivo local não as instala sozinha) e depois o
+pacote:
+
+```r
+install.packages(c("AER", "dplyr", "purrr", "readr", "readxl", "rlang", "sandwich",
+                   "stringr", "tibble", "withr", "writexl"))
+install.packages("MAGER_0.1.0.tar.gz", repos = NULL, type = "source")
+```
+
+Alternativamente, `remotes::install_local("MAGER_0.1.0.tar.gz")` instala
+as dependências e o pacote de uma vez. Para gerar tabelas, instale também
+`modelsummary` (e `duckdb` e `DBI`, se quiser gravar em DuckDB).
+
+## Uso 1: dados da CVM
+
+```r
+library(MAGER)
+
+# Estudo de 2015 a 2024: 2014 serve só como t-1 e 2025 fornece o CFO de t+1
+# do McNichols e do Dechow-Dichev (os demais modelos também são estimados
+# para 2025; filtre os anos do estudo). As exceções são o Kang e
+# Sivaramakrishnan, o Paulo e os custos de produção de Roychowdhury, que
+# exigem t-2: eles começam em 2016 (para cobrir 2015, comece o painel em
+# 2013).
+painel <- cvm_painel(2014:2025)
+
+res <- gr_estimar_todos(painel)   # todos os modelos de accruals
+res                               # resumo da cobertura
+res$da                            # accruals discricionários e atividades reais anormais
+res$aq                            # qualidade dos accruals por firma
+gr_qualidade_accruals(res$da, janela = 5)  # por firma-ano, em janelas de 5 anos
+gr_tabela(res)                    # tabela com erros-padrão agrupados por firma
+gr_tabela(res, "tabela.docx")     # ou em Word, HTML, LaTeX...
+
+# Testes de especificação e de poder dos modelos (cerca de 35 minutos)
+tst <- gr_testar_modelos(painel, semente = 2026)
+tst
+gr_exportar_resultados(tst, "testes_modelos.xlsx")
+
+# Instituições financeiras: provisão discricionária para PCLD
+bancos <- cvm_painel_financeiras(2014:2025, firmas = unique(painel$firma[painel$eh_financeira]))
+dllp <- gr_dllp(bancos)
+
+# Gravar painéis e resultados num banco DuckDB (requer duckdb e DBI)
+gr_salvar_duckdb("gerenciamento.duckdb", painel = painel, resultado = res, bancos = dllp)
+```
+
+Os arquivos baixados ficam em `cvm_pasta_cache()`. Para usar outra pasta,
+defina `options(MAGER.pasta = "minha/pasta")`. A CVM continua
+atualizando os arquivos depois de publicados (entregas tardias e
+reapresentações): as DFPs dos últimos cinco anos são regravadas toda semana e
+o cadastro, todo dia. Por isso, quando um arquivo baixado tem mais de 30 dias,
+o pacote consulta a data do arquivo no site da CVM e baixa de novo só se
+houver versão mais nova; se o download falhar, a versão anterior é mantida. O
+prazo é ajustável com `options(MAGER.max_idade_dias = 60)`. Como a DFP é
+entregue em até três meses após o fim do exercício, o arquivo do ano corrente
+(e o do ano anterior, até abril) está incompleto; o pacote avisa quando esses
+anos são pedidos.
+
+## Uso 2: layout de planilha
+
+```r
+# Gera a planilha a preencher (abas instrucoes, empresas, bancos, dicionario)
+gr_layout_modelo("meus_dados.xlsx")
+
+# ... preencha no Excel uma linha por empresa e ano ...
+
+res <- gr_layout_estimar("meus_dados.xlsx", arquivo_saida = "resultados.xlsx")
+```
+
+A aba `dicionario` descreve cada coluna e indica a conta correspondente da DFP.
+Para ver um exemplo preenchido, use `gr_layout_modelo("exemplo.xlsx", exemplo = TRUE)`.
+
+Também é possível exportar os dados da CVM no formato do layout, conferir ou
+completar a planilha (por exemplo, com carteira e PCLD de bancos obtidas no
+IF.data) e então estimar:
+
+```r
+cvm_exportar_layout(2014:2025, "dados_cvm.xlsx")
+res <- gr_layout_estimar("dados_cvm.xlsx", arquivo_saida = "resultados.xlsx")
+```
+
+## Metodologia
+
+O pacote inclui um documento de metodologia (vinheta) com a fonte e o
+tratamento dos dados, os critérios de amostra, as equações de todos os
+modelos, a estratégia de estimação e inferência, resultados de referência com
+os dados da CVM, as limitações e as referências pela ABNT. O texto pode servir
+de base para a seção de procedimentos metodológicos dos trabalhos.
+
+```r
+vignette("metodologia", package = "MAGER")   # abre no navegador
+gr_metodologia()                                  # o mesmo
+gr_metodologia("metodologia.docx")                # versão editável em Word
+```
+
+## Tratamentos aplicados aos dados da CVM
+
+- Valores convertidos para reais (coluna `ESCALA_MOEDA`) e lidos com ponto decimal;
+  quando a escala declarada vem trocada (milhares marcados como unidades, ou o
+  contrário), o erro de fator 1.000 é identificado pelo comparativo do ano
+  seguinte e corrigido.
+- Linhas repetidas nos arquivos da CVM (até 20 companhias por ano entre 2018 e
+  2025) lidas uma só vez; contas com valores divergentes no mesmo documento
+  tratadas como ausentes.
+- Consolidado quando existir, individual caso contrário, com decisão única por
+  companhia e data; variações não são calculadas quando a base muda entre anos.
+- Contas das empresas extraídas pelos códigos padronizados da CVM, sem somar
+  contas-filhas (exceto o estoque de longo prazo, localizado pela descrição); nos bancos, cujos códigos variam entre instituições,
+  carteira, PCLD e lucro são localizados pela descrição da conta.
+- Uma linha por companhia e ano; exercícios que não cobrem 12 meses (pelas
+  datas da DRE, confirmadas pelo intervalo entre os balanços) têm os fluxos
+  anulados.
+- Balanço consolidado entregue zerado não tira a prioridade do individual.
+- Só companhias Categoria A (`apenas_categoria_A = TRUE`) e, nos modelos, só
+  firmas-ano com receita positiva em t e t-1 (`exigir_receita_positiva = TRUE`).
+- Instituições financeiras identificadas pelo setor ou pelo plano de contas e
+  tratadas em modelo próprio; a carteira entra bruta (a provisão em
+  conta-filha é somada de volta) e, quando só existe a líquida, a variação
+  não é calculada no ano em que a base muda.
+- Holdings agrupadas no setor operacional para formar os grupos setor-ano.
+- Defasagens só entre anos consecutivos; winsorização a 1% em cada cauda,
+  inclusive do termo 1/Ativo.
+- Exercícios encerrados fora de dezembro entram com o ano de encerramento.
+- Custos e despesas da DRE (contas 3.02, 3.04.01 e 3.04.02) mantêm o sinal
+  negativo no painel e entram nos modelos de Roychowdhury e Paulo em valor
+  absoluto. Os estoques somam o circulante e o realizável a longo prazo
+  (localizado pela descrição, pois o código mudou em 2018). Estoques,
+  intangível e despesas vazios em todos os anos de uma companhia valem zero;
+  vazios só em parte dos anos, ausentes.
+- Grupos sem graus de liberdade (ajuste exato) recebem valor ausente, e não
+  resíduo zero.
+
+Esses critérios devem constar na metodologia do trabalho.
+
+## Limitações
+
+- O modelo de Kang e Sivaramakrishnan descarta grupos com instrumentos fracos e
+  exige dados de t-2, por isso costuma cobrir uma parte menor da amostra; use-o
+  como teste de robustez.
+- A DFP não traz créditos em atraso nem baixas para prejuízo dos bancos, e
+  alguns bancos não separam a carteira de crédito no balanço padronizado
+  (Santander de 2019 a 2023 e em 2025, Pine de 2018 a 2020, Itaú em 2018,
+  Bradesco em 2020, Mercantil do Brasil em 2021) ou usam a categoria "Empréstimos e
+  Recebíveis" do IAS 39 (Banrisul, BRB, ABC Brasil, BTG Pactual e Pine até
+  2017, Banestes até 2019), que não é aproveitada. Para estudos sobre bancos,
+  prefira o IF.data do Banco Central, inserido pelo layout.
+- Na amostra de bancos convivem demonstrações em IFRS, com perda esperada
+  desde 2018 (IFRS 9), e segundo as normas do Banco Central, com perda
+  esperada só desde 2025 (Resolução CMN nº 4.966/2021); os efeitos de ano
+  não absorvem toda essa mudança.
+- A CVM divulga o imobilizado líquido; Jones (1991) usa o bruto.
+- No modelo de Paulo (2007), os accruals totais vêm da abordagem do fluxo de
+  caixa (lucro menos CFO), e não da do balanço, e o intangível substitui o
+  ativo diferido; as despesas discricionárias de Roychowdhury (2006) não
+  incluem pesquisa e desenvolvimento nem propaganda, que a DFP não separa.
