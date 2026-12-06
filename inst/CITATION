@@ -1,0 +1,26 @@
+# Data de acesso no formato da ABNT NBR 6023:2018 (ex.: 6 dez. 2026)
+meses <- c("jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.",
+           "out.", "nov.", "dez.")
+hoje <- Sys.Date()
+acesso <- paste(as.integer(format(hoje, "%d")), meses[as.integer(format(hoje, "%m"))],
+                format(hoje, "%Y"))
+versao <- if (!is.null(meta$Version)) meta$Version else "0.1.0"
+
+citHeader("Para citar o MAGER em publicações, use:")
+
+bibentry(
+  bibtype = "Manual",
+  key = "mager",
+  title = "{MAGER}: Mensuração e Análise do Gerenciamento de Resultados",
+  author = person("Alexsandro", "Prado", email = "alexsandro.prado@ufersa.edu.br"),
+  year = "2026",
+  note = paste0("Pacote do R, versão ", versao),
+  url = "https://github.com/alexsandroprado/mager",
+  textVersion = paste0(
+    "PRADO, A. MAGER: Mensuração e Análise do Gerenciamento de Resultados. ",
+    "Versão ", versao, ". [S. l.: s. n.], 2026. Pacote do R. ",
+    "Disponível em: https://github.com/alexsandroprado/mager. Acesso em: ", acesso, ".")
+)
+
+citFooter(paste0("Cite também os trabalhos originais dos modelos utilizados, ",
+                 "listados na metodologia: vignette(\"metodologia\", package = \"MAGER\")."))

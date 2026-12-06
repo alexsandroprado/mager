@@ -115,6 +115,19 @@ cvm_exportar_layout(2014:2025, "dados_cvm.xlsx")
 res <- gr_layout_estimar("dados_cvm.xlsx", arquivo_saida = "resultados.xlsx")
 ```
 
+## Como citar
+
+No R, `citation("MAGER")` mostra a referência e a entrada BibTeX. Pela ABNT
+NBR 6023:2018:
+
+> PRADO, A. **MAGER**: Mensuração e Análise do Gerenciamento de Resultados.
+> Versão 0.1.0. [*S. l.*: *s. n.*], 2026. Pacote do R. Disponível em:
+> https://github.com/alexsandroprado/mager. Acesso em: dia mês. ano.
+
+Citação no texto: Prado (2026) ou (Prado, 2026). Cite também os trabalhos
+originais dos modelos utilizados, listados na metodologia. No GitHub, o botão
+"Cite this repository" traz a referência em APA e BibTeX.
+
 ## Metodologia
 
 O pacote inclui um documento de metodologia (vinheta) com a fonte e o

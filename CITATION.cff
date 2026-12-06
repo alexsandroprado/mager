@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Para citar o MAGER, use os metadados abaixo."
+type: software
+title: "MAGER: Mensuração e Análise do Gerenciamento de Resultados"
+abstract: >-
+  Pacote R para mensuração e análise do gerenciamento de resultados com dados
+  abertos da Comissão de Valores Mobiliários (CVM). Baixa e organiza as
+  Demonstrações Financeiras Padronizadas (DFP) e estima os modelos de Jones,
+  Jones Modificado, Kothari, Leone e Wasley, Kang e Sivaramakrishnan, Dechow e
+  Dichev, McNichols, Paulo (2007), as atividades reais anormais de
+  Roychowdhury (2006) e a provisão discricionária de instituições financeiras,
+  com testes de especificação e de poder e layout de planilha para dados de
+  outras fontes.
+authors:
+  - family-names: Prado
+    given-names: Alexsandro
+    email: alexsandro.prado@ufersa.edu.br
+    affiliation: "Universidade Federal Rural do Semi-Árido (UFERSA)"
+version: 0.1.0
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/alexsandroprado/mager"
+url: "https://github.com/alexsandroprado/mager"
+keywords:
+  - gerenciamento de resultados
+  - earnings management
+  - accruals discricionários
+  - atividades reais
+  - CVM
+  - R
