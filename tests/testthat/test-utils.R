@@ -36,3 +36,8 @@ test_that("origem não informada (NA) não bloqueia a defasagem", {
   expect_equal(MAGER:::lag_consec(c(1, 2, 3, 4), ano, c("con", NA, "con", "ind")),
                c(NA, 1, 2, NA))
 })
+
+test_that("library(MAGER) mostra a mensagem de boas-vindas", {
+  expect_message(MAGER:::.onAttach(NULL, "MAGER"), "Bem-vindo ao MAGER")
+  expect_message(MAGER:::.onAttach(NULL, "MAGER"), "citation\\(\"MAGER\"\\)")
+})
