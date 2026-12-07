@@ -320,8 +320,11 @@ padrao_lucro_continuadas <- paste0("^(Lucro ou Preju.zo|Lucro/Preju.zo|Resultado
                                    "(L.quido )?das Opera..es Continuadas$")
 
 extrair_lucro_banco <- function(dre) {
-  final <- cvm_extrair_conta(dre, padrao_lucro_final)
-  continuadas <- cvm_extrair_conta(dre, padrao_lucro_continuadas)
+  # descartar_zeros = TRUE é o que faz a linha final zerada (ou vazia)
+  # contar como ausente: ela some de `final`, e o anti_join() abaixo põe o
+  # lucro das operações continuadas no lugar. Não mude para FALSE.
+  final <- cvm_extrair_conta(dre, padrao_lucro_final, descartar_zeros = TRUE)
+  continuadas <- cvm_extrair_conta(dre, padrao_lucro_continuadas, descartar_zeros = TRUE)
   if (nrow(continuadas) == 0) return(final)
   if (nrow(final) == 0) return(continuadas)
   bind_rows(final, anti_join(continuadas, final, by = c("cd_cvm", "dt_fim_exerc")))
