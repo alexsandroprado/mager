@@ -1,6 +1,16 @@
 # MAGER <img src="man/figures/logo.png" align="right" height="139" alt="Logotipo do MAGER" />
 
+<!-- badges: start -->
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![Versão do pacote](https://img.shields.io/github/r-package/v/alexsandroprado/mager)](https://github.com/alexsandroprado/mager/blob/main/DESCRIPTION)
+[![Licença: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/alexsandroprado/mager/blob/main/LICENSE.md)
+<!-- badges: end -->
+
 **Mensuração e Análise do Gerenciamento de Resultados** com dados abertos da CVM.
+
+Em fase experimental: funções e argumentos ainda podem mudar entre versões.
+Problemas e sugestões podem ser registrados nas
+[issues](https://github.com/alexsandroprado/mager/issues) do repositório.
 
 O pacote baixa e organiza as Demonstrações Financeiras Padronizadas (DFP) do
 Portal de Dados Abertos da CVM e estima os principais modelos de accruals
