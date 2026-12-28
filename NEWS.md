@@ -16,5 +16,8 @@ Primeira versão.
   (Dechow, Sloan e Sweeney, 1995; Kothari, Leone e Wasley, 2005).
 * Layout de planilha para dados de outras fontes (`gr_layout_modelo()`,
   `gr_layout_estimar()` e `cvm_exportar_layout()`).
-* Metodologia em vinheta (`gr_metodologia()`), arquivos de citação e
-  hexsticker.
+* Metodologia em vinheta (`gr_metodologia()`) e arquivos de citação.
+* Hexsticker no padrão do tidyverse, desenhado com dados reais da CVM: a lupa
+  sobre as pilhas de moedas do ROA mostra o salto logo acima de zero
+  (Burgstahler e Dichev, 1997). O código que o reproduz está em
+  `data-raw/hex-sticker.R`.
