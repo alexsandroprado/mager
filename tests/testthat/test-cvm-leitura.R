@@ -91,6 +91,8 @@ test_that("arquivo antigo é baixado de novo só se o servidor tiver versão nov
 
 test_that("data do servidor é lida do cabeçalho em qualquer localidade", {
   skip_on_cran()
+  # skip_if_offline() usa o pacote curl, que não é dependência do MAGER
+  skip_if_not_installed("curl")
   skip_if_offline("dados.cvm.gov.br")
   d <- MAGER:::data_servidor(sprintf(MAGER:::url_dfp, 2023))
   expect_s3_class(d, "POSIXct")
