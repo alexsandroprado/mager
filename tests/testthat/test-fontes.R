@@ -66,3 +66,18 @@ test_that("layout exportado com fontes as repassa aos resultados", {
   expect_equal(f$baixado_em, as.POSIXct("2026-12-01 10:00:00", tz = "UTC"))
   expect_equal(cvm_fontes(res$empresas)$md5, "abc")
 })
+
+test_that("limpar o cache remove os arquivos pedidos e atualiza o registro", {
+  pasta <- file.path(withr::local_tempdir(), "cache")
+  dir.create(pasta)
+  for (a in 2023:2024) writeLines("x", file.path(pasta, sprintf("dfp_cia_aberta_%d.zip", a)))
+  writeLines("x", file.path(pasta, "cad_cia_aberta.csv"))
+  for (a in 2023:2024) MAGER:::registrar_download(file.path(pasta, sprintf("dfp_cia_aberta_%d.zip", a)), "u")
+  expect_message(r <- cvm_limpar_cache(2023, pasta = pasta, perguntar = FALSE), "1 arquivo")
+  expect_equal(basename(r), "dfp_cia_aberta_2023.zip")
+  expect_true(file.exists(file.path(pasta, "cad_cia_aberta.csv")))
+  expect_equal(MAGER:::ler_registro(pasta)$arquivo, "dfp_cia_aberta_2024.zip")
+  expect_message(cvm_limpar_cache(pasta = pasta, perguntar = FALSE), "2 arquivo")
+  expect_false(dir.exists(pasta))
+  expect_message(cvm_limpar_cache(pasta = pasta, perguntar = FALSE), "existe")
+})

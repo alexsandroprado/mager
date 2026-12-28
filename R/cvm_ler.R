@@ -218,6 +218,15 @@ cvm_ler_demonstracao <- function(ano,
 #'   (comparativo do ano anterior).
 #' @return Tibble com `cd_cvm`, `dt_fim_exerc` e `valor`.
 #' @export
+#' @examples
+#' # Linhas no formato de cvm_ler_demonstracao() (nos arquivos da CVM,
+#' # ORDEM_EXERC vale "ÚLTIMO" ou "PENÚLTIMO")
+#' bpa <- data.frame(
+#'   cd_cvm = 1L, dt_fim_exerc = as.Date("2023-12-31"), ordem_exerc = "ULTIMO",
+#'   cd_conta = c("1", "1.01", "1.01.03", "1.01.03.01"),
+#'   ds_conta = c("Ativo Total", "Ativo Circulante", "Contas a Receber", "Clientes"),
+#'   vl_conta = c(1000, 400, 150, 150))
+#' cvm_extrair_codigo(bpa, "1.01.03")
 cvm_extrair_codigo <- function(df, codigo, exercicio = "ultimo") {
   if (is.null(df)) return(tibble::tibble())
   df %>%
@@ -246,6 +255,15 @@ cvm_extrair_codigo <- function(df, codigo, exercicio = "ultimo") {
 #' @param descartar_zeros Se `TRUE`, ignora linhas com valor zero.
 #' @return Tibble com `cd_cvm`, `dt_fim_exerc` e `valor`.
 #' @export
+#' @examples
+#' dre <- data.frame(
+#'   cd_cvm = 1L, dt_fim_exerc = as.Date("2023-12-31"), ordem_exerc = "ULTIMO",
+#'   cd_conta = c("3.01", "3.01.01", "3.02", "3.02.01"),
+#'   ds_conta = c("Receitas da Intermediacao Financeira", "Operacoes de Credito",
+#'                "Despesas da Intermediacao Financeira",
+#'                "Provisao para Creditos de Liquidacao Duvidosa"),
+#'   vl_conta = c(900, 600, -500, -45))
+#' cvm_extrair_conta(dre, "Provis.o para Cr.ditos")
 cvm_extrair_conta <- function(df, padrao, excluir = NULL, exercicio = "ultimo",
                               descartar_zeros = TRUE) {
   if (is.null(df)) return(tibble::tibble())
@@ -277,8 +295,20 @@ cvm_extrair_conta <- function(df, padrao, excluir = NULL, exercicio = "ultimo",
 #'
 #' @inheritParams cvm_extrair_conta
 #' @param cd_cvm Código CVM da companhia.
-#' @return Tibble com as linhas encontradas (invisível).
+#' @return Tibble da classe `cvm_auditoria` com as linhas encontradas
+#'   (`cd_cvm`, `dt_fim_exerc`, `cd_conta`, `ds_conta` e `vl_conta`). Ao ser
+#'   impresso, mostra também as contas que [cvm_extrair_conta()] manteria e
+#'   o valor resultante (atributos `mantidas` e `valor`).
 #' @export
+#' @examples
+#' bpa <- data.frame(
+#'   cd_cvm = 1L, dt_fim_exerc = as.Date("2023-12-31"), ordem_exerc = "ULTIMO",
+#'   cd_conta = c("1.02.03", "1.02.03.01", "1.02.03.02"),
+#'   ds_conta = c("Operacoes de Credito", "Emprestimos a Clientes",
+#'                "Emprestimos a Instituicoes Financeiras"),
+#'   vl_conta = c(590, 500, 90))
+#' cvm_auditar_conta(bpa, 1, "Empr.stimos")
+#' cvm_auditar_conta(bpa, 1, "Empr.stimos", excluir = "Institui")
 cvm_auditar_conta <- function(df, cd_cvm, padrao, excluir = NULL, exercicio = "ultimo") {
   alvo <- cd_cvm
   res <- df %>%
@@ -288,15 +318,25 @@ cvm_auditar_conta <- function(df, cd_cvm, padrao, excluir = NULL, exercicio = "u
   if (!is.null(excluir)) {
     res <- res %>% filter(!stringr::str_detect(ds_conta, stringr::regex(excluir, ignore_case = TRUE)))
   }
-  res <- res %>% select(cd_cvm, dt_fim_exerc, cd_conta, ds_conta, vl_conta)
-  if (nrow(res) == 0) {
-    message("Nenhuma conta bateu no padr\u00E3o para cd_cvm = ", alvo)
-  } else {
-    print(res, n = Inf)
-    mantidas <- manter_nivel_mais_alto(res %>% filter(dplyr::coalesce(vl_conta, 0) != 0))
-    cat("\nContas mantidas por cvm_extrair_conta():",
-        paste(mantidas$cd_conta, collapse = ", "),
-        "\nValor extra\u00EDdo:", sum(mantidas$vl_conta, na.rm = TRUE), "\n")
+  res <- tibble::as_tibble(res) %>% select(cd_cvm, dt_fim_exerc, cd_conta, ds_conta, vl_conta)
+  if (nrow(res) == 0) message("Nenhuma conta bateu no padr\u00E3o para cd_cvm = ", alvo)
+  mantidas <- manter_nivel_mais_alto(res %>% filter(dplyr::coalesce(vl_conta, 0) != 0))
+  attr(res, "mantidas") <- mantidas$cd_conta
+  attr(res, "valor") <- sum(mantidas$vl_conta, na.rm = TRUE)
+  class(res) <- c("cvm_auditoria", class(res))
+  res
+}
+
+#' @export
+print.cvm_auditoria <- function(x, ...) {
+  tabela <- x
+  class(tabela) <- setdiff(class(tabela), "cvm_auditoria")
+  attr(tabela, "mantidas") <- NULL
+  attr(tabela, "valor") <- NULL
+  print(tabela, n = Inf, ...)
+  if (nrow(x) > 0) {
+    cat("\nContas mantidas por cvm_extrair_conta():", paste(attr(x, "mantidas"), collapse = ", "),
+        "\nValor extra\u00EDdo:", format(attr(x, "valor")), "\n")
   }
-  invisible(res)
+  invisible(x)
 }

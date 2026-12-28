@@ -18,9 +18,12 @@
 #' @return Caminho do documento (invisível).
 #' @export
 #' @examples
-#' \dontrun{
 #' gr_metodologia()
-#' gr_metodologia("metodologia.docx")
+#' \donttest{
+#' # Versão editável em Word (requer o pandoc)
+#' if (requireNamespace("rmarkdown", quietly = TRUE) && rmarkdown::pandoc_available()) {
+#'   gr_metodologia(tempfile(fileext = ".docx"))
+#' }
 #' }
 gr_metodologia <- function(arquivo = NULL) {
   fonte <- system.file("doc", "metodologia.Rmd", package = "MAGER")

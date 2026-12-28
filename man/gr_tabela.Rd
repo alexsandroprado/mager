@@ -33,9 +33,15 @@ pelo pandoc, que acompanha o RStudio e o Positron; não é preciso o pacote
 R \code{pandoc}.
 }
 \examples{
-\dontrun{
 res <- gr_estimar_todos(gr_dados_exemplo())
-gr_tabela(res)
-gr_tabela(res, "tabela.docx")
+if (requireNamespace("modelsummary", quietly = TRUE)) {
+  gr_tabela(res)
+}
+\donttest{
+# Em Word (requer o pandoc)
+if (requireNamespace("modelsummary", quietly = TRUE) &&
+    requireNamespace("rmarkdown", quietly = TRUE) && rmarkdown::pandoc_available()) {
+  gr_tabela(res, tempfile(fileext = ".docx"))
+}
 }
 }

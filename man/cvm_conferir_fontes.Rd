@@ -25,8 +25,14 @@ publicado. Arquivos com MD5 diferente foram atualizados pela CVM depois
 da pesquisa original (e podem dar resultados um pouco diferentes).
 }
 \examples{
-\dontrun{
-fontes <- readxl::read_excel("resultados.xlsx", sheet = "fontes_cvm")
-cvm_conferir_fontes(fontes)
-}
+pasta <- file.path(tempdir(), "fontes_exemplo")
+dir.create(pasta, showWarnings = FALSE)
+writeLines("x", file.path(pasta, "dfp_cia_aberta_2023.zip"))
+fontes <- cvm_fontes(pasta = pasta)
+cvm_conferir_fontes(fontes, pasta)
+# Arquivo atualizado depois do registro
+writeLines("y", file.path(pasta, "dfp_cia_aberta_2023.zip"))
+cvm_conferir_fontes(fontes, pasta)
+# Com resultados exportados por gr_exportar_resultados():
+# fontes <- readxl::read_excel("resultados.xlsx", sheet = "fontes_cvm")
 }

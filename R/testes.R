@@ -74,8 +74,10 @@ rotulos_testes <- c(jones = "Jones", jones_modificado = "Jones Modificado",
 #' @export
 #' @examples
 #' \donttest{
-#' tst <- gr_testar_modelos(gr_dados_exemplo(), n_rep = 20, niveis = c(0.02, 0.10),
-#'                          semente = 1)
+#' # Poucas repetições, só para ilustrar; numa pesquisa, use o padrão
+#' # (n_rep = 250) ou mais
+#' tst <- gr_testar_modelos(gr_dados_exemplo(), modelos = c("jones_modificado", "kothari"),
+#'                          n_rep = 10, niveis = c(0.02, 0.10), semente = 1)
 #' tst
 #' }
 gr_testar_modelos <- function(dados, modelos = names(rotulos_testes), n_amostra = 100,

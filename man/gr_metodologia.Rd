@@ -29,8 +29,11 @@ os pacotes rmarkdown e knitr e o pandoc, já incluído no RStudio e no
 Positron).
 }
 \examples{
-\dontrun{
 gr_metodologia()
-gr_metodologia("metodologia.docx")
+\donttest{
+# Versão editável em Word (requer o pandoc)
+if (requireNamespace("rmarkdown", quietly = TRUE) && rmarkdown::pandoc_available()) {
+  gr_metodologia(tempfile(fileext = ".docx"))
+}
 }
 }

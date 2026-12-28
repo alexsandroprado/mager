@@ -4,8 +4,17 @@ url_cadastro <- "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_abe
 #' Pasta onde os arquivos da CVM ficam guardados
 #'
 #' Por padrão, os arquivos baixados ficam na pasta de cache do usuário
-#' definida pelo R ([tools::R_user_dir()]). Para usar outra pasta em todas as
-#' funções, defina `options(MAGER.pasta = "caminho")`.
+#' definida pelo R ([tools::R_user_dir()]), para não serem baixados de novo a
+#' cada sessão. Para usar outra pasta em todas as funções, defina
+#' `options(MAGER.pasta = "caminho")`; com `options(MAGER.pasta = tempdir())`,
+#' os arquivos ficam numa pasta temporária, apagada ao fim da sessão.
+#'
+#' @section Espaço ocupado:
+#' Cada DFP anual compactada tem de 9 a 14 MB (cerca de 140 MB para as DFPs
+#' de 2014 a 2025), e o cadastro de companhias, cerca de 1,5 MB. Arquivos
+#' desatualizados são substituídos pela versão nova, e não acumulados (ver
+#' [cvm_baixar_dfp()]). Para ver o que está guardado, use [cvm_fontes()]; para
+#' remover arquivos, [cvm_limpar_cache()].
 #'
 #' @return Caminho da pasta (texto).
 #' @export
@@ -13,6 +22,69 @@ url_cadastro <- "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_abe
 #' cvm_pasta_cache()
 cvm_pasta_cache <- function() {
   getOption("MAGER.pasta", tools::R_user_dir("MAGER", which = "cache"))
+}
+
+#' Remove os arquivos da CVM guardados pelo pacote
+#'
+#' Apaga da pasta de cache as DFPs dos anos indicados (todas, por padrão) e,
+#' se pedido, o cadastro de companhias, junto com as anotações
+#' correspondentes no registro de downloads (ver [cvm_fontes()]). Quando a
+#' pasta fica vazia, ela também é removida. Os arquivos são baixados de novo
+#' quando forem necessários.
+#'
+#' Antes de limpar, guarde a tabela de [cvm_fontes()] dos resultados que
+#' precisarão ser reproduzidos: com os arquivos apagados, a versão usada só
+#' poderá ser conferida contra uma cópia guardada à parte.
+#'
+#' @param anos Anos das DFPs a remover. Se `NULL` (padrão), remove todas.
+#' @param cadastro Se `TRUE`, remove também o cadastro de companhias. Por
+#'   padrão, só quando `anos` é `NULL`.
+#' @param pasta Pasta dos arquivos. Padrão: [cvm_pasta_cache()].
+#' @param perguntar Se `TRUE` (padrão em sessões interativas), pede
+#'   confirmação antes de apagar.
+#' @return Vetor com os caminhos dos arquivos removidos, de forma invisível.
+#' @export
+#' @examples
+#' pasta <- file.path(tempdir(), "cache_exemplo")
+#' dir.create(pasta)
+#' writeLines("x", file.path(pasta, "dfp_cia_aberta_2023.zip"))
+#' writeLines("x", file.path(pasta, "dfp_cia_aberta_2024.zip"))
+#' cvm_limpar_cache(2023, pasta = pasta, perguntar = FALSE)
+#' cvm_limpar_cache(pasta = pasta, perguntar = FALSE)
+cvm_limpar_cache <- function(anos = NULL, cadastro = is.null(anos), pasta = cvm_pasta_cache(),
+                             perguntar = interactive()) {
+  nada <- function(msg) {
+    message(msg)
+    invisible(character())
+  }
+  if (!dir.exists(pasta)) return(nada(paste0("A pasta ", pasta, " n\u00E3o existe.")))
+  alvo <- if (is.null(anos)) {
+    list.files(pasta, "^dfp_cia_aberta_[0-9]{4}\\.zip$", full.names = TRUE)
+  } else {
+    caminho_dfp(anos, pasta)
+  }
+  if (cadastro) alvo <- c(alvo, file.path(pasta, "cad_cia_aberta.csv"))
+  alvo <- alvo[file.exists(alvo)]
+  if (length(alvo) == 0) return(nada(paste0("Nenhum arquivo a remover em ", pasta, ".")))
+  mb <- sum(file.size(alvo)) / 1024^2
+  if (perguntar) {
+    ok <- utils::askYesNo(sprintf("Remover %d arquivo(s) (%.1f MB) de %s?", length(alvo), mb, pasta))
+    if (!isTRUE(ok)) return(nada("Nada foi removido."))
+  }
+  removido <- alvo[file.remove(alvo)]
+  reg <- ler_registro(pasta)
+  if (nrow(reg) > 0) {
+    reg <- reg[!reg$arquivo %in% basename(removido), , drop = FALSE]
+    if (nrow(reg) > 0) {
+      utils::write.csv(reg, arquivo_registro(pasta), row.names = FALSE)
+    } else {
+      unlink(arquivo_registro(pasta))
+    }
+  }
+  if (length(list.files(pasta, all.files = TRUE, no.. = TRUE)) == 0) unlink(pasta, recursive = TRUE)
+  message(length(removido), " arquivo(s) removido(s) (", format(round(mb, 1), nsmall = 1),
+          " MB liberados).")
+  invisible(removido)
 }
 
 caminho_dfp <- function(ano, pasta) {
@@ -132,6 +204,7 @@ avisar_dfp_incompleta <- function(anos, hoje = Sys.Date()) {
 #' @export
 #' @examples
 #' \dontrun{
+#' # Cada DFP anual tem de 9 a 14 MB
 #' cvm_baixar_dfp(2022:2023)
 #' }
 cvm_baixar_dfp <- function(anos, pasta = cvm_pasta_cache(), sobrescrever = FALSE,
@@ -165,8 +238,9 @@ cvm_baixar_dfp <- function(anos, pasta = cvm_pasta_cache(), sobrescrever = FALSE
 #' @return Caminho do arquivo (invisível), ou `NA` se não estiver disponível.
 #' @export
 #' @examples
-#' \dontrun{
-#' cvm_baixar_cadastro()
+#' \donttest{
+#' # Numa pasta temporária (o arquivo tem cerca de 1,5 MB)
+#' cvm_baixar_cadastro(pasta = tempdir())
 #' }
 cvm_baixar_cadastro <- function(pasta = cvm_pasta_cache(), sobrescrever = FALSE,
                                 max_idade_dias = getOption("MAGER.max_idade_dias", 30),
@@ -201,8 +275,12 @@ cvm_baixar_cadastro <- function(pasta = cvm_pasta_cache(), sobrescrever = FALSE,
 #' @return Tibble com `cd_cvm`, `setor_atividade` e `categ_reg`.
 #' @export
 #' @examples
-#' \dontrun{
-#' cad <- cvm_ler_cadastro()
+#' \donttest{
+#' cvm_baixar_cadastro(pasta = tempdir())
+#' if (file.exists(file.path(tempdir(), "cad_cia_aberta.csv"))) {
+#'   cad <- cvm_ler_cadastro(pasta = tempdir(), baixar = FALSE)
+#'   head(cad)
+#' }
 #' }
 cvm_ler_cadastro <- function(pasta = cvm_pasta_cache(), baixar = TRUE) {
   caminho <- file.path(pasta, "cad_cia_aberta.csv")

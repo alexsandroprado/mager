@@ -30,3 +30,13 @@ Despesas Gerais e Administrativas, \code{3.11} Lucro/Prejuízo do Período e
 \code{6.01} Caixa Líquido das Atividades Operacionais. Em instituições financeiras, esses códigos têm
 outro significado.
 }
+\examples{
+# Linhas no formato de cvm_ler_demonstracao() (nos arquivos da CVM,
+# ORDEM_EXERC vale "ÚLTIMO" ou "PENÚLTIMO")
+bpa <- data.frame(
+  cd_cvm = 1L, dt_fim_exerc = as.Date("2023-12-31"), ordem_exerc = "ULTIMO",
+  cd_conta = c("1", "1.01", "1.01.03", "1.01.03.01"),
+  ds_conta = c("Ativo Total", "Ativo Circulante", "Contas a Receber", "Clientes"),
+  vl_conta = c(1000, 400, 150, 150))
+cvm_extrair_codigo(bpa, "1.01.03")
+}

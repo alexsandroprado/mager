@@ -14,6 +14,10 @@ Primeira versão.
   `gr_exportar_resultados()` e de `cvm_exportar_layout()`).
   `cvm_conferir_fontes()` verifica se os arquivos de uma pasta são as mesmas
   versões usadas numa pesquisa.
+* `cvm_limpar_cache()` apaga os arquivos baixados da CVM (todos ou de anos
+  escolhidos) e mostra o espaço liberado.
+* `cvm_auditar_conta()` devolve as linhas encontradas (classe
+  `cvm_auditoria`), e o resumo das contas mantidas aparece só ao imprimir.
 * Checagem automática do pacote em Windows, macOS e Linux (GitHub Actions).
 * Erros-padrão agrupados por firma com a mesma correção para amostras
   pequenas (HC1) em todos os modelos agrupados, inclusive no de Kang e

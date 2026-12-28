@@ -11,3 +11,4 @@
 ^data-raw$
 ^man/figures/mager\.png$
 ^man/figures/mager\.svg$
+^cran-comments\.md$

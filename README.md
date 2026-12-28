@@ -91,8 +91,10 @@ dllp <- gr_dllp(bancos)
 gr_salvar_duckdb("gerenciamento.duckdb", painel = painel, resultado = res, bancos = dllp)
 ```
 
-Os arquivos baixados ficam em `cvm_pasta_cache()`. Para usar outra pasta,
-defina `options(MAGER.pasta = "minha/pasta")`. A CVM continua
+Os arquivos baixados ficam em `cvm_pasta_cache()` (cerca de 140 MB para as
+DFPs de 2014 a 2025). Para usar outra pasta, defina
+`options(MAGER.pasta = "minha/pasta")`; para apagar os arquivos, use
+`cvm_limpar_cache()`. A CVM continua
 atualizando os arquivos depois de publicados (entregas tardias e
 reapresentações): as DFPs dos últimos cinco anos são regravadas toda semana e
 o cadastro, todo dia. Por isso, quando um arquivo baixado tem mais de 30 dias,

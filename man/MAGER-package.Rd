@@ -74,7 +74,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Alexsandro Prado \email{alexsandro.prado@ufersa.edu.br}
+\strong{Maintainer}: Alexsandro Prado \email{alexsandro.prado@ufersa.edu.br} (\href{https://orcid.org/0000-0002-7072-3621}{ORCID}) [copyright holder]
 
 }
 \keyword{internal}

@@ -27,7 +27,11 @@ continuam disponíveis; filtrar pela situação atual criaria viés de
 sobrevivência.
 }
 \examples{
-\dontrun{
-cad <- cvm_ler_cadastro()
+\donttest{
+cvm_baixar_cadastro(pasta = tempdir())
+if (file.exists(file.path(tempdir(), "cad_cia_aberta.csv"))) {
+  cad <- cvm_ler_cadastro(pasta = tempdir(), baixar = FALSE)
+  head(cad)
+}
 }
 }

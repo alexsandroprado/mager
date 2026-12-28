@@ -41,3 +41,13 @@ Prefira padrões só com caracteres ASCII, usando \code{.} no lugar das letras
 acentuadas (ex.: \code{"Opera..es de Cr.dito"}), para que funcionem em
 qualquer codificação.
 }
+\examples{
+dre <- data.frame(
+  cd_cvm = 1L, dt_fim_exerc = as.Date("2023-12-31"), ordem_exerc = "ULTIMO",
+  cd_conta = c("3.01", "3.01.01", "3.02", "3.02.01"),
+  ds_conta = c("Receitas da Intermediacao Financeira", "Operacoes de Credito",
+               "Despesas da Intermediacao Financeira",
+               "Provisao para Creditos de Liquidacao Duvidosa"),
+  vl_conta = c(900, 600, -500, -45))
+cvm_extrair_conta(dre, "Provis.o para Cr.ditos")
+}

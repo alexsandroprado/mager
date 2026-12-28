@@ -91,7 +91,7 @@ política contábil, operação descontinuada ou reclassificação); por isso,
 alguns valores diferem dos dessas bases.
 
 Com \code{valores = "reapresentados"}, as contas de cada ano passam a vir do
-comparativo (\code{PENÚLTIMO}) da DFP do ano seguinte, desde que seja o mesmo
+comparativo (\verb{PENÚLTIMO}) da DFP do ano seguinte, desde que seja o mesmo
 exercício e a mesma origem (consolidado ou individual); o comparativo
 recebe a correção de escala do documento em que está. Contas sem
 comparativo, comparativos sem ativo total positivo (zerados ou em outro

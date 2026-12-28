@@ -11,9 +11,20 @@ Caminho da pasta (texto).
 }
 \description{
 Por padrão, os arquivos baixados ficam na pasta de cache do usuário
-definida pelo R (\code{\link[tools:userdir]{tools::R_user_dir()}}). Para usar outra pasta em todas as
-funções, defina \code{options(MAGER.pasta = "caminho")}.
+definida pelo R (\code{\link[tools:userdir]{tools::R_user_dir()}}), para não serem baixados de novo a
+cada sessão. Para usar outra pasta em todas as funções, defina
+\code{options(MAGER.pasta = "caminho")}; com \code{options(MAGER.pasta = tempdir())},
+os arquivos ficam numa pasta temporária, apagada ao fim da sessão.
 }
+\section{Espaço ocupado}{
+
+Cada DFP anual compactada tem de 9 a 14 MB (cerca de 140 MB para as DFPs
+de 2014 a 2025), e o cadastro de companhias, cerca de 1,5 MB. Arquivos
+desatualizados são substituídos pela versão nova, e não acumulados (ver
+\code{\link[=cvm_baixar_dfp]{cvm_baixar_dfp()}}). Para ver o que está guardado, use \code{\link[=cvm_fontes]{cvm_fontes()}}; para
+remover arquivos, \code{\link[=cvm_limpar_cache]{cvm_limpar_cache()}}.
+}
+
 \examples{
 cvm_pasta_cache()
 }

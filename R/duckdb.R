@@ -15,10 +15,12 @@
 #' @return Caminho do arquivo (invisível).
 #' @export
 #' @examples
-#' \dontrun{
-#' p <- cvm_painel(2014:2025)
-#' res <- gr_estimar_todos(p)
-#' gr_salvar_duckdb("gerenciamento.duckdb", painel = p, resultado = res)
+#' \donttest{
+#' if (requireNamespace("duckdb", quietly = TRUE) && requireNamespace("DBI", quietly = TRUE)) {
+#'   d <- gr_dados_exemplo()
+#'   res <- gr_estimar_todos(d)
+#'   gr_salvar_duckdb(tempfile(fileext = ".duckdb"), painel = d, resultado = res)
+#' }
 #' }
 gr_salvar_duckdb <- function(arquivo, ...) {
   if (!requireNamespace("duckdb", quietly = TRUE) || !requireNamespace("DBI", quietly = TRUE)) {

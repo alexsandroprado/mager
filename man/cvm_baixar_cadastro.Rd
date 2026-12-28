@@ -33,7 +33,8 @@ companhias novas ao longo do tempo, é baixado de novo quando tem mais de
 são excluídas da amostra).
 }
 \examples{
-\dontrun{
-cvm_baixar_cadastro()
+\donttest{
+# Numa pasta temporária (o arquivo tem cerca de 1,5 MB)
+cvm_baixar_cadastro(pasta = tempdir())
 }
 }

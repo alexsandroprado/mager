@@ -153,10 +153,16 @@ juntar_fontes <- function(...) {
 #'   é mostrado como mensagem.
 #' @export
 #' @examples
-#' \dontrun{
-#' fontes <- readxl::read_excel("resultados.xlsx", sheet = "fontes_cvm")
-#' cvm_conferir_fontes(fontes)
-#' }
+#' pasta <- file.path(tempdir(), "fontes_exemplo")
+#' dir.create(pasta, showWarnings = FALSE)
+#' writeLines("x", file.path(pasta, "dfp_cia_aberta_2023.zip"))
+#' fontes <- cvm_fontes(pasta = pasta)
+#' cvm_conferir_fontes(fontes, pasta)
+#' # Arquivo atualizado depois do registro
+#' writeLines("y", file.path(pasta, "dfp_cia_aberta_2023.zip"))
+#' cvm_conferir_fontes(fontes, pasta)
+#' # Com resultados exportados por gr_exportar_resultados():
+#' # fontes <- readxl::read_excel("resultados.xlsx", sheet = "fontes_cvm")
 cvm_conferir_fontes <- function(fontes, pasta = cvm_pasta_cache()) {
   if (!(is.data.frame(fontes) && all(c("arquivo", "md5") %in% names(fontes)))) {
     fontes <- cvm_fontes(fontes)

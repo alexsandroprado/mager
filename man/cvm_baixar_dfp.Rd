@@ -55,6 +55,7 @@ dos arquivos usados (ver \code{\link[=cvm_fontes]{cvm_fontes()}}).
 
 \examples{
 \dontrun{
+# Cada DFP anual tem de 9 a 14 MB
 cvm_baixar_dfp(2022:2023)
 }
 }

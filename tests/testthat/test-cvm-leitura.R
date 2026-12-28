@@ -234,9 +234,15 @@ test_that("cvm_auditar_conta aceita exclusões, como cvm_extrair_conta", {
                        cd_conta = c("1.02.03.01", "1.02.03.02"),
                        ds_conta = c("Empréstimos a Clientes", "Empréstimos a Instituições Financeiras"),
                        vl_conta = c(500, 90))
-  out <- utils::capture.output(r <- cvm_auditar_conta(df, 1L, "Empr.stimos", excluir = "Institui"))
+  r <- cvm_auditar_conta(df, 1L, "Empr.stimos", excluir = "Institui")
   expect_equal(nrow(r), 1)
+  expect_equal(attr(r, "valor"), 500)
+  out <- utils::capture.output(print(r))
   expect_true(any(grepl("500", out)))
+  expect_true(any(grepl("Contas mantidas", out)))
+  # Sem impressão ao atribuir (nada de cat() fora do método print)
+  expect_silent(r2 <- cvm_auditar_conta(df, 1L, "Empr.stimos"))
+  expect_equal(attr(r2, "valor"), 590)
 })
 
 test_that("lucro do banco usa as operações continuadas quando a linha final vem zerada", {

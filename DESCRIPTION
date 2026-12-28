@@ -4,20 +4,25 @@ Title: Mensuração e Análise do Gerenciamento de Resultados
 Version: 0.1.0
 Authors@R: person("Alexsandro", "Prado",
                   email = "alexsandro.prado@ufersa.edu.br",
-                  role = c("aut", "cre"))
+                  role = c("aut", "cre", "cph"),
+                  comment = c(ORCID = "0000-0002-7072-3621"))
 Description: Mensuração e análise do gerenciamento de resultados com dados
-    abertos da Comissão de Valores Mobiliários (CVM). Baixa e organiza as
-    Demonstrações Financeiras Padronizadas (DFP) do Portal de Dados Abertos
-    da CVM e estima os principais modelos de accruals discricionários usados
-    na literatura: Jones (1991), Jones Modificado (Dechow, Sloan e Sweeney,
-    1995), Kothari, Leone e Wasley (2005), Kang e Sivaramakrishnan (1995) por
-    variáveis instrumentais, Dechow e Dichev (2002), McNichols (2002), Paulo
-    (2007), as atividades reais anormais de Roychowdhury (2006) e o modelo de
-    provisão discricionária para créditos de liquidação duvidosa de
-    instituições financeiras (Beatty, Ke e Petroni, 2002). Inclui testes de
-    especificação e de poder dos modelos (Dechow, Sloan e Sweeney, 1995;
-    Kothari, Leone e Wasley, 2005) e um layout de planilha para estimar
-    todos os modelos a partir de dados de outras fontes.
+    abertos da Comissão de Valores Mobiliários (CVM), que regula o mercado
+    de capitais brasileiro. Baixa e organiza as Demonstrações Financeiras
+    Padronizadas (DFP) do Portal de Dados Abertos da CVM e estima os
+    principais modelos de accruals discricionários da literatura: Jones (1991)
+    <doi:10.2307/2491047> e sua versão modificada, Kothari, Leone e Wasley
+    (2005) <doi:10.1016/j.jacceco.2004.11.002>, Kang e Sivaramakrishnan
+    (1995) <doi:10.2307/2491492>, por variáveis instrumentais, Dechow e
+    Dichev (2002) <doi:10.2308/accr.2002.77.s-1.35>, McNichols (2002)
+    <doi:10.2308/accr.2002.77.s-1.61> e o modelo proposto por Paulo para o
+    mercado brasileiro, além das atividades reais anormais de Roychowdhury
+    (2006) <doi:10.1016/j.jacceco.2006.01.002> e da provisão discricionária
+    para créditos de liquidação duvidosa de instituições financeiras de
+    Beatty, Ke e Petroni (2002) <doi:10.2308/accr.2002.77.3.547>. Inclui
+    testes de especificação e de poder dos modelos, um layout de planilha
+    para estimá-los com dados de outras fontes e o registro das versões dos
+    arquivos da CVM usados, para a reprodutibilidade das pesquisas.
 License: MIT + file LICENSE
 URL: https://github.com/alexsandroprado/mager
 BugReports: https://github.com/alexsandroprado/mager/issues

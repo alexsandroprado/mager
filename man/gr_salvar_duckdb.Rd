@@ -27,9 +27,11 @@ de \code{\link[=gr_testar_modelos]{gr_testar_modelos()}} (\verb{<nome>_especific
 Requer os pacotes \code{duckdb} e \code{DBI}.
 }
 \examples{
-\dontrun{
-p <- cvm_painel(2014:2025)
-res <- gr_estimar_todos(p)
-gr_salvar_duckdb("gerenciamento.duckdb", painel = p, resultado = res)
+\donttest{
+if (requireNamespace("duckdb", quietly = TRUE) && requireNamespace("DBI", quietly = TRUE)) {
+  d <- gr_dados_exemplo()
+  res <- gr_estimar_todos(d)
+  gr_salvar_duckdb(tempfile(fileext = ".duckdb"), painel = d, resultado = res)
+}
 }
 }

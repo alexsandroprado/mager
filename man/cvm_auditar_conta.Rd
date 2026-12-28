@@ -20,7 +20,10 @@ maiúsculas).}
 (comparativo do ano anterior).}
 }
 \value{
-Tibble com as linhas encontradas (invisível).
+Tibble da classe \code{cvm_auditoria} com as linhas encontradas
+(\code{cd_cvm}, \code{dt_fim_exerc}, \code{cd_conta}, \code{ds_conta} e \code{vl_conta}). Ao ser
+impresso, mostra também as contas que \code{\link[=cvm_extrair_conta]{cvm_extrair_conta()}} manteria e
+o valor resultante (atributos \code{mantidas} e \code{valor}).
 }
 \description{
 Ferramenta de auditoria: para uma companhia, lista todas as linhas cuja
@@ -33,4 +36,14 @@ carteira e dá prioridade às linhas específicas de crédito na PCLD); para
 reproduzir a carteira do painel, informe em \code{excluir} as linhas que
 começam com provisão ou perda e os empréstimos a instituições
 financeiras (por exemplo, \code{excluir = "^Provis|^Perda|Institui..es"}).
+}
+\examples{
+bpa <- data.frame(
+  cd_cvm = 1L, dt_fim_exerc = as.Date("2023-12-31"), ordem_exerc = "ULTIMO",
+  cd_conta = c("1.02.03", "1.02.03.01", "1.02.03.02"),
+  ds_conta = c("Operacoes de Credito", "Emprestimos a Clientes",
+               "Emprestimos a Instituicoes Financeiras"),
+  vl_conta = c(590, 500, 90))
+cvm_auditar_conta(bpa, 1, "Empr.stimos")
+cvm_auditar_conta(bpa, 1, "Empr.stimos", excluir = "Institui")
 }
