@@ -114,7 +114,10 @@ vcov_cluster_firma <- function(m, dados) {
   # mesmo num data.frame reordenado ou filtrado.
   linhas <- match(rownames(stats::model.frame(m)), rownames(dados))
   if (anyNA(linhas)) stop("N\u00E3o foi poss\u00EDvel associar as observa\u00E7\u00F5es \u00E0s firmas.", call. = FALSE)
-  sandwich::vcovCL(m, cluster = dados$firma[linhas])
+  # HC1 em todos os modelos (lm e ivreg): o padrão do sandwich é HC1 só para
+  # lm; no ivreg seria HC0, e os erros-padrão da mesma tabela usariam
+  # correções de amostra pequena diferentes.
+  sandwich::vcovCL(m, cluster = dados$firma[linhas], type = "HC1")
 }
 
 # Caminho absoluto de um arquivo que ainda não existe. normalizePath() só

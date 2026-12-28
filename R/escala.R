@@ -84,8 +84,9 @@ ajuste_nivel <- function(nivel, mil) {
 # Corrige a escala das colunas monetárias de um painel com as colunas id,
 # ano, dt_fim_exerc, fonte, ativo_total, ativo_comparativo, dt_comparativo,
 # fonte_comparativo e escala_mil (uma linha por companhia e ano). Devolve o
-# painel sem as colunas auxiliares.
-corrigir_escala <- function(painel, colunas, id = "cd_cvm") {
+# painel sem as colunas auxiliares; com manter_ajuste = TRUE, mantém a coluna
+# `ajuste_escala` (potência de 10 aplicada; NA quando a escala é ambígua).
+corrigir_escala <- function(painel, colunas, id = "cd_cvm", manter_ajuste = FALSE) {
   painel$..id <- painel[[id]]
   prox <- painel %>%
     filter(!is.na(ativo_comparativo), !is.na(dt_comparativo)) %>%
@@ -118,8 +119,9 @@ corrigir_escala <- function(painel, colunas, id = "cd_cvm") {
             if (anulados > 0) paste0(" e ", anulados, " com escala amb\u00EDgua tiveram os valores anulados"),
             ".")
   }
+  p <- p %>% mutate(across(dplyr::all_of(colunas), ~ .x * 10^ajuste))
+  if (manter_ajuste) p$ajuste_escala <- p$ajuste
   p %>%
-    mutate(across(dplyr::all_of(colunas), ~ .x * 10^ajuste)) %>%
     select(-c(..id, comp_prox, fonte_prox, ano_prox, ativo_prox, liga, passo, segmento, nivel,
               ajuste, ativo_comparativo, dt_comparativo, fonte_comparativo, escala_mil))
 }

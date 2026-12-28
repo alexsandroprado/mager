@@ -161,6 +161,9 @@ gr_metodologia("metodologia.docx")                # versão editável em Word
 - Linhas repetidas nos arquivos da CVM (até 20 companhias por ano entre 2018 e
   2025) lidas uma só vez; contas com valores divergentes no mesmo documento
   tratadas como ausentes.
+- Valores originais, como publicados na DFP do próprio ano (padrão), ou
+  reapresentados, tomados do comparativo da DFP do ano seguinte
+  (`cvm_painel(valores = "reapresentados")`), como fazem as bases comerciais.
 - Consolidado quando existir, individual caso contrário, com decisão única por
   companhia e data; variações não são calculadas quando a base muda entre anos.
 - Contas das empresas extraídas pelos códigos padronizados da CVM, sem somar

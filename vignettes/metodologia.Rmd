@@ -111,6 +111,26 @@ fim, se o arquivo contiver mais de uma versão do mesmo documento, em razão de
 reapresentação, mantém-se a mais recente; nos arquivos consultados, contudo,
 cada documento constava em uma única versão.
 
+Outra forma de reapresentação é mais frequente: ao publicar a DFP de um ano,
+a companhia pode alterar o comparativo do ano anterior, em virtude de
+correção de erro, mudança de política contábil, operação descontinuada ou
+reclassificação de contas. Por padrão, o pacote utiliza os valores
+originais, isto é, os publicados na DFP do próprio ano, que são os números
+conhecidos pelo mercado naquela data e que refletem as escolhas dos gestores
+no momento da divulgação. Bases comerciais costumam adotar os valores
+reapresentados, o que explica parte das diferenças em relação a elas. Com
+`cvm_painel(valores = "reapresentados")`, as contas de cada ano passam a vir
+do comparativo da DFP do ano seguinte, desde que se refiram ao mesmo exercício
+e à mesma origem (consolidado ou individual) e que o comparativo tenha ativo
+total positivo; nos demais casos, e no último ano do painel, mantêm-se os
+valores originais. Nas DFPs de 2014 a 2025, 1.611 das 5.379 firmas-ano
+tiveram ao menos uma conta alterada pelo comparativo seguinte, com maior
+frequência no fluxo de caixa operacional (13,3% das firmas-ano), nas despesas
+administrativas (8,9%), no ativo total e no custo dos produtos vendidos (7,7%
+cada) e na receita (6,7%). Em uma conferência com os valores do Yahoo Finance
+para 52 grandes companhias, a proporção de valores com diferença de até 0,5%
+passou de 94,6%, com os valores originais, para 97,8%, com os reapresentados.
+
 Os arquivos da CVM também contêm linhas repetidas. Nas DFPs de 2018 a 2025,
 exceto a de 2020, de 2 a 20 companhias por ano (11 em 2022 e 20 em 2023)
 tiveram linhas, em geral a demonstração inteira, gravadas mais de uma vez no
@@ -634,7 +654,11 @@ versões agrupadas (*pooled*) dos modelos, com efeitos fixos de setor e de ano
 (`gr_tabela()`). Como a mesma companhia aparece em vários anos, os resíduos
 são correlacionados dentro da firma, e os erros-padrão convencionais de
 mínimos quadrados subestimam a incerteza das estimativas (Petersen, 2009).
-Por esse motivo, os erros-padrão são agrupados por firma; com os dados da CVM,
+Por esse motivo, os erros-padrão são agrupados por firma, com a mesma correção
+para amostras pequenas em todos os modelos, inclusive no de variáveis
+instrumentais: o fator $G/(G-1) \cdot (N-1)/(N-K)$, em que $G$ é o número de
+firmas, $N$ o de observações e $K$ o de parâmetros (Cameron; Miller, 2015);
+com os dados da CVM,
 os erros agrupados dos coeficientes da variação da receita e do imobilizado no
 modelo de Jones foram, respectivamente, 1,6 e 2,5 vezes maiores que os
 convencionais. No modelo de PCLD, os erros são agrupados por instituição; com
@@ -682,11 +706,11 @@ ligeiramente em razão de reapresentações e atualizações das bases da CVM.
 | Variável | Jones | Kothari *et al.* | Kang e Sivaramakrishnan | McNichols |
 |---|---|---|---|---|
 | Intercepto | -0,077*** (0,022) | -0,088*** (0,017) | -0,065*** (0,021) | -0,005 (0,010) |
-| $1/A_{t-1}$ | -0,505 (0,499) | 1,221 (0,826) | 0,060 (0,478) | |
+| $1/A_{t-1}$ | -0,505 (0,499) | 1,221 (0,826) | 0,060 (0,481) | |
 | $\Delta REV$ | 0,145*** (0,022) | -0,009 (0,017) | | 0,135*** (0,015) |
 | $PPE$ | -0,056* (0,029) | -0,021 (0,020) | -0,013 (0,029) | -0,011 (0,009) |
 | $ROA$ | | 0,701*** (0,041) | | |
-| $\widehat{REC}$ | | | 0,249*** (0,069) | |
+| $\widehat{REC}$ | | | 0,249*** (0,070) | |
 | $CFO_{t-1}$ | | | | 0,248*** (0,037) |
 | $CFO_t$ | | | | -0,400*** (0,042) |
 | $CFO_{t+1}$ | | | | 0,169*** (0,034) |

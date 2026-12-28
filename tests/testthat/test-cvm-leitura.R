@@ -311,3 +311,66 @@ test_that("escala monetária trocada é corrigida pelo comparativo e pela sequê
   expect_equal(out$ativo_total[12:13], c(1000, 1100))
   expect_false(any(MAGER:::aux_escala %in% names(out)))
 })
+
+test_that("comparativo do documento é extraído com a origem e o ano do documento", {
+  x <- MAGER:::painel_ano_empresas(2099, "con_ind", pasta, FALSE, comparativos = TRUE)
+  expect_named(x, c("atual", "comparativo"))
+  c1 <- x$comparativo[x$comparativo$cd_cvm == 1001, ]
+  a1 <- x$atual[x$atual$cd_cvm == 1001, ]
+  expect_equal(nrow(c1), 1)
+  expect_equal(c1$dt_fim_exerc, as.Date("2098-12-31"))
+  expect_equal(c1$ano_documento, 2099L)
+  expect_equal(c1$fonte, a1$fonte)
+  # O comparativo vem na mesma escala do exercício corrente (900 para 1.000)
+  expect_equal(c1$ativo_total / a1$ativo_total, 0.9)
+  expect_equal(c1$receita / a1$receita, 0.9)
+  expect_equal(c1$cfo / a1$cfo, 0.9)
+  # Sem comparativos, o formato de antes
+  expect_s3_class(MAGER:::painel_ano_empresas(2099, "con_ind", pasta, FALSE), "data.frame")
+})
+
+test_that("valores reapresentados substituem os originais só no mesmo exercício e origem", {
+  dt <- function(a) as.Date(paste0(a, "-12-31"))
+  p <- tibble::tibble(
+    cd_cvm = c(1L, 1L, 2L, 2L, 3L, 3L, 4L, 4L),
+    ano = rep(2018:2019, 4),
+    dt_fim_exerc = dt(rep(2018:2019, 4)),
+    fonte = c("con", "con", "ind", "ind", "ind", "con", "ind", "ind"),
+    ajuste_escala = c(0, 0, 0, 3, 0, 0, 0, NA),
+    ativo_total = c(100, 120, 50e3, 60e3, 10, 11, 7, NA),
+    receita = c(80, 90, 40e3, 45e3, 5, 6, 3, NA))
+  comp <- tibble::tibble(
+    cd_cvm = c(1L, 2L, 3L, 4L),
+    dt_fim_exerc = dt(2018),
+    fonte = c("con", "ind", "con", "ind"),
+    ano_documento = 2019L,
+    ativo_total = c(105, 55, 12, 8),
+    receita = c(NA, 40, 6, 4))
+  expect_message(out <- MAGER:::reapresentar(p, comp, c("ativo_total", "receita")),
+                 "2 firmas-ano com valores reapresentados")
+  out <- out[order(out$cd_cvm, out$ano), ]
+  # 1: ativo reapresentado; receita sem comparativo fica a original
+  expect_equal(out$ativo_total[1], 105)
+  expect_equal(out$receita[1], 80)
+  # 2: o documento de 2019 tinha a escala trocada (ajuste 3): o comparativo
+  # também é corrigido
+  expect_equal(out$ativo_total[3], 55e3)
+  expect_equal(out$receita[3], 40e3)
+  # 3: comparativo consolidado, original individual: nada muda
+  expect_equal(out$ativo_total[5], 10)
+  # 4: escala ambígua no documento seguinte: o comparativo não é usado
+  expect_equal(out$ativo_total[7], 7)
+  expect_equal(out$reapresentado, c(TRUE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE))
+  # O último ano de cada firma não muda
+  expect_equal(out$ativo_total[c(2, 4, 6)], c(120, 60e3, 11))
+})
+
+test_that("comparativo zerado não apaga os valores originais", {
+  p <- tibble::tibble(cd_cvm = 1L, ano = 2018:2019, dt_fim_exerc = as.Date(c("2018-12-31", "2019-12-31")),
+                      fonte = "con", ajuste_escala = 0, ativo_total = c(100, 110), receita = c(50, 60))
+  comp <- tibble::tibble(cd_cvm = 1L, dt_fim_exerc = as.Date("2018-12-31"), fonte = "con",
+                         ano_documento = 2019L, ativo_total = 0, receita = 0)
+  expect_message(out <- MAGER:::reapresentar(p, comp, c("ativo_total", "receita")), "0 firmas-ano")
+  expect_equal(out$ativo_total, c(100, 110))
+  expect_equal(out$receita, c(50, 60))
+})

@@ -9,7 +9,8 @@ cvm_painel(
   tipo = c("con_ind", "con", "ind"),
   apenas_categoria_A = TRUE,
   pasta = cvm_pasta_cache(),
-  baixar = TRUE
+  baixar = TRUE,
+  valores = c("originais", "reapresentados")
 )
 }
 \arguments{
@@ -29,6 +30,10 @@ Categoria A.}
 
 \item{baixar}{Se \code{TRUE}, baixa os arquivos que faltarem e atualiza os
 desatualizados (ver \code{\link[=cvm_baixar_dfp]{cvm_baixar_dfp()}}).}
+
+\item{valores}{\code{"originais"} (padrão), valores como publicados na DFP do
+próprio ano, ou \code{"reapresentados"}, valores do comparativo da DFP do
+ano seguinte. Ver a seção "Valores originais ou reapresentados".}
 }
 \value{
 Tibble com uma linha por firma-ano.
@@ -72,8 +77,33 @@ família Jones (ver \code{\link[=cvm_painel_financeiras]{cvm_painel_financeiras(
 }
 }
 
+\section{Valores originais ou reapresentados}{
+
+Por padrão (\code{valores = "originais"}), cada firma-ano traz os valores da DFP
+do próprio ano, como foram publicados. É a escolha usual em pesquisas de
+gerenciamento de resultados, pois são os números que o mercado conheceu e
+que refletem as escolhas dos gestores naquela data. Bases comerciais
+costumam usar os valores reapresentados, que a companhia publica como
+comparativo na DFP do ano seguinte (após correção de erro, mudança de
+política contábil, operação descontinuada ou reclassificação); por isso,
+alguns valores diferem dos dessas bases.
+
+Com \code{valores = "reapresentados"}, as contas de cada ano passam a vir do
+comparativo (\code{PENÚLTIMO}) da DFP do ano seguinte, desde que seja o mesmo
+exercício e a mesma origem (consolidado ou individual); o comparativo
+recebe a correção de escala do documento em que está. Contas sem
+comparativo, comparativos sem ativo total positivo (zerados ou em outro
+plano de contas) e o último ano de \code{anos} (que não tem DFP seguinte no
+painel) ficam com os valores originais. A coluna \code{reapresentado} indica
+as firmas-ano em que alguma conta mudou. A regra de exercícios com menos
+de 12 meses continua valendo.
+}
+
 \examples{
 \dontrun{
 painel <- cvm_painel(2014:2025)
+# Valores reapresentados (comparativo da DFP seguinte), como em bases
+# comerciais
+painel_r <- cvm_painel(2014:2025, valores = "reapresentados")
 }
 }

@@ -6,6 +6,11 @@ Primeira versão.
   CVM em painel firma-ano (`cvm_painel()` e `cvm_painel_financeiras()`), com
   correção da escala monetária, tratamento de exercícios irregulares e de
   linhas repetidas.
+* `cvm_painel(valores = "reapresentados")` usa os valores reapresentados no
+  comparativo da DFP do ano seguinte, em vez dos originais (padrão).
+* Erros-padrão agrupados por firma com a mesma correção para amostras
+  pequenas (HC1) em todos os modelos agrupados, inclusive no de Kang e
+  Sivaramakrishnan.
 * Modelos de accruals discricionários: Jones, Jones Modificado, Kothari,
   Leone e Wasley, Kang e Sivaramakrishnan, Dechow e Dichev, McNichols e Paulo
   (2007); atividades reais anormais de Roychowdhury (2006); provisão

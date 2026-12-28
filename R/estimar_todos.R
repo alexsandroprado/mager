@@ -230,7 +230,7 @@ gr_dllp <- function(dados, preparar = TRUE, pcld_positiva = FALSE, carteira_min 
   prep$dllp <- NA_real_
   prep$dllp[ok] <- stats::residuals(mod)
   structure(list(dados = prep, modelo = mod,
-                 vcov = sandwich::vcovCL(mod, cluster = prep$firma[ok])),
+                 vcov = sandwich::vcovCL(mod, cluster = prep$firma[ok], type = "HC1")),
             class = "gr_dllp")
 }
 
