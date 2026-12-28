@@ -935,6 +935,31 @@ bancos <- cvm_painel_financeiras(2014:2025,
 dllp <- gr_dllp(bancos)
 ```
 
+Como a CVM continua atualizando os arquivos depois de publicados, com
+entregas tardias e reapresentações (as DFPs dos últimos cinco anos são
+regravadas toda semana), a mesma chamada, feita em datas diferentes, pode
+produzir resultados ligeiramente distintos. Para que a pesquisa possa ser
+reproduzida, o pacote anota cada download na pasta dos arquivos e associa a
+cada painel e resultado a lista dos arquivos utilizados, com a data do
+download e o código MD5 que identifica a versão de cada arquivo
+(`cvm_fontes()`). Essa lista é gravada na aba `fontes_cvm` de
+`gr_exportar_resultados()` e na planilha de `cvm_exportar_layout()`.
+Recomenda-se, assim, (i) informar no trabalho a data de download dos dados;
+(ii) guardar a tabela de fontes e uma cópia da pasta dos arquivos
+(`cvm_pasta_cache()`); e (iii) durante o projeto, impedir a atualização
+automática dos arquivos com `options(MAGER.max_idade_dias = Inf)`. Quem for
+replicar o estudo pode verificar, com `cvm_conferir_fontes()`, se dispõe
+exatamente das mesmas versões dos arquivos:
+
+```{r, eval = FALSE}
+options(MAGER.max_idade_dias = Inf)      # não atualiza os arquivos já baixados
+cvm_fontes(res)                          # arquivos, datas de download e MD5
+gr_exportar_resultados(res, "resultados.xlsx")   # inclui a aba fontes_cvm
+
+fontes <- readxl::read_excel("resultados.xlsx", sheet = "fontes_cvm")
+cvm_conferir_fontes(fontes)              # mesmas versões dos arquivos?
+```
+
 Com dados de outras fontes, utiliza-se o layout de planilha:
 
 ```{r, eval = FALSE}

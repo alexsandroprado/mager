@@ -53,6 +53,7 @@ gr_estimar_todos <- function(dados, preparar = TRUE, exigir_receita_positiva = T
                              criterio_iv = c("ambos", "cragg_donald", "f_individual"),
                              n_min_anos_aq = 3, n_min_paulo = 30, verbose = TRUE) {
   criterio_iv <- match.arg(criterio_iv)
+  fontes <- cvm_fontes(dados)
   prep <- if (preparar) {
     gr_preparar(dados, exigir_receita_positiva = exigir_receita_positiva, winsorizar = winsorizar)
   } else {
@@ -136,7 +137,7 @@ gr_estimar_todos <- function(dados, preparar = TRUE, exigir_receita_positiva = T
 
   structure(list(dados = prep, da = da, aq = gr_qualidade_accruals(dd, n_min_anos_aq),
                  modelos = modelos[manter], vcov = vc,
-                 diagnostico_ks = attr(ks, "diagnostico")),
+                 diagnostico_ks = attr(ks, "diagnostico"), fontes_cvm = fontes),
             class = "gr_resultado")
 }
 
@@ -161,7 +162,23 @@ print.gr_resultado <- function(x, ...) {
   }
   cat("\nFirmas com qualidade dos accruals (Dechow-Dichev):", nrow(x$aq), "\n")
   cat("Use gr_tabela() para a tabela dos modelos e $da para os accruals.\n")
+  resumo_fontes(x$fontes_cvm)
   invisible(x)
+}
+
+# Uma linha sobre os arquivos da CVM usados (data dos arquivos e onde ver os
+# identificadores).
+resumo_fontes <- function(f) {
+  if (is.null(f) || nrow(f) == 0) return(invisible())
+  datas <- dplyr::coalesce(f$baixado_em, f$conferido_em)
+  anos <- f$ano[grepl("^dfp", f$arquivo) & !is.na(f$ano)]
+  dfp <- if (length(anos) == 0) "arquivos" else if (min(anos) == max(anos)) paste("DFP", anos[1]) else
+    paste0("DFP ", min(anos), " a ", max(anos))
+  periodo <- if (all(is.na(datas))) NA_character_ else format(range(as.Date(datas), na.rm = TRUE), "%d/%m/%Y")
+  cat("Dados da CVM: ", dfp, " (", nrow(f), if (nrow(f) == 1) " arquivo" else " arquivos",
+      if (!anyNA(periodo)) paste0(", de ", if (periodo[1] == periodo[2]) periodo[1] else
+        paste(periodo, collapse = " a ")), "); identificadores em cvm_fontes().\n", sep = "")
+  invisible()
 }
 
 #' Modelo de provisão discricionária para créditos de liquidação duvidosa
@@ -213,6 +230,7 @@ print.gr_resultado <- function(x, ...) {
 #' res
 gr_dllp <- function(dados, preparar = TRUE, pcld_positiva = FALSE, carteira_min = 0.05,
                     winsorizar = 0.01, efeitos_ano = TRUE, n_min = 10) {
+  fontes <- cvm_fontes(dados)
   prep <- if (preparar) {
     gr_preparar_dllp(dados, pcld_positiva = pcld_positiva, carteira_min = carteira_min,
                      winsorizar = winsorizar)
@@ -230,7 +248,8 @@ gr_dllp <- function(dados, preparar = TRUE, pcld_positiva = FALSE, carteira_min 
   prep$dllp <- NA_real_
   prep$dllp[ok] <- stats::residuals(mod)
   structure(list(dados = prep, modelo = mod,
-                 vcov = sandwich::vcovCL(mod, cluster = prep$firma[ok], type = "HC1")),
+                 vcov = sandwich::vcovCL(mod, cluster = prep$firma[ok], type = "HC1"),
+                 fontes_cvm = fontes),
             class = "gr_dllp")
 }
 
@@ -242,6 +261,7 @@ print.gr_dllp <- function(x, ...) {
   ct <- coef_agrupado(x$modelo, x$vcov)
   print(ct[!startsWith(ct$termo, "factor("), ], row.names = FALSE)
   cat("\n(erros-padr\u00E3o agrupados por institui\u00E7\u00E3o; efeitos de ano omitidos)\n")
+  resumo_fontes(x$fontes_cvm)
   invisible(x)
 }
 

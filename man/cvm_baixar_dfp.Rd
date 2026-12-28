@@ -47,6 +47,10 @@ possível, são baixados de novo os arquivos do ano corrente e dos quatro
 anteriores. Se o novo download falhar, a versão já baixada é mantida.
 Para mudar o prazo em todas as funções, use
 \code{options(MAGER.max_idade_dias = 60)}; para nunca atualizar, \code{Inf}.
+
+Cada download bem-sucedido é anotado no arquivo \code{MAGER_downloads.csv} da
+pasta (data e hora, endereço, tamanho e MD5), e os painéis guardam a lista
+dos arquivos usados (ver \code{\link[=cvm_fontes]{cvm_fontes()}}).
 }
 
 \examples{

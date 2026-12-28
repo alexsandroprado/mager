@@ -36,7 +36,9 @@ próprio ano, ou \code{"reapresentados"}, valores do comparativo da DFP do
 ano seguinte. Ver a seção "Valores originais ou reapresentados".}
 }
 \value{
-Tibble com uma linha por firma-ano.
+Tibble com uma linha por firma-ano. O atributo \code{fontes_cvm} lista
+os arquivos da CVM usados, com o identificador da versão de cada um (ver
+\code{\link[=cvm_fontes]{cvm_fontes()}}).
 }
 \description{
 Baixa (se necessário) e lê as DFPs dos anos pedidos e monta um painel com

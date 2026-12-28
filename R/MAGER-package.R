@@ -64,7 +64,7 @@
 # Colunas usadas com avaliação não padrão (evita NOTEs do R CMD check)
 utils::globalVariables(c(
   ".", "ano", "ano_ref", "aplicacoes_cp", "ativo_circulante", "ativo_medio", "ativo_total",
-  "ativo_total_t1", "ajuste_escala", "ajuste_doc", "ano_documento", "caixa", "caixa_e_aplic", "carteira_credito",
+  "ativo_total_t1", "ajuste_escala", "ajuste_doc", "ano_documento", "baixado_em", "conferido_em", "tamanho_bytes", "md5_registrado", "caixa", "caixa_e_aplic", "carteira_credito",
   "carteira_t1", "categ_reg", "cd_conta", "cd_cvm", "cfo", "cfo_esc",
   "cfo_t_dd", "cfo_tm1", "cfo_tm1_dd", "cfo_tp1", "cfo_tp1_dd",
   "contas_receber", "contas_receber_t1", "da_jones", "da_jones_mod",

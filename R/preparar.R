@@ -111,6 +111,7 @@ preparar_colunas_paulo <- function(dados) {
 gr_preparar <- function(dados, exigir_receita_positiva = TRUE, winsorizar = 0.01,
                         excluir_financeiras = TRUE) {
   exigir_colunas(dados, colunas_obrigatorias_empresas, "gr_preparar()")
+  fontes <- cvm_fontes(dados)
   dados <- tibble::as_tibble(dados)
   if (excluir_financeiras && "eh_financeira" %in% names(dados)) {
     dados <- dados %>% filter(!dplyr::coalesce(as.logical(eh_financeira), FALSE))
@@ -197,6 +198,7 @@ gr_preparar <- function(dados, exigir_receita_positiva = TRUE, winsorizar = 0.01
            dlucro_x_d = dlucro_t1 * d_dlucro_t1)
   if (!tem_fonte) dados$fonte <- NULL
   attr(dados, "gr_preparado") <- TRUE
+  attr(dados, "fontes_cvm") <- fontes
   dados
 }
 
@@ -238,6 +240,7 @@ gr_preparar_dllp <- function(dados, pcld_positiva = FALSE, carteira_min = 0.05,
                              winsorizar = 0.01) {
   exigir_colunas(dados, c("firma", "ano", "ativo_total", "carteira_credito", "pcld",
                           "lucro_liquido"), "gr_preparar_dllp()")
+  fontes <- cvm_fontes(dados)
   dados <- tibble::as_tibble(dados) %>%
     mutate(ano = as.integer(ano),
            across(c(ativo_total, carteira_credito, pcld, lucro_liquido), as.numeric))
@@ -282,5 +285,6 @@ gr_preparar_dllp <- function(dados, pcld_positiva = FALSE, carteira_min = 0.05,
   if (!tem_fonte) dados$fonte <- NULL
   if (!tem_base) dados$carteira_liquida <- NULL
   attr(dados, "gr_preparado_dllp") <- TRUE
+  attr(dados, "fontes_cvm") <- fontes
   dados
 }

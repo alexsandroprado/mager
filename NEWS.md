@@ -8,6 +8,13 @@ Primeira versão.
   linhas repetidas.
 * `cvm_painel(valores = "reapresentados")` usa os valores reapresentados no
   comparativo da DFP do ano seguinte, em vez dos originais (padrão).
+* Reprodutibilidade: cada download fica anotado em `MAGER_downloads.csv`, e
+  painéis e resultados guardam os arquivos da CVM usados, com a data do
+  download e o MD5 de cada um (`cvm_fontes()`, aba `fontes_cvm` de
+  `gr_exportar_resultados()` e de `cvm_exportar_layout()`).
+  `cvm_conferir_fontes()` verifica se os arquivos de uma pasta são as mesmas
+  versões usadas numa pesquisa.
+* Checagem automática do pacote em Windows, macOS e Linux (GitHub Actions).
 * Erros-padrão agrupados por firma com a mesma correção para amostras
   pequenas (HC1) em todos os modelos agrupados, inclusive no de Kang e
   Sivaramakrishnan.

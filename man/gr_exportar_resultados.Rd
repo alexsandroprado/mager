@@ -23,7 +23,9 @@ qualidade dos accruals por firma, os coeficientes dos modelos agrupados
 fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 \code{instrumentos_ks}) e, se houver, a provisão discricionária dos bancos.
 Com um objeto de \code{\link[=gr_testar_modelos]{gr_testar_modelos()}}, grava as abas \code{especificacao} e
-\code{poder}.
+\code{poder}. Quando os dados vieram da CVM, a aba \code{fontes_cvm} lista os
+arquivos usados e o identificador (MD5) da versão de cada um (ver
+\code{\link[=cvm_fontes]{cvm_fontes()}}).
 }
 \examples{
 res <- gr_estimar_todos(gr_dados_exemplo())

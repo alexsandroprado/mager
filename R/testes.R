@@ -170,6 +170,7 @@ gr_testar_modelos <- function(dados, modelos = names(rotulos_testes), n_amostra 
   }
 
   structure(list(especificacao = especificacao, poder = poder, n_base = nrow(base),
+                 fontes_cvm = cvm_fontes(dados),
                  parametros = list(modelos = modelos, n_amostra = n_amostra, n_rep = n_rep,
                                    alfa = alfa, vendas_prazo = vendas_prazo, semente = semente)),
             class = "gr_testes")

@@ -1,6 +1,7 @@
 # MAGER <img src="man/figures/logo.png" align="right" height="139" alt="Logotipo do MAGER" />
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/alexsandroprado/mager/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/alexsandroprado/mager/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![Versão do pacote](https://img.shields.io/github/r-package/v/alexsandroprado/mager)](https://github.com/alexsandroprado/mager/blob/main/DESCRIPTION)
 [![Licença: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/alexsandroprado/mager/blob/main/LICENSE.md)
@@ -101,6 +102,26 @@ prazo é ajustável com `options(MAGER.max_idade_dias = 60)`. Como a DFP é
 entregue em até três meses após o fim do exercício, o arquivo do ano corrente
 (e o do ano anterior, até abril) está incompleto; o pacote avisa quando esses
 anos são pedidos.
+
+### Reprodutibilidade
+
+Como os arquivos da CVM mudam com o tempo, a mesma chamada feita em datas
+diferentes pode dar resultados um pouco diferentes. O pacote registra, para
+cada painel e resultado, os arquivos usados, a data do download e o MD5 que
+identifica a versão de cada um:
+
+```r
+cvm_fontes(res)                      # arquivos, datas e MD5 usados no resultado
+gr_exportar_resultados(res, "resultados.xlsx")  # inclui a aba fontes_cvm
+options(MAGER.max_idade_dias = Inf)  # durante o projeto, não atualiza os arquivos
+
+# Quem for replicar confere se tem as mesmas versões dos arquivos
+fontes <- readxl::read_excel("resultados.xlsx", sheet = "fontes_cvm")
+cvm_conferir_fontes(fontes)
+```
+
+Para publicar, informe a data de download e guarde a tabela de `cvm_fontes()`
+e uma cópia da pasta `cvm_pasta_cache()`.
 
 ## Uso 2: layout de planilha
 

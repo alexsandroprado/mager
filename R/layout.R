@@ -47,7 +47,8 @@ instrucoes_layout <- function() {
     "4. Fluxos (receita, custos, despesas, lucro, CFO, PCLD) s\u00E3o do exerc\u00EDcio completo de 12 meses; saldos (ativo, contas a receber etc.) s\u00E3o do fim do exerc\u00EDcio.",
     "5. Inclua o ano anterior ao primeiro ano do estudo (serve como t-1) e, para o McNichols e o Dechow-Dichev, o ano seguinte ao \u00FAltimo (CFO de t+1). Os modelos de Kang e Sivaramakrishnan e de Paulo e os custos de produ\u00E7\u00E3o de Roychowdhury exigem tamb\u00E9m t-2: para cobrir o primeiro ano do estudo, inclua os dois anos anteriores.",
     "6. A aba 'dicionario' descreve cada coluna e indica a conta correspondente na DFP da CVM. Colunas extras s\u00E3o ignoradas.",
-    "7. Depois de preencher, rode no R: res <- gr_layout_estimar(\"este_arquivo.xlsx\", arquivo_saida = \"resultados.xlsx\")"
+    "7. Depois de preencher, rode no R: res <- gr_layout_estimar(\"este_arquivo.xlsx\", arquivo_saida = \"resultados.xlsx\")",
+    "8. Quando existe, a aba 'fontes_cvm' lista os arquivos da CVM de onde vieram os dados, com a data do download e o MD5 que identifica a vers\u00E3o de cada um. Mantenha-a no arquivo: ela passa para os resultados."
   ))
 }
 
@@ -59,14 +60,31 @@ modelo_vazio <- function(colunas) {
   tibble::as_tibble(stats::setNames(tipos, colunas))
 }
 
-escrever_layout <- function(arquivo, empresas, bancos, sobrescrever) {
+escrever_layout <- function(arquivo, empresas, bancos, sobrescrever, fontes = NULL) {
   if (file.exists(arquivo) && !sobrescrever) {
     stop("O arquivo ", arquivo, " j\u00E1 existe. Use sobrescrever = TRUE.", call. = FALSE)
   }
-  writexl::write_xlsx(list(instrucoes = instrucoes_layout(), empresas = empresas,
-                           bancos = bancos, dicionario = dicionario_layout()),
-                      path = arquivo)
+  abas <- list(instrucoes = instrucoes_layout(), empresas = empresas,
+               bancos = bancos, dicionario = dicionario_layout())
+  if (!is.null(fontes) && nrow(fontes) > 0) abas$fontes_cvm <- fontes_para_planilha(fontes)
+  writexl::write_xlsx(abas, path = arquivo)
   invisible(arquivo)
+}
+
+# Datas como texto (UTC), para a planilha não depender do fuso do Excel.
+fontes_para_planilha <- function(f) {
+  f %>% mutate(across(c(baixado_em, conferido_em), ~ format(.x, "%Y-%m-%d %H:%M:%S", tz = "UTC")))
+}
+
+# Lê a aba fontes_cvm de um layout exportado por cvm_exportar_layout(), se
+# houver.
+ler_fontes_layout <- function(arquivo) {
+  if (!tolower(tools::file_ext(arquivo)) %in% c("xlsx", "xls")) return(NULL)
+  if (!"fontes_cvm" %in% readxl::excel_sheets(arquivo)) return(NULL)
+  f <- readxl::read_excel(arquivo, sheet = "fontes_cvm", col_types = "text")
+  if (!all(c("arquivo", "md5") %in% names(f))) return(NULL)
+  f %>% mutate(ano = suppressWarnings(as.integer(ano)), tamanho_bytes = as.numeric(tamanho_bytes),
+               across(c(baixado_em, conferido_em), ~ as.POSIXct(.x, tz = "UTC")))
 }
 
 #' Gera o layout de planilha para estimar os modelos
@@ -318,6 +336,7 @@ gr_layout_estimar <- function(arquivo, arquivo_saida = NULL, exigir_receita_posi
                               n_min_paulo = 30, pcld_positiva = FALSE, carteira_min = 0.05,
                               decimal = NULL) {
   criterio_iv <- match.arg(criterio_iv)
+  fontes <- ler_fontes_layout(arquivo)
   emp <- gr_layout_ler(arquivo, "empresas", decimal)
   eh_xlsx <- tolower(tools::file_ext(arquivo)) %in% c("xlsx", "xls")
   ban <- if (eh_xlsx) gr_layout_ler(arquivo, "bancos", decimal) else NULL
@@ -337,6 +356,10 @@ gr_layout_estimar <- function(arquivo, arquivo_saida = NULL, exigir_receita_posi
                warning("Modelo de PCLD n\u00E3o estimado: ", conditionMessage(e), call. = FALSE)
                NULL
              })
+  }
+  if (!is.null(fontes)) {
+    if (!is.null(res_emp)) res_emp$fontes_cvm <- fontes
+    if (!is.null(res_ban)) res_ban$fontes_cvm <- fontes
   }
   out <- structure(list(empresas = res_emp, bancos = res_ban), class = "gr_layout_resultado")
   if (!is.null(arquivo_saida)) gr_exportar_resultados(out, arquivo_saida)
@@ -369,7 +392,9 @@ tabela_coeficientes <- function(modelos, vcovs) {
 #' fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 #' `instrumentos_ks`) e, se houver, a provisão discricionária dos bancos.
 #' Com um objeto de [gr_testar_modelos()], grava as abas `especificacao` e
-#' `poder`.
+#' `poder`. Quando os dados vieram da CVM, a aba `fontes_cvm` lista os
+#' arquivos usados e o identificador (MD5) da versão de cada um (ver
+#' [cvm_fontes()]).
 #'
 #' @param resultado Objeto de [gr_estimar_todos()], [gr_dllp()],
 #'   [gr_layout_estimar()] ou [gr_testar_modelos()].
@@ -380,9 +405,11 @@ tabela_coeficientes <- function(modelos, vcovs) {
 #' res <- gr_estimar_todos(gr_dados_exemplo())
 #' gr_exportar_resultados(res, tempfile(fileext = ".xlsx"))
 gr_exportar_resultados <- function(resultado, arquivo) {
+  fontes <- cvm_fontes(resultado)
   if (inherits(resultado, "gr_testes")) {
-    writexl::write_xlsx(list(especificacao = resultado$especificacao, poder = resultado$poder),
-                        path = arquivo)
+    abas <- list(especificacao = resultado$especificacao, poder = resultado$poder)
+    if (!is.null(fontes) && nrow(fontes) > 0) abas$fontes_cvm <- fontes_para_planilha(fontes)
+    writexl::write_xlsx(abas, path = arquivo)
     message("Resultados gravados em ", arquivo)
     return(invisible(arquivo))
   }
@@ -405,6 +432,7 @@ gr_exportar_resultados <- function(resultado, arquivo) {
       stats::setNames(list(ban$vcov), "PCLD discricion\u00E1ria"))
   }
   if (length(abas) == 0) stop("Nada a exportar.", call. = FALSE)
+  if (!is.null(fontes) && nrow(fontes) > 0) abas$fontes_cvm <- fontes_para_planilha(fontes)
   writexl::write_xlsx(abas, path = arquivo)
   message("Resultados gravados em ", arquivo)
   invisible(arquivo)
@@ -438,6 +466,7 @@ cvm_exportar_layout <- function(anos, arquivo = "layout_gerenciamento_cvm.xlsx",
     stop("O arquivo ", arquivo, " j\u00E1 existe. Use sobrescrever = TRUE.", call. = FALSE)
   }
   p <- cvm_painel(anos, tipo, apenas_categoria_A, pasta, baixar)
+  fontes <- cvm_fontes(p)
   emp <- p %>%
     filter(!eh_financeira) %>%
     select(dplyr::all_of(colunas_layout_empresas), setor_cadastro)
@@ -447,7 +476,7 @@ cvm_exportar_layout <- function(anos, arquivo = "layout_gerenciamento_cvm.xlsx",
   } else {
     modelo_vazio(colunas_layout_bancos)
   }
-  escrever_layout(arquivo, emp, ban, sobrescrever)
+  escrever_layout(arquivo, emp, ban, sobrescrever, fontes)
   message("Layout gravado em ", arquivo, " (", nrow(emp), " linhas de empresas, ",
           nrow(ban), " de bancos).")
   invisible(list(empresas = emp, bancos = ban))

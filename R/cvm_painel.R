@@ -299,7 +299,9 @@ intervalo_balanco <- function(bpa) {
 #' @param valores `"originais"` (padrão), valores como publicados na DFP do
 #'   próprio ano, ou `"reapresentados"`, valores do comparativo da DFP do
 #'   ano seguinte. Ver a seção "Valores originais ou reapresentados".
-#' @return Tibble com uma linha por firma-ano.
+#' @return Tibble com uma linha por firma-ano. O atributo `fontes_cvm` lista
+#'   os arquivos da CVM usados, com o identificador da versão de cada um (ver
+#'   [cvm_fontes()]).
 #' @export
 #' @examples
 #' \dontrun{
@@ -366,7 +368,7 @@ cvm_painel <- function(anos, tipo = c("con_ind", "con", "ind"), apenas_categoria
     painel <- painel[!fora, ]
   }
 
-  painel %>%
+  out <- painel %>%
     group_by(firma) %>%
     mutate(eh_financeira = stringr::str_detect(setor, stringr::regex(padrao_financeiras, ignore_case = TRUE)) |
              any(dplyr::coalesce(as.logical(plano_financeiro), FALSE))) %>%
@@ -375,6 +377,9 @@ cvm_painel <- function(anos, tipo = c("con_ind", "con", "ind"), apenas_categoria
     select(firma, nome, ano, dt_fim_exerc, setor, setor_cadastro, categ_reg, fonte,
            dias_exercicio, intervalo_balanco, plano_financeiro, eh_financeira,
            dplyr::any_of("reapresentado"), dplyr::all_of(colunas_empresas))
+  attr(out, "fontes_cvm") <- descrever_fontes(c(caminho_dfp(anos, pasta),
+                                                file.path(pasta, "cad_cia_aberta.csv")))
+  out
 }
 
 # Despesa de PCLD pela descrição. Primeiro, as linhas específicas de crédito
@@ -590,11 +595,13 @@ cvm_painel_financeiras <- function(anos, firmas = NULL, tipo = c("con_ind", "con
   if (any(curtos)) {
     message(sum(curtos), " exerc\u00EDcios que n\u00E3o cobrem 12 meses tiveram PCLD e lucro anulados.")
   }
-  painel %>%
+  out <- painel %>%
     mutate(across(dplyr::any_of(c("pcld", "lucro_liquido", "resultado_intermediacao")),
                   ~ dplyr::if_else(curtos, NA_real_, .x))) %>%
     arrange(firma, ano) %>%
     select(firma, nome, ano, dt_fim_exerc, fonte, ativo_total, carteira_credito, carteira_liquida,
            dplyr::all_of(setdiff(colunas_bancos, c("ativo_total", "carteira_credito"))),
            dias_exercicio, intervalo_balanco)
+  attr(out, "fontes_cvm") <- descrever_fontes(caminho_dfp(anos, pasta))
+  out
 }

@@ -116,6 +116,10 @@ avisar_dfp_incompleta <- function(anos, hoje = Sys.Date()) {
 #' Para mudar o prazo em todas as funções, use
 #' `options(MAGER.max_idade_dias = 60)`; para nunca atualizar, `Inf`.
 #'
+#' Cada download bem-sucedido é anotado no arquivo `MAGER_downloads.csv` da
+#' pasta (data e hora, endereço, tamanho e MD5), e os painéis guardam a lista
+#' dos arquivos usados (ver [cvm_fontes()]).
+#'
 #' @param anos Vetor de anos (ex.: `2014:2023`).
 #' @param pasta Pasta onde guardar os arquivos. Padrão: [cvm_pasta_cache()].
 #' @param sobrescrever Se `TRUE`, baixa de novo todos os arquivos pedidos.
@@ -141,6 +145,7 @@ cvm_baixar_dfp <- function(anos, pasta = cvm_pasta_cache(), sobrescrever = FALSE
                                         url = sprintf(url_dfp, a))) return(destino)
     message(if (existe) "Atualizando" else "Baixando", " DFP ", a, "...")
     ok <- baixar_arquivo(sprintf(url_dfp, a), destino, quiet)
+    if (ok) registrar_download(destino, sprintf(url_dfp, a))
     if (!ok && existe) message("Mantida a vers\u00E3o j\u00E1 baixada da DFP ", a, ".")
     if (file.exists(destino)) destino else NA_character_
   }, character(1))
@@ -174,6 +179,7 @@ cvm_baixar_cadastro <- function(pasta = cvm_pasta_cache(), sobrescrever = FALSE,
   }
   message(if (existe) "Atualizando" else "Baixando", " cadastro de companhias...")
   ok <- baixar_arquivo(url_cadastro, destino, quiet)
+  if (ok) registrar_download(destino, url_cadastro)
   if (!ok && existe) message("Mantida a vers\u00E3o j\u00E1 baixada do cadastro.")
   invisible(if (file.exists(destino)) destino else NA_character_)
 }

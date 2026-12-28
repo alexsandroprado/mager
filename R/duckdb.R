@@ -35,6 +35,9 @@ gr_salvar_duckdb <- function(arquivo, ...) {
     if (!is.null(r$diagnostico_ks) && nrow(r$diagnostico_ks) > 0) {
       out[[paste0(prefixo, "_diagnostico_ks")]] <- r$diagnostico_ks
     }
+    if (!is.null(r$fontes_cvm) && nrow(r$fontes_cvm) > 0) {
+      out[[paste0(prefixo, "_fontes_cvm")]] <- r$fontes_cvm
+    }
     out
   }
   for (nm in names(objetos)) {
