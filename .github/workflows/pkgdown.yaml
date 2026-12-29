@@ -36,9 +36,18 @@ jobs:
           extra-packages: any::pkgdown, local::.
           needs: website
 
+      # Com o locale C.UTF-8 do runner, as traduções da interface (lang: pt)
+      # não são aplicadas; um locale en_US.UTF-8 com LANGUAGE=pt resolve.
+      - name: Locale for the translated interface
+        run: sudo locale-gen en_US.UTF-8
+
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
         shell: Rscript {0}
+        env:
+          LANG: en_US.UTF-8
+          LC_ALL: en_US.UTF-8
+          LANGUAGE: pt
 
       - name: Deploy to GitHub pages
         if: github.event_name != 'pull_request'
