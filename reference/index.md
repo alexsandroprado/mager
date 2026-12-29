@@ -88,6 +88,18 @@ Download das DFPs e montagem dos painéis firma-ano.
 - [`gr_metodologia()`](https://alexsandroprado.site/mager/reference/gr_metodologia.md)
   : Abre ou exporta o documento de metodologia
 
+## Análise dos resultados
+
+Descontinuidade em torno de zero, estatísticas descritivas, comparações
+e gráficos.
+
+- [`gr_descontinuidade()`](https://alexsandroprado.site/mager/reference/gr_descontinuidade.md)
+  : Descontinuidade na distribuição dos lucros
+- [`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md)
+  : Estatísticas descritivas, correlações e comparação de grupos
+- [`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+  : Gráficos das medidas de gerenciamento de resultados
+
 ## Dados de outras fontes
 
 Layout de planilha para estimar os modelos com dados que não vêm da CVM.

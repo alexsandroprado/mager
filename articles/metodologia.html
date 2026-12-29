@@ -1823,7 +1823,133 @@ das bases comerciais, e não de erros de cálculo.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="limitações">10 LIMITAÇÕES<a class="anchor" aria-label="anchor" href="#limita%C3%A7%C3%B5es"></a>
+<h2 id="análise-das-medidas">10 ANÁLISE DAS MEDIDAS<a class="anchor" aria-label="anchor" href="#an%C3%A1lise-das-medidas"></a>
+</h2>
+<div class="section level3">
+<h3 id="descontinuidade-na-distribuição-dos-lucros">10.1 Descontinuidade na distribuição dos lucros<a class="anchor" aria-label="anchor" href="#descontinuidade-na-distribui%C3%A7%C3%A3o-dos-lucros"></a>
+</h3>
+<p>Os modelos das seções anteriores mensuram o gerenciamento a partir
+dos <em>accruals</em> e das atividades operacionais. Uma abordagem
+alternativa, proposta por Burgstahler e Dichev (1997), examina a
+distribuição dos lucros: se os gestores evitam divulgar pequenos
+prejuízos, espera-se observar menos firmas-ano logo abaixo de zero e
+mais firmas-ano logo acima do que em uma distribuição suave. A função
+<code><a href="../reference/gr_descontinuidade.html">gr_descontinuidade()</a></code> divide o lucro líquido sobre o ativo
+total de t-1 em intervalos de mesma largura (0,01 por padrão), com um
+limite em zero, e compara a frequência de cada intervalo com a média das
+frequências dos dois vizinhos, por meio da diferença padronizada:</p>
+<p><span class="math display">\[z_i = \frac{n_i - (n_{i-1} +
+n_{i+1})/2}{\sqrt{N p_i (1 - p_i) + \frac{1}{4} N (p_{i-1} + p_{i+1})(1
+- p_{i-1} - p_{i+1})}}\]</span></p>
+<p>em que <span class="math inline">\(n_i\)</span> é o número de
+observações do intervalo <span class="math inline">\(i\)</span>, <span class="math inline">\(N\)</span> é o total de observações e <span class="math inline">\(p_i = n_i/N\)</span>. O teste é unicaudal:
+espera-se diferença negativa no intervalo logo abaixo de zero e positiva
+no logo acima. O mesmo procedimento aplica-se à variação do lucro
+(<code>variavel = "dlucro_esc"</code>), para verificar se as firmas
+evitam divulgar quedas do lucro. Tendo em vista que o resultado depende
+da largura dos intervalos, a função repete o teste com metade, uma vez e
+meia e o dobro da largura e, com <code>largura = NULL</code>, adota a
+regra de Degeorge, Patel e Zeckhauser (1999), isto é, <span class="math inline">\(2 \, IQR \, N^{-1/3}\)</span>, em que <span class="math inline">\(IQR\)</span> é o intervalo interquartil.</p>
+<p>A Tabela 8 apresenta os resultados com os dados da CVM, para a mesma
+amostra da seção 8.</p>
+<p><strong>Tabela 8 - Teste de descontinuidade em torno de zero, DFP de
+2014 a 2025</strong></p>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+</colgroup>
+<thead><tr class="header">
+<th>Variável</th>
+<th>Intervalo</th>
+<th>Observado</th>
+<th>Esperado</th>
+<th>z</th>
+<th>p-valor</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Lucro líquido / Ativo(t-1)</td>
+<td>De -0,01 a 0</td>
+<td>124</td>
+<td>162,0</td>
+<td>-2,73</td>
+<td>0,003</td>
+</tr>
+<tr class="even">
+<td>Lucro líquido / Ativo(t-1)</td>
+<td>De 0 a 0,01</td>
+<td>216</td>
+<td>173,0</td>
+<td>2,56</td>
+<td>0,005</td>
+</tr>
+<tr class="odd">
+<td>ΔLucro líquido / Ativo(t-1)</td>
+<td>De -0,01 a 0</td>
+<td>327</td>
+<td>331,0</td>
+<td>-0,19</td>
+<td>0,424</td>
+</tr>
+<tr class="even">
+<td>ΔLucro líquido / Ativo(t-1)</td>
+<td>De 0 a 0,01</td>
+<td>393</td>
+<td>330,5</td>
+<td>2,83</td>
+<td>0,002</td>
+</tr>
+</tbody>
+</table>
+<p>Fonte: elaborada pelo autor (2026), com dados da CVM.</p>
+<p>Nota: 3.789 observações para o lucro e 3.788 para a variação do
+lucro; p-valores unicaudais.</p>
+<p>Constata-se que o número de firmas-ano passa de 124 no intervalo logo
+abaixo de zero para 216 no logo acima, com diferenças significativas a
+1% nos dois lados, o que sugere que as companhias evitam divulgar
+pequenos prejuízos, em consonância com Burgstahler e Dichev (1997). O
+resultado mantém-se significativo a 1% nas demais larguras testadas
+(0,005, 0,015 e 0,02). Quanto à variação do lucro, os indícios são mais
+fracos: há excesso de pequenos aumentos, mas não escassez de pequenas
+quedas, e, como o pico dessa distribuição está próximo de zero, a
+frequência esperada pela média dos vizinhos é menos confiável.</p>
+<p>Ressalta-se que a descontinuidade é compatível com o gerenciamento de
+resultados, mas não o comprova, visto que a escolha do deflator e a
+seleção da amostra também podem produzi-la (Durtschi; Easton, 2005).
+Além disso, o teste supõe observações independentes, ao passo que a
+mesma companhia aparece em vários anos, os testes dos dois intervalos
+não são independentes entre si e a fórmula da variância ignora a
+covariância entre intervalos vizinhos.</p>
+</div>
+<div class="section level3">
+<h3 id="estatísticas-descritivas-e-comparação-de-grupos">10.2 Estatísticas descritivas e comparação de grupos<a class="anchor" aria-label="anchor" href="#estat%C3%ADsticas-descritivas-e-compara%C3%A7%C3%A3o-de-grupos"></a>
+</h3>
+<p>A função <code><a href="../reference/gr_descritiva.html">gr_descritiva()</a></code> apresenta as estatísticas
+descritivas das medidas e as correlações de Pearson e de Spearman entre
+elas, no total ou por setor, ano ou outra coluna do painel. Como os
+<em>accruals</em> discricionários são resíduos de regressões por grupo,
+sua média é nula em cada grupo de estimação, por construção; por essa
+razão, para comparar setores ou anos, recomenda-se a média do valor
+absoluto, que mede a magnitude do gerenciamento em qualquer direção.
+Quando a coluna define dois grupos, a função testa a diferença de
+médias, tanto da medida com sinal quanto do valor absoluto, com
+erros-padrão agrupados por firma e graus de liberdade iguais ao número
+de firmas menos um. A comparação não controla outras características das
+companhias, de modo que não permite, por si só, atribuir a diferença ao
+grupo.</p>
+<p>Os gráficos das medidas são obtidos com <code><a href="../reference/gr_grafico.html">gr_grafico()</a></code>: o
+histograma do teste de descontinuidade, a evolução anual, a comparação
+entre grupos e o perfil de uma companhia em relação aos quartis do seu
+setor.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="limitações">11 LIMITAÇÕES<a class="anchor" aria-label="anchor" href="#limita%C3%A7%C3%B5es"></a>
 </h2>
 <p>Os procedimentos descritos apresentam limitações que devem ser
 consideradas na interpretação dos resultados. Em primeiro lugar, a DFP
@@ -1877,7 +2003,7 @@ normais (Dechow; Sloan; Sweeney, 1995), o que recomenda o uso de mais de
 um modelo como teste de robustez.</p>
 </div>
 <div class="section level2">
-<h2 id="reprodução">11 REPRODUÇÃO<a class="anchor" aria-label="anchor" href="#reprodu%C3%A7%C3%A3o"></a>
+<h2 id="reprodução">12 REPRODUÇÃO<a class="anchor" aria-label="anchor" href="#reprodu%C3%A7%C3%A3o"></a>
 </h2>
 <p>Com os dados da CVM, o fluxo completo é o seguinte:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
@@ -1892,7 +2018,12 @@ um modelo como teste de robustez.</p>
 <span></span>
 <span><span class="va">bancos</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cvm_painel_financeiras.html">cvm_painel_financeiras</a></span><span class="op">(</span><span class="fl">2014</span><span class="op">:</span><span class="fl">2025</span>,</span>
 <span>                                 firmas <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">painel</span><span class="op">$</span><span class="va">firma</span><span class="op">[</span><span class="va">painel</span><span class="op">$</span><span class="va">eh_financeira</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">dllp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gr_dllp.html">gr_dllp</a></span><span class="op">(</span><span class="va">bancos</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">dllp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gr_dllp.html">gr_dllp</a></span><span class="op">(</span><span class="va">bancos</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gr_descontinuidade.html">gr_descontinuidade</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>             <span class="co"># salto em torno de zero (seção 10)</span></span>
+<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gr_descritiva.html">gr_descritiva</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>                       <span class="co"># descritivas e correlações</span></span>
+<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"da_kothari"</span>, por <span class="op">=</span> <span class="st">"setor"</span><span class="op">)</span></span></code></pre></div>
 <p>Como a CVM continua atualizando os arquivos depois de publicados, com
 entregas tardias e reapresentações (as DFPs dos últimos cinco anos são
 regravadas toda semana), a mesma chamada, feita em datas diferentes,
@@ -1969,6 +2100,9 @@ reconhecimento das relações de proteção (contabilidade de
 autorizadas a funcionar pelo Banco Central do Brasil. Brasília, DF: CMN,
 2021. Disponível em: <a href="https://www.normasbrasil.com.br/norma/resolucao-4966-2021_423489.html" class="external-link uri">https://www.normasbrasil.com.br/norma/resolucao-4966-2021_423489.html</a>.
 Acesso em: 5 dez. 2026.</p>
+<p>BURGSTAHLER, D.; DICHEV, I. Earnings management to avoid earnings
+decreases and losses. <strong>Journal of Accounting and
+Economics</strong>, v. 24, n. 1, p. 99-126, 1997.</p>
 <p>CAMERON, A. C.; MILLER, D. L. A practitioner’s guide to
 cluster-robust inference. <strong>Journal of Human Resources</strong>,
 v. 50, n. 2, p. 317-372, 2015.</p>
@@ -1997,10 +2131,17 @@ p. 193-225, 1995.</p>
 <p>DEFOND, M. L.; JIAMBALVO, J. Debt covenant violation and manipulation
 of accruals. <strong>Journal of Accounting and Economics</strong>, v.
 17, n. 1-2, p. 145-176, 1994.</p>
+<p>DEGEORGE, F.; PATEL, J.; ZECKHAUSER, R. Earnings management to exceed
+thresholds. <strong>The Journal of Business</strong>, v. 72, n. 1,
+p. 1-33, 1999.</p>
 <p>DIAS, A. L. <em>et al.</em> Efeitos do CPC 47 no gerenciamento de
 resultados das empresas listadas na B3. <strong>Revista Ambiente
 Contábil</strong>, v. 15, n. 1, p. 154-179, 2023. DOI:
 10.21680/2176-9036.2023v15n1ID27956.</p>
+<p>DURTSCHI, C.; EASTON, P. Earnings management? The shapes of the
+frequency distributions of earnings metrics are not evidence ipso facto.
+<strong>Journal of Accounting Research</strong>, v. 43, n. 4,
+p. 557-592, 2005.</p>
 <p>FRANCIS, J. <em>et al.</em> The market pricing of accruals quality.
 <strong>Journal of Accounting and Economics</strong>, v. 39, n. 2,
 p. 295-327, 2005.</p>

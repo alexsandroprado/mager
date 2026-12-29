@@ -5,7 +5,7 @@
 O MAGER (Mensuração e Análise do Gerenciamento de Resultados) estima os
 principais modelos de gerenciamento de resultados com os dados abertos
 da CVM ou com dados de outras fontes inseridos por um layout de
-planilha. O pacote tem três grupos de funções.
+planilha. O pacote tem quatro grupos de funções.
 
 **Dados da CVM** (prefixo `cvm_`):
 [`cvm_baixar_dfp()`](https://alexsandroprado.site/mager/reference/cvm_baixar_dfp.md),
@@ -37,6 +37,14 @@ e
 [`gr_preparar_dllp()`](https://alexsandroprado.site/mager/reference/gr_preparar_dllp.md),
 [`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md) e
 [`gr_tabela()`](https://alexsandroprado.site/mager/reference/gr_tabela.md).
+
+**Análise dos resultados**:
+[`gr_descontinuidade()`](https://alexsandroprado.site/mager/reference/gr_descontinuidade.md)
+testa o salto da distribuição dos lucros em torno de zero,
+[`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md)
+resume, correlaciona e compara as medidas entre grupos e
+[`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+faz os gráficos.
 
 **Layout de planilha**:
 [`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md)
@@ -92,6 +100,8 @@ gerenciamento de resultados*. Tese (Doutorado), FEA/USP.
 
 Useful links:
 
+- <https://alexsandroprado.site/mager/>
+
 - <https://github.com/alexsandroprado/mager>
 
 - Report bugs at <https://github.com/alexsandroprado/mager/issues>
@@ -100,3 +110,8 @@ Useful links:
 
 **Maintainer**: Alexsandro Prado <alexsandro.prado@ufersa.edu.br>
 ([ORCID](https://orcid.org/0000-0002-7072-3621)) \[copyright holder\]
+
+Authors:
+
+- Alexsandro Prado <alexsandro.prado@ufersa.edu.br>
+  ([ORCID](https://orcid.org/0000-0002-7072-3621)) \[copyright holder\]

@@ -74,7 +74,10 @@
 </ul></div>
 <div class="section level3">
 <h3 id="documentação-0-1-0">Documentação<a class="anchor" aria-label="anchor" href="#documenta%C3%A7%C3%A3o-0-1-0"></a></h3>
-<ul><li>Metodologia em vinheta (<code><a href="../reference/gr_metodologia.html">gr_metodologia()</a></code>, também em Word), com a comparação dos resultados do pacote com três artigos publicados (Viana e Lourenço, 2022; Dias et al., 2023; Medeiros et al., 2019); o script da comparação está em <code>data-raw/validacao-artigos.R</code>.</li>
+<ul><li>Análise dos resultados: <code><a href="../reference/gr_descontinuidade.html">gr_descontinuidade()</a></code> testa o salto da distribuição dos lucros em torno de zero (Burgstahler e Dichev, 1997), com a sensibilidade à largura dos intervalos; <code><a href="../reference/gr_descritiva.html">gr_descritiva()</a></code> traz estatísticas descritivas e correlações das medidas, no total ou por setor, ano ou outro grupo, e compara dois grupos com erros-padrão agrupados por firma; <code><a href="../reference/gr_grafico.html">gr_grafico()</a></code> faz o histograma, a evolução das medidas, a comparação entre grupos e o perfil de uma firma em relação ao setor.</li>
+<li>
+<code><a href="../reference/gr_preparar.html">gr_preparar()</a></code> calcula também a variação do lucro (<code>dlucro_esc</code>), usada no teste de descontinuidade.</li>
+<li>Metodologia em vinheta (<code><a href="../reference/gr_metodologia.html">gr_metodologia()</a></code>, também em Word), com a comparação dos resultados do pacote com três artigos publicados (Viana e Lourenço, 2022; Dias et al., 2023; Medeiros et al., 2019); o script da comparação está em <code>data-raw/validacao-artigos.R</code>.</li>
 <li>Arquivos de citação (<code>citation("MAGER")</code> e <code>CITATION.cff</code>).</li>
 <li>Hexsticker no padrão do tidyverse, desenhado com dados reais da CVM: a lupa sobre as pilhas de moedas do ROA mostra o salto logo acima de zero (Burgstahler e Dichev, 1997). Usa as cores do ContabiliDados, e o código que o reproduz está em <code>data-raw/hex-sticker.R</code>.</li>
 <li>Checagem automática do pacote em Windows, macOS e Linux (GitHub Actions).</li>

@@ -75,6 +75,20 @@ Primeira versão.
 
 ### Documentação
 
+- Análise dos resultados:
+  [`gr_descontinuidade()`](https://alexsandroprado.site/mager/reference/gr_descontinuidade.md)
+  testa o salto da distribuição dos lucros em torno de zero (Burgstahler
+  e Dichev, 1997), com a sensibilidade à largura dos intervalos;
+  [`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md)
+  traz estatísticas descritivas e correlações das medidas, no total ou
+  por setor, ano ou outro grupo, e compara dois grupos com erros-padrão
+  agrupados por firma;
+  [`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+  faz o histograma, a evolução das medidas, a comparação entre grupos e
+  o perfil de uma firma em relação ao setor.
+- [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md)
+  calcula também a variação do lucro (`dlucro_esc`), usada no teste de
+  descontinuidade.
 - Metodologia em vinheta
   ([`gr_metodologia()`](https://alexsandroprado.site/mager/reference/gr_metodologia.md),
   também em Word), com a comparação dos resultados do pacote com três
