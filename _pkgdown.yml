@@ -1,0 +1,81 @@
+url: https://alexsandroprado.github.io/mager/
+lang: pt
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#0E2A57"
+  math-rendering: mathjax
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+home:
+  title: "MAGER: Mensuração e Análise do Gerenciamento de Resultados"
+
+reference:
+- title: Dados da CVM
+  desc: Download das DFPs e montagem dos painéis firma-ano.
+  contents:
+  - cvm_painel
+  - cvm_painel_financeiras
+  - cvm_baixar_dfp
+  - cvm_baixar_cadastro
+  - cvm_ler_cadastro
+- title: Leitura e auditoria das contas
+  contents:
+  - cvm_ler_demonstracao
+  - cvm_extrair_codigo
+  - cvm_extrair_conta
+  - cvm_auditar_conta
+- title: Arquivos baixados e reprodutibilidade
+  contents:
+  - cvm_pasta_cache
+  - cvm_limpar_cache
+  - cvm_fontes
+  - cvm_conferir_fontes
+- title: Preparação dos dados
+  contents:
+  - gr_preparar
+  - gr_preparar_dllp
+  - gr_dados_exemplo
+- title: Accruals discricionários
+  contents:
+  - gr_jones
+  - gr_jones_modificado
+  - gr_kothari
+  - gr_kang_siva
+  - gr_dechow_dichev
+  - gr_mcnichols
+  - gr_qualidade_accruals
+  - gr_paulo
+- title: Atividades reais e instituições financeiras
+  contents:
+  - gr_roychowdhury
+  - gr_dllp
+- title: Estimação, testes e resultados
+  contents:
+  - gr_estimar_todos
+  - gr_tabela
+  - gr_testar_modelos
+  - gr_exportar_resultados
+  - gr_salvar_duckdb
+  - gr_metodologia
+- title: Dados de outras fontes
+  desc: Layout de planilha para estimar os modelos com dados que não vêm da CVM.
+  contents:
+  - gr_layout_modelo
+  - gr_layout_ler
+  - gr_layout_estimar
+  - cvm_exportar_layout
+- title: Pacote
+  contents:
+  - MAGER-package
+
+articles:
+- title: Metodologia
+  navbar: ~
+  contents:
+  - metodologia

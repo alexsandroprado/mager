@@ -12,3 +12,5 @@
 ^man/figures/mager\.png$
 ^man/figures/mager\.svg$
 ^cran-comments\.md$
+^_pkgdown\.yml$
+^pkgdown$

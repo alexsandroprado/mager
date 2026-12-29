@@ -10,6 +10,9 @@
 **Mensuração e Análise do Gerenciamento de Resultados** com dados abertos da CVM.
 
 Em fase experimental: funções e argumentos ainda podem mudar entre versões.
+
+Site do pacote, com a ajuda de todas as funções e a metodologia:
+<https://alexsandroprado.github.io/mager/>.
 Problemas e sugestões podem ser registrados nas
 [issues](https://github.com/alexsandroprado/mager/issues) do repositório.
 
@@ -135,7 +138,7 @@ e Medeiros et al. (2019), Roychowdhury ano a ano. Onde as definições
 coincidem, os números são praticamente os mesmos; as diferenças vêm do
 agrupamento da estimação, da winsorização, da definição do fluxo de caixa e
 da cobertura das bases comerciais. O script está em
-[`data-raw/validacao-artigos.R`](data-raw/validacao-artigos.R).
+[`data-raw/validacao-artigos.R`](https://github.com/alexsandroprado/mager/blob/main/data-raw/validacao-artigos.R).
 
 ## Uso 2: layout de planilha
 
