@@ -9,7 +9,7 @@ O layout permite usar dados de outras fontes (Economatica, Refinitiv,
 IF.data) ou completar e corrigir os dados da CVM exportados por
 [`cvm_exportar_layout()`](https://alexsandroprado.github.io/mager/reference/cvm_exportar_layout.md).
 
-## Usage
+## Uso
 
 ``` r
 gr_layout_modelo(
@@ -19,7 +19,7 @@ gr_layout_modelo(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - arquivo:
 
@@ -34,11 +34,11 @@ gr_layout_modelo(
 
   Se `TRUE`, substitui um arquivo existente.
 
-## Value
+## Valor
 
 Caminho do arquivo (invisível).
 
-## Examples
+## Exemplos
 
 ``` r
 arq <- tempfile(fileext = ".xlsx")

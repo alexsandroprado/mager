@@ -6,7 +6,7 @@ companhia. Como inclui companhias novas ao longo do tempo, é baixado de
 novo quando tem mais de `max_idade_dias` dias (companhias ausentes do
 cadastro ficam sem setor e são excluídas da amostra).
 
-## Usage
+## Uso
 
 ``` r
 cvm_baixar_cadastro(
@@ -17,7 +17,7 @@ cvm_baixar_cadastro(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - pasta:
 
@@ -38,11 +38,11 @@ cvm_baixar_cadastro(
 
   Se `TRUE`, não mostra a barra de progresso do download.
 
-## Value
+## Valor
 
 Caminho do arquivo (invisível), ou `NA` se não estiver disponível.
 
-## Examples
+## Exemplos
 
 ``` r
 # \donttest{

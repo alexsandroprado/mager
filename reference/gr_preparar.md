@@ -6,7 +6,7 @@ ou do layout de
 [`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md))
 e calcula as variáveis de todos os modelos.
 
-## Usage
+## Uso
 
 ``` r
 gr_preparar(
@@ -17,7 +17,7 @@ gr_preparar(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -48,7 +48,7 @@ gr_preparar(
   Se `TRUE` e houver a coluna `eh_financeira`, exclui as instituições
   financeiras.
 
-## Value
+## Valor
 
 Tibble com as variáveis dos modelos.
 
@@ -93,7 +93,7 @@ Defasagens só são aceitas entre anos consecutivos e, se houver a coluna
 `fonte`, entre demonstrações da mesma origem (consolidado ou
 individual).
 
-## References
+## Referências
 
 Hribar, P., & Collins, D. W. (2002). Errors in estimating accruals:
 Implications for empirical research. *Journal of Accounting Research*,
@@ -102,7 +102,7 @@ Implications for empirical research. *Journal of Accounting Research*,
 Roychowdhury, S. (2006). Earnings management through real activities
 manipulation. *Journal of Accounting and Economics*, 42(3), 335-370.
 
-## Examples
+## Exemplos
 
 ``` r
 dados <- gr_dados_exemplo()

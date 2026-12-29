@@ -5,7 +5,7 @@ valor ajustado substituindo \\\Delta REV\\ por \\\Delta REV - \Delta
 REC\\ (variação da receita menos variação das contas a receber). O
 accrual discricionário é `da_jones_mod`.
 
-## Usage
+## Uso
 
 ``` r
 gr_jones_modificado(
@@ -16,7 +16,7 @@ gr_jones_modificado(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -35,11 +35,11 @@ gr_jones_modificado(
 
   Se `TRUE`, inclui intercepto.
 
-## Value
+## Valor
 
 Tibble com `firma`, `ano`, `setor` e `da_jones_mod`.
 
-## Details
+## Detalhes
 
 A ideia é que vendas a prazo são mais fáceis de manipular do que vendas
 à vista; o componente "normal" dos accruals deve refletir só o
@@ -47,12 +47,12 @@ crescimento das vendas recebidas em caixa. Em simulações, Dechow, Sloan
 e Sweeney (1995) mostram que essa versão tem mais poder para detectar
 manipulação de receitas.
 
-## References
+## Referências
 
 Dechow, P. M., Sloan, R. G., & Sweeney, A. P. (1995). Detecting earnings
 management. *The Accounting Review*, 70(2), 193-225.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

@@ -7,24 +7,24 @@ resultados de referência com os dados da CVM, limitações e referências
 (ABNT). O texto pode servir de base para a seção de procedimentos
 metodológicos de trabalhos que utilizem o pacote.
 
-## Usage
+## Uso
 
 ``` r
 gr_metodologia(arquivo = NULL)
 ```
 
-## Arguments
+## Argumentos
 
 - arquivo:
 
   `NULL` para abrir a vinheta, ou caminho de um arquivo `.docx` ou
   `.html` a gerar.
 
-## Value
+## Valor
 
 Caminho do documento (invisível).
 
-## Details
+## Detalhes
 
 Sem argumentos, abre a vinheta no navegador ou no painel de ajuda (o
 mesmo que
@@ -33,7 +33,7 @@ Com `arquivo` terminado em `.docx`, gera uma versão editável em Word
 (requer os pacotes rmarkdown e knitr e o pandoc, já incluído no RStudio
 e no Positron).
 
-## Examples
+## Exemplos
 
 ``` r
 gr_metodologia()

@@ -7,7 +7,7 @@ versões agrupadas (pooled) de cinco modelos, com efeitos fixos de setor
 e ano, para reportar os coeficientes numa única tabela com
 [`gr_tabela()`](https://alexsandroprado.github.io/mager/reference/gr_tabela.md).
 
-## Usage
+## Uso
 
 ``` r
 gr_estimar_todos(
@@ -25,7 +25,7 @@ gr_estimar_todos(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -83,7 +83,7 @@ gr_estimar_todos(
 
   Se `TRUE`, informa quantos grupos foram descartados.
 
-## Value
+## Valor
 
 Objeto da classe `gr_resultado`, uma lista com:
 
@@ -106,7 +106,7 @@ Objeto da classe `gr_resultado`, uma lista com:
   modelo de Kang e Sivaramakrishnan (F de cada regressor, Cragg-Donald,
   Sanderson-Windmeijer e se o grupo foi aceito).
 
-## Details
+## Detalhes
 
 Os accruals discricionários usados na análise vêm das regressões por
 grupo (setor-ano nos modelos da família Jones e de Roychowdhury; setor
@@ -114,7 +114,7 @@ nos de Dechow-Dichev, McNichols e Paulo, cujos regressores de
 Roychowdhury também são estimados por setor, como em Mota, 2018). As
 versões agrupadas servem só para relatório e diagnóstico.
 
-## Examples
+## Exemplos
 
 ``` r
 res <- gr_estimar_todos(gr_dados_exemplo())

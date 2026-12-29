@@ -6,7 +6,7 @@ instituições financeiras. Os códigos de conta de bancos não são
 padronizados entre instituições, por isso a busca é por descrição (ver
 [`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md)).
 
-## Usage
+## Uso
 
 ``` r
 cvm_painel_financeiras(
@@ -19,7 +19,7 @@ cvm_painel_financeiras(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anos:
 
@@ -58,7 +58,7 @@ cvm_painel_financeiras(
   (DFPs de preenchimento). Use `0` para não excluir nenhuma firma-ano
   por esse critério.
 
-## Value
+## Valor
 
 Tibble com uma linha por firma-ano.
 
@@ -104,7 +104,7 @@ adequada para carteira e PCLD; esses dados podem ser inseridos no layout
 (ver
 [`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)).
 
-## Examples
+## Exemplos
 
 ``` r
 if (FALSE) { # \dontrun{

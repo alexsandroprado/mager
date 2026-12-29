@@ -6,7 +6,7 @@ modelos estimados em cross-section: em `n_rep` amostras de `n_amostra`
 firmas-ano, testa se a média dos accruals discricionários é zero (teste
 t unicaudal ao nível `alfa`).
 
-## Usage
+## Uso
 
 ``` r
 gr_testar_modelos(
@@ -28,7 +28,7 @@ gr_testar_modelos(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -105,7 +105,7 @@ gr_testar_modelos(
 
   Se `TRUE`, informa o andamento do teste de poder.
 
-## Value
+## Valor
 
 Objeto da classe `gr_testes`: lista com `especificacao` (taxa de
 rejeição da hipótese nula por amostra e modelo, contra as alternativas
@@ -113,7 +113,7 @@ de accruals positivos e negativos), `poder` (taxa de detecção por nível
 de manipulação e modelo), `n_base` (firmas-ano da base comum) e
 `parametros`.
 
-## Details
+## Detalhes
 
 - **Especificação** (erro tipo I): amostras aleatórias e, se
   `estratos = TRUE`, amostras dos quartis inferior e superior de ROA,
@@ -148,7 +148,7 @@ Limitações: a manipulação não é revertida no ano seguinte, e as amostras
 de CFO extremo tendem a rejeitar a hipótese nula em todos os modelos,
 porque os accruals totais são o lucro menos o CFO.
 
-## References
+## Referências
 
 Dechow, P. M., Sloan, R. G., & Sweeney, A. P. (1995). Detecting earnings
 management. *The Accounting Review*, 70(2), 193-225.
@@ -157,7 +157,7 @@ Kothari, S. P., Leone, A. J., & Wasley, C. E. (2005). Performance
 matched discretionary accrual measures. *Journal of Accounting and
 Economics*, 39(1), 163-197.
 
-## Examples
+## Exemplos
 
 ``` r
 # \donttest{

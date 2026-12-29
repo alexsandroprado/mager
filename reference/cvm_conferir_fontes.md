@@ -6,13 +6,13 @@ por exemplo para replicar os resultados de um trabalho publicado.
 Arquivos com MD5 diferente foram atualizados pela CVM depois da pesquisa
 original (e podem dar resultados um pouco diferentes).
 
-## Usage
+## Uso
 
 ``` r
 cvm_conferir_fontes(fontes, pasta = cvm_pasta_cache())
 ```
 
-## Arguments
+## Argumentos
 
 - fontes:
 
@@ -27,13 +27,13 @@ cvm_conferir_fontes(fontes, pasta = cvm_pasta_cache())
   Pasta dos arquivos a conferir. Padrão:
   [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
 
-## Value
+## Valor
 
 Tibble com `arquivo`, `md5_registrado`, `md5_atual` e `situacao`
 (`"igual"`, `"diferente"` ou `"ausente"`), de forma invisível; um resumo
 é mostrado como mensagem.
 
-## Examples
+## Exemplos
 
 ``` r
 pasta <- file.path(tempdir(), "fontes_exemplo")

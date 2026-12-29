@@ -8,7 +8,7 @@ e o modelo de PCLD discricionária
 ([`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md)).
 Abas vazias são ignoradas.
 
-## Usage
+## Uso
 
 ``` r
 gr_layout_estimar(
@@ -27,7 +27,7 @@ gr_layout_estimar(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - arquivo:
 
@@ -92,12 +92,12 @@ gr_layout_estimar(
   de milhar em CSV separado por ";" (padrão do Excel em português) e com
   ponto decimal nos demais casos; nesses casos, informe `decimal`.
 
-## Value
+## Valor
 
 Objeto da classe `gr_layout_resultado`: lista com `empresas`
 (`gr_resultado` ou `NULL`) e `bancos` (`gr_dllp` ou `NULL`).
 
-## Examples
+## Exemplos
 
 ``` r
 arq <- tempfile(fileext = ".xlsx")

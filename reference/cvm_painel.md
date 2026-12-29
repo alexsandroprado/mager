@@ -5,7 +5,7 @@ com uma linha por companhia e ano, com as contas usadas pelos modelos de
 accruals, já no formato do layout (ver
 [`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)).
 
-## Usage
+## Uso
 
 ``` r
 cvm_painel(
@@ -19,7 +19,7 @@ cvm_painel(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anos:
 
@@ -62,7 +62,7 @@ cvm_painel(
   (DFPs de preenchimento). Use `0` para não excluir nenhuma firma-ano
   por esse critério.
 
-## Value
+## Valor
 
 Tibble com uma linha por firma-ano. O atributo `fontes_cvm` lista os
 arquivos da CVM usados, com o identificador da versão de cada um (ver
@@ -145,7 +145,7 @@ painel) ficam com os valores originais. A coluna `reapresentado` indica
 as firmas-ano em que alguma conta mudou. A regra de exercícios com menos
 de 12 meses continua valendo.
 
-## Examples
+## Exemplos
 
 ``` r
 if (FALSE) { # \dontrun{

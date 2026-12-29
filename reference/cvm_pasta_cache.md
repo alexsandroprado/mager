@@ -8,13 +8,13 @@ as funções, defina `options(MAGER.pasta = "caminho")`; com
 `options(MAGER.pasta = tempdir())`, os arquivos ficam numa pasta
 temporária, apagada ao fim da sessão.
 
-## Usage
+## Uso
 
 ``` r
 cvm_pasta_cache()
 ```
 
-## Value
+## Valor
 
 Caminho da pasta (texto).
 
@@ -29,7 +29,7 @@ Para ver o que está guardado, use
 para remover arquivos,
 [`cvm_limpar_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_limpar_cache.md).
 
-## Examples
+## Exemplos
 
 ``` r
 cvm_pasta_cache()

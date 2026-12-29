@@ -7,13 +7,13 @@ devolve o resíduo (`residuo_dd`). A qualidade dos accruals de cada firma
 é o desvio-padrão desses resíduos ao longo do tempo
 ([`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md)).
 
-## Usage
+## Uso
 
 ``` r
 gr_dechow_dichev(dados, grupos = "setor", n_min = 10)
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -28,11 +28,11 @@ gr_dechow_dichev(dados, grupos = "setor", n_min = 10)
 
   Número mínimo de observações completas por grupo.
 
-## Value
+## Valor
 
 Tibble com `firma`, `ano`, `setor` e `residuo_dd`.
 
-## Details
+## Detalhes
 
 Accruals de capital de giro antecipam ou diferem fluxos de caixa que se
 realizam em até um ano. Quanto maior a parcela dos accruals não
@@ -60,7 +60,7 @@ com `grupos = c("setor", "ano")` e
 [`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md)
 com `janela = 5` e `coluna = "da_mcnichols"`.
 
-## References
+## Referências
 
 Dechow, P. M., & Dichev, I. D. (2002). The quality of accruals and
 earnings: The role of accrual estimation errors. *The Accounting
@@ -70,7 +70,7 @@ Francis, J., LaFond, R., Olsson, P., & Schipper, K. (2005). The market
 pricing of accruals quality. *Journal of Accounting and Economics*,
 39(2), 295-327.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

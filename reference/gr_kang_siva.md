@@ -8,7 +8,7 @@ em que \\\widehat{REC}\_{it} = REV\_{it} \times
 regressores são instrumentalizados por seus próprios valores de t-1. O
 resíduo é `da_ks_iv`.
 
-## Usage
+## Uso
 
 ``` r
 gr_kang_siva(
@@ -23,7 +23,7 @@ gr_kang_siva(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -59,13 +59,13 @@ gr_kang_siva(
 
   Se `TRUE`, informa quantos grupos foram descartados.
 
-## Value
+## Valor
 
 Tibble com `firma`, `ano`, `setor` e `da_ks_iv`, com o atributo
 `"diagnostico"`: uma linha por grupo com observações suficientes, com
 `n_iv`, `f_rec`, `f_ppe`, `cragg_donald`, `sw_rec`, `sw_ppe` e `aceito`.
 
-## Details
+## Detalhes
 
 Nos modelos da família Jones, receita e imobilizado entram como
 regressores contemporâneos, mas podem ser afetados pelo próprio
@@ -112,7 +112,7 @@ dados de t-2, de modo que o modelo começa um ano depois dos demais. Por
 isso, costuma cobrir uma parte menor da amostra e é mais adequado como
 teste de robustez.
 
-## References
+## Referências
 
 Cragg, J. G., & Donald, S. G. (1993). Testing identifiability and
 specification in instrumental variable models. *Econometric Theory*,
@@ -134,7 +134,7 @@ IV regression. In D. W. K. Andrews & J. H. Stock (Eds.), *Identification
 and Inference for Econometric Models* (pp. 80-108). Cambridge University
 Press.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

@@ -2,13 +2,13 @@
 
 Lê e valida uma aba do layout preenchido
 
-## Usage
+## Uso
 
 ``` r
 gr_layout_ler(arquivo, aba = c("empresas", "bancos"), decimal = NULL)
 ```
 
-## Arguments
+## Argumentos
 
 - arquivo:
 
@@ -29,11 +29,11 @@ gr_layout_ler(arquivo, aba = c("empresas", "bancos"), decimal = NULL)
   de milhar em CSV separado por ";" (padrão do Excel em português) e com
   ponto decimal nos demais casos; nesses casos, informe `decimal`.
 
-## Value
+## Valor
 
 Tibble validado, ou `NULL` se a aba não existir ou estiver vazia.
 
-## Examples
+## Exemplos
 
 ``` r
 arq <- tempfile(fileext = ".xlsx")

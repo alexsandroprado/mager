@@ -6,13 +6,13 @@ CFO\_{i,t+1} + b_4 \Delta REV\_{it} + b_5 PPE\_{it} + e\_{it}\$\$ com
 todas as variáveis divididas pelo ativo médio de t. O resíduo é
 `da_mcnichols`.
 
-## Usage
+## Uso
 
 ``` r
 gr_mcnichols(dados, grupos = "setor", n_min = 10)
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -27,11 +27,11 @@ gr_mcnichols(dados, grupos = "setor", n_min = 10)
 
   Número mínimo de observações completas por grupo.
 
-## Value
+## Valor
 
 Tibble com `firma`, `ano`, `setor` e `da_mcnichols`.
 
-## Details
+## Detalhes
 
 McNichols (2002) argumenta que os dois enfoques são complementares: a
 variação da receita e o imobilizado ajudam a separar a parcela
@@ -40,13 +40,13 @@ explicativo do modelo. Como mede accruals de capital de giro, seus
 resultados não são diretamente comparáveis aos dos modelos de accruals
 totais.
 
-## References
+## Referências
 
 McNichols, M. F. (2002). Discussion of the quality of accruals and
 earnings: The role of accrual estimation errors. *The Accounting
 Review*, 77(s-1), 61-69.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

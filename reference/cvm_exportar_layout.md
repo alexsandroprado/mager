@@ -11,7 +11,7 @@ PCLD de bancos obtidas no IF.data) ou corrigido antes de ser estimado
 com
 [`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md).
 
-## Usage
+## Uso
 
 ``` r
 cvm_exportar_layout(
@@ -28,7 +28,7 @@ cvm_exportar_layout(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anos:
 
@@ -83,18 +83,18 @@ cvm_exportar_layout(
   (DFPs de preenchimento). Use `0` para não excluir nenhuma firma-ano
   por esse critério.
 
-## Value
+## Valor
 
 Lista com os painéis `empresas` e `bancos` (invisível).
 
-## Details
+## Detalhes
 
 Os argumentos `valores` e `ativo_minimo` têm o mesmo efeito que em
 [`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md);
 `valores` vale só para a aba `empresas`, pois o painel de instituições
 financeiras usa sempre os valores originais.
 
-## Examples
+## Exemplos
 
 ``` r
 if (FALSE) { # \dontrun{

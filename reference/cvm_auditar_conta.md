@@ -13,13 +13,13 @@ na PCLD); para reproduzir a carteira do painel, informe em `excluir` as
 linhas que começam com provisão ou perda e os empréstimos a instituições
 financeiras (por exemplo, `excluir = "^Provis|^Perda|Institui..es"`).
 
-## Usage
+## Uso
 
 ``` r
 cvm_auditar_conta(df, cd_cvm, padrao, excluir = NULL, exercicio = "ultimo")
 ```
 
-## Arguments
+## Argumentos
 
 - df:
 
@@ -43,7 +43,7 @@ cvm_auditar_conta(df, cd_cvm, padrao, excluir = NULL, exercicio = "ultimo")
   `"ultimo"` (exercício atual) ou `"penultimo"` (comparativo do ano
   anterior).
 
-## Value
+## Valor
 
 Tibble da classe `cvm_auditoria` com as linhas encontradas (`cd_cvm`,
 `dt_fim_exerc`, `cd_conta`, `ds_conta` e `vl_conta`). Ao ser impresso,
@@ -51,7 +51,7 @@ mostra também as contas que
 [`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md)
 manteria e o valor resultante (atributos `mantidas` e `valor`).
 
-## Examples
+## Exemplos
 
 ``` r
 bpa <- data.frame(

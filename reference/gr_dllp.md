@@ -5,7 +5,7 @@ b_1 \Delta C\_{it}/C\_{i,t-1} + b_2 LAP\_{it}/C\_{i,t-1} + \text{efeitos
 de ano} + e\_{it}\$\$ em que \\C\\ é a carteira de crédito e \\LAP\\ o
 lucro antes da PCLD. O resíduo é a provisão discricionária (`dllp`).
 
-## Usage
+## Uso
 
 ``` r
 gr_dllp(
@@ -19,7 +19,7 @@ gr_dllp(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -55,12 +55,12 @@ gr_dllp(
 
   Número mínimo de observações.
 
-## Value
+## Valor
 
 Objeto da classe `gr_dllp`: lista com `dados` (incluindo `dllp`),
 `modelo` e `vcov`.
 
-## Details
+## Detalhes
 
 Em instituições financeiras, a principal conta sujeita ao julgamento
 gerencial é a provisão para créditos de liquidação duvidosa, e não os
@@ -82,7 +82,7 @@ padrões na amostra, os efeitos de ano não absorvem toda a mudança.
 Erros-padrão são agrupados por instituição; com poucas instituições,
 leia a significância com cautela.
 
-## References
+## Referências
 
 Beatty, A. L., Ke, B., & Petroni, K. R. (2002). Earnings management to
 avoid earnings declines across publicly and privately held banks. *The
@@ -92,7 +92,7 @@ Kanagaretnam, K., Lobo, G. J., & Mathieu, R. (2003). Managerial
 incentives for income smoothing through bank loan loss provisions.
 *Review of Quantitative Finance and Accounting*, 20(1), 63-80.
 
-## Examples
+## Exemplos
 
 ``` r
 res <- gr_dllp(gr_dados_exemplo("bancos"))

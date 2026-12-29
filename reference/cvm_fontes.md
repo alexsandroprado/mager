@@ -14,13 +14,13 @@ com um layout exportado por
 com o identificador (MD5) da versão de cada arquivo. Sem `x`, descreve
 os arquivos guardados em `pasta`.
 
-## Usage
+## Uso
 
 ``` r
 cvm_fontes(x = NULL, pasta = cvm_pasta_cache())
 ```
 
-## Arguments
+## Argumentos
 
 - x:
 
@@ -32,7 +32,7 @@ cvm_fontes(x = NULL, pasta = cvm_pasta_cache())
   Pasta dos arquivos, usada quando `x` é `NULL`. Padrão:
   [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
 
-## Value
+## Valor
 
 Tibble com `arquivo`, `ano`, `tamanho_bytes`, `md5`, `baixado_em` (data
 e hora do download, em UTC, quando o arquivo foi baixado pelo pacote) e
@@ -63,14 +63,14 @@ reproduzida:
   [`cvm_conferir_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_conferir_fontes.md),
   se tem exatamente as mesmas versões dos arquivos.
 
-## Examples
+## Exemplos
 
 ``` r
 cvm_fontes(pasta = tempdir())
 #> # A tibble: 1 × 6
 #>   arquivo        ano tamanho_bytes md5   baixado_em          conferido_em       
 #>   <chr>        <int>         <dbl> <chr> <dttm>              <dttm>             
-#> 1 cad_cia_abe…    NA       1497304 3fa3… 2026-12-29 13:46:34 2026-12-29 13:46:34
+#> 1 cad_cia_abe…    NA       1497304 3fa3… 2026-12-29 13:49:47 2026-12-29 13:49:47
 if (FALSE) { # \dontrun{
 painel <- cvm_painel(2014:2025)
 cvm_fontes(painel)

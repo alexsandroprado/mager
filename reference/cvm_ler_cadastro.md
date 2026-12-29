@@ -5,13 +5,13 @@ de registro. Alguns códigos aparecem em mais de uma linha no cadastro
 (companhias canceladas e registradas de novo); nesses casos, prioriza-se
 a linha com setor preenchido, situação `ATIVO` e situação mais recente.
 
-## Usage
+## Uso
 
 ``` r
 cvm_ler_cadastro(pasta = cvm_pasta_cache(), baixar = TRUE)
 ```
 
-## Arguments
+## Argumentos
 
 - pasta:
 
@@ -24,17 +24,17 @@ cvm_ler_cadastro(pasta = cvm_pasta_cache(), baixar = TRUE)
   desatualizado (ver
   [`cvm_baixar_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_cadastro.md)).
 
-## Value
+## Valor
 
 Tibble com `cd_cvm`, `setor_atividade` e `categ_reg`.
 
-## Details
+## Detalhes
 
 A categoria e o setor vêm do cadastro atual. Companhias canceladas
 continuam disponíveis; filtrar pela situação atual criaria viés de
 sobrevivência.
 
-## Examples
+## Exemplos
 
 ``` r
 # \donttest{

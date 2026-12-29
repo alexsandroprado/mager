@@ -6,7 +6,7 @@ formato das abas do layout
 Útil para testar as funções e entender o formato esperado. Os dados não
 representam companhias reais.
 
-## Usage
+## Uso
 
 ``` r
 gr_dados_exemplo(
@@ -18,7 +18,7 @@ gr_dados_exemplo(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - tipo:
 
@@ -40,18 +40,18 @@ gr_dados_exemplo(
 
   Semente aleatória, para reprodutibilidade.
 
-## Value
+## Valor
 
 Tibble no formato da aba correspondente do layout.
 
-## Details
+## Detalhes
 
 Nas empresas, os accruals totais são a variação do capital de giro
 operacional menos a depreciação, mais um componente discricionário. Nos
 bancos, a PCLD depende do crescimento da carteira e do lucro antes da
 provisão (suavização).
 
-## Examples
+## Exemplos
 
 ``` r
 head(gr_dados_exemplo())

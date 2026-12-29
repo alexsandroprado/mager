@@ -9,7 +9,7 @@ resíduo como accrual discricionário (`da_paulo`). As variáveis de t são
 divididas pelo ativo total de t-1 e as de t-1 (\\\Delta E\\, CFO e TA),
 pelo ativo total de t-2.
 
-## Usage
+## Uso
 
 ``` r
 gr_paulo(
@@ -22,7 +22,7 @@ gr_paulo(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -50,11 +50,11 @@ gr_paulo(
   quando `roychowdhury = NULL` (padrão: por setor, com pelo menos dez
   observações).
 
-## Value
+## Valor
 
 Tibble com `firma`, `ano`, `setor` e `da_paulo`.
 
-## Details
+## Detalhes
 
 O modelo, proposto na tese de Paulo (2007) e aplicado em Paulo e Mota
 (2019), acrescenta aos regressores da família Jones variáveis que
@@ -98,7 +98,7 @@ e `n_min_roychowdhury`). Assim, eles diferem das medidas de
 com o padrão por setor-ano, que segue Roychowdhury (2006). O pacote não
 aplica o filtro do teste F.
 
-## References
+## Referências
 
 Mota, R. H. G. (2018). *A influência dos ciclos econômicos no
 gerenciamento de resultados contábeis* (Tese de doutorado). Programa
@@ -114,7 +114,7 @@ Paulo, E., & Mota, R. H. G. (2019). Ciclos econômicos e estratégias de
 gerenciamento de resultados contábeis: um estudo nas companhias abertas
 brasileiras. *Revista Contabilidade & Finanças*, 30(80), 216-233.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

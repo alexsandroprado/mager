@@ -283,7 +283,7 @@ Esses critérios devem constar na metodologia do trabalho.
   Roychowdhury (2006) não incluem pesquisa e desenvolvimento nem
   propaganda, que a DFP não separa.
 
-# Package index
+# Índice de pacotes
 
 ## Dados da CVM
 
@@ -392,7 +392,7 @@ Layout de planilha para estimar os modelos com dados que não vêm da CVM.
   [`MAGER-package`](https://alexsandroprado.github.io/mager/reference/MAGER-package.md)
   : MAGER: Mensuração e Análise do Gerenciamento de Resultados
 
-# Articles
+# Artigos
 
 ### Metodologia
 

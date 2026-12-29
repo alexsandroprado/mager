@@ -5,13 +5,13 @@ Estima, por grupo (por padrão, setor-ano), a regressão
 REV\_{it}/A\_{i,t-1} + a_3 PPE\_{it}/A\_{i,t-1} + e\_{it}\$\$ e devolve
 o resíduo como accrual discricionário (`da_jones`).
 
-## Usage
+## Uso
 
 ``` r
 gr_jones(dados, grupos = c("setor", "ano"), n_min = 10, intercepto = TRUE)
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -30,12 +30,12 @@ gr_jones(dados, grupos = c("setor", "ano"), n_min = 10, intercepto = TRUE)
 
   Se `TRUE`, inclui intercepto.
 
-## Value
+## Valor
 
 Tibble com `firma`, `ano`, `setor` e `da_jones`. Grupos com menos de
 `n_min` observações completas recebem `NA`.
 
-## Details
+## Detalhes
 
 Jones (1991) modela os accruals "normais" como função do nível de
 atividade (variação da receita) e do imobilizado, que gera a despesa de
@@ -50,7 +50,7 @@ A especificação original de Jones (1991) não tem intercepto; aqui ele é
 incluído por padrão, como em Kothari, Leone e Wasley (2005). Use
 `intercepto = FALSE` para a forma original.
 
-## References
+## Referências
 
 Jones, J. J. (1991). Earnings management during import relief
 investigations. *Journal of Accounting Research*, 29(2), 193-228.
@@ -59,7 +59,7 @@ DeFond, M. L., & Jiambalvo, J. (1994). Debt covenant violation and
 manipulation of accruals. *Journal of Accounting and Economics*,
 17(1-2), 145-176.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

@@ -14,29 +14,29 @@ $$TA_{it}/A_{i,t-1} = b_0 + b_1 (1/A_{i,t-1}) + b_2 \widehat{REC}_{it}/A_{i,t-1}
 em que \(\widehat{REC}_{it} = REV_{it} \times (REC_{i,t-1}/REV_{i,t-1})\) são as
 contas a receber previstas. Os regressores são instrumentalizados por seus
 próprios valores de t-1. O resíduo é da_ks_iv."><meta property="og:image" content="https://alexsandroprado.github.io/mager/logo.png"></head><body>
-    <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
+    <a href="#main" class="visually-hidden-focusable">Avance para o conteúdo</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Navegação do site"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">MAGER</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Alternar de navegação">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Referência</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/metodologia.html">Metodologia do pacote MAGER</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-artigos" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Artigos</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-artigos"><li><a class="dropdown-item" href="../articles/metodologia.html">Metodologia do pacote MAGER</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
- <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Pesquisar site" placeholder="Procurar" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/alexsandroprado/mager/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
@@ -46,7 +46,7 @@ próprios valores de t-1. O resíduo é da_ks_iv."><meta property="og:image" con
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Modelo de Kang e Sivaramakrishnan (1995) por variáveis instrumentais</h1>
-      <small class="dont-index">Source: <a href="https://github.com/alexsandroprado/mager/blob/main/R/modelos.R" class="external-link"><code>R/modelos.R</code></a></small>
+      <small class="dont-index">Fonte: <a href="https://github.com/alexsandroprado/mager/blob/main/R/modelos.R" class="external-link"><code>R/modelos.R</code></a></small>
       <div class="d-none name"><code>gr_kang_siva.Rd</code></div>
     </div>
 
@@ -59,7 +59,7 @@ próprios valores de t-1. O resíduo é <code>da_ks_iv</code>.</p>
     </div>
 
     <div class="section level2">
-    <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
+    <h2 id="ref-usage">Uso<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gr_kang_siva</span><span class="op">(</span></span>
 <span>  <span class="va">dados</span>,</span>
 <span>  grupos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"setor"</span>, <span class="st">"ano"</span><span class="op">)</span>,</span>
@@ -73,7 +73,7 @@ próprios valores de t-1. O resíduo é <code>da_ks_iv</code>.</p>
     </div>
 
     <div class="section level2">
-    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+    <h2 id="argumentos">Argumentos<a class="anchor" aria-label="anchor" href="#argumentos"></a></h2>
 
 
 <dl><dt id="arg-dados">dados<a class="anchor" aria-label="anchor" href="#arg-dados"></a></dt>
@@ -111,13 +111,13 @@ próprios valores de t-1. O resíduo é <code>da_ks_iv</code>.</p>
 
 </dl></div>
     <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <h2 id="valor">Valor<a class="anchor" aria-label="anchor" href="#valor"></a></h2>
     <p>Tibble com <code>firma</code>, <code>ano</code>, <code>setor</code> e <code>da_ks_iv</code>, com o atributo
 <code>"diagnostico"</code>: uma linha por grupo com observações suficientes, com
 <code>n_iv</code>, <code>f_rec</code>, <code>f_ppe</code>, <code>cragg_donald</code>, <code>sw_rec</code>, <code>sw_ppe</code> e <code>aceito</code>.</p>
     </div>
     <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <h2 id="detalhes">Detalhes<a class="anchor" aria-label="anchor" href="#detalhes"></a></h2>
     <p>Nos modelos da família Jones, receita e imobilizado entram como
 regressores contemporâneos, mas podem ser afetados pelo próprio
 gerenciamento (por exemplo, a antecipação de receitas infla \(\Delta REV\)
@@ -161,7 +161,7 @@ cobrir uma parte menor da amostra e é mais adequado como teste de
 robustez.</p>
     </div>
     <div class="section level2">
-    <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
+    <h2 id="refer-ncias">Referências<a class="anchor" aria-label="anchor" href="#refer-ncias"></a></h2>
     <p>Cragg, J. G., &amp; Donald, S. G. (1993). Testing identifiability and
 specification in instrumental variable models. <em>Econometric Theory</em>, 9(2),
 222-240.</p>
@@ -179,7 +179,7 @@ Inference for Econometric Models</em> (pp. 80-108). Cambridge University Press.<
     </div>
 
     <div class="section level2">
-    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <h2 id="ref-examples">Exemplos<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">prep</span> <span class="op">&lt;-</span> <span class="fu"><a href="gr_preparar.html">gr_preparar</a></span><span class="op">(</span><span class="fu"><a href="gr_dados_exemplo.html">gr_dados_exemplo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">ks</span> <span class="op">&lt;-</span> <span class="fu">gr_kang_siva</span><span class="op">(</span><span class="va">prep</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Kang-Sivaramakrishnan: 0 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor &gt;= 10 e Cragg-Donald &gt;= 7.03).</span>
@@ -210,16 +210,16 @@ Inference for Econometric Models</em> (pp. 80-108). Cambridge University Press.<
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 26 more rows</span></span>
 </code></pre></div>
     </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Índice"><h2>Nesta página</h2>
     </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Alexsandro Prado.</p>
+  <p>Desenvolvido por Alexsandro Prado.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
+  <p>Site criado com <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

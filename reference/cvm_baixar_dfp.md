@@ -6,7 +6,7 @@ Ativo (BPA) e Passivo (BPP), a DRE, a DFC pelos métodos direto (DFC_MD)
 e indireto (DFC_MI) e as demais demonstrações, nas versões consolidada
 (`_con`) e individual (`_ind`).
 
-## Usage
+## Uso
 
 ``` r
 cvm_baixar_dfp(
@@ -18,7 +18,7 @@ cvm_baixar_dfp(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anos:
 
@@ -43,7 +43,7 @@ cvm_baixar_dfp(
 
   Se `TRUE`, não mostra a barra de progresso do download.
 
-## Value
+## Valor
 
 Vetor nomeado (por ano) com o caminho de cada arquivo, ou `NA` quando o
 arquivo não está disponível. Retornado de forma invisível.
@@ -65,7 +65,7 @@ pasta (data e hora, endereço, tamanho e MD5), e os painéis guardam a
 lista dos arquivos usados (ver
 [`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)).
 
-## Examples
+## Exemplos
 
 ``` r
 if (FALSE) { # \dontrun{

@@ -12,13 +12,13 @@ Custo dos Bens e/ou Serviços Vendidos, `3.04.01` Despesas com Vendas,
 Período e `6.01` Caixa Líquido das Atividades Operacionais. Em
 instituições financeiras, esses códigos têm outro significado.
 
-## Usage
+## Uso
 
 ``` r
 cvm_extrair_codigo(df, codigo, exercicio = "ultimo")
 ```
 
-## Arguments
+## Argumentos
 
 - df:
 
@@ -34,11 +34,11 @@ cvm_extrair_codigo(df, codigo, exercicio = "ultimo")
   `"ultimo"` (exercício atual) ou `"penultimo"` (comparativo do ano
   anterior).
 
-## Value
+## Valor
 
 Tibble com `cd_cvm`, `dt_fim_exerc` e `valor`.
 
-## Examples
+## Exemplos
 
 ``` r
 # Linhas no formato de cvm_ler_demonstracao() (nos arquivos da CVM,

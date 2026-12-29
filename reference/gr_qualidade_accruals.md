@@ -7,7 +7,7 @@ Desvio-padrão dos resíduos de
 com `coluna = "da_mcnichols"`). Valores maiores indicam pior qualidade
 dos accruals.
 
-## Usage
+## Uso
 
 ``` r
 gr_qualidade_accruals(
@@ -18,7 +18,7 @@ gr_qualidade_accruals(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - residuos:
 
@@ -40,13 +40,13 @@ gr_qualidade_accruals(
 
   Nome da coluna de resíduos. Padrão: `"residuo_dd"`.
 
-## Value
+## Valor
 
 Sem `janela`, tibble com `firma`, `aq_dd` e `n_obs`, ordenado do pior
 para o melhor. Com `janela`, tibble com `firma`, `ano`, `aq_dd` e
 `n_obs`.
 
-## Details
+## Detalhes
 
 Sem `janela`, calcula uma medida por firma com todos os anos disponíveis
 (como em Dechow e Dichev, 2002). Com `janela`, calcula uma medida por
@@ -55,13 +55,13 @@ firma e ano, com os resíduos dos anos t-janela+1 a t (Francis et al.,
 como variável em painel. Anos sem resíduo dentro da janela apenas
 reduzem `n_obs`.
 
-## References
+## Referências
 
 Francis, J., LaFond, R., Olsson, P., & Schipper, K. (2005). The market
 pricing of accruals quality. *Journal of Accounting and Economics*,
 39(2), 295-327.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

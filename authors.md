@@ -1,13 +1,13 @@
-# Authors and Citation
+# Autores e citação
 
-## Authors
+## Autores
 
-- **Alexsandro Prado**. Author, maintainer, copyright holder.
-  [](https://orcid.org/0000-0002-7072-3621)
+- **Alexsandro Prado**. Autor, mantenedor, titular dos direitos
+  autorais. [](https://orcid.org/0000-0002-7072-3621)
 
-## Citation
+## Citação
 
-Source:
+Fonte:
 [`inst/CITATION`](https://github.com/alexsandroprado/mager/blob/main/inst/CITATION)
 
 PRADO, A. MAGER: Mensuração e Análise do Gerenciamento de Resultados.

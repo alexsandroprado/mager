@@ -16,29 +16,29 @@ ou de um resultado (gr_estimar_todos(), gr_dllp(),
 gr_testar_modelos(), gr_layout_estimar() com um layout exportado por
 cvm_exportar_layout()), com o identificador (MD5) da versão de cada
 arquivo. Sem x, descreve os arquivos guardados em pasta."><meta property="og:image" content="https://alexsandroprado.github.io/mager/logo.png"></head><body>
-    <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
+    <a href="#main" class="visually-hidden-focusable">Avance para o conteúdo</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Navegação do site"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">MAGER</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Alternar de navegação">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Referência</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/metodologia.html">Metodologia do pacote MAGER</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-artigos" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Artigos</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-artigos"><li><a class="dropdown-item" href="../articles/metodologia.html">Metodologia do pacote MAGER</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
- <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Pesquisar site" placeholder="Procurar" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/alexsandroprado/mager/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
@@ -48,7 +48,7 @@ arquivo. Sem x, descreve os arquivos guardados em pasta."><meta property="og:ima
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Arquivos da CVM usados num painel ou resultado</h1>
-      <small class="dont-index">Source: <a href="https://github.com/alexsandroprado/mager/blob/main/R/fontes.R" class="external-link"><code>R/fontes.R</code></a></small>
+      <small class="dont-index">Fonte: <a href="https://github.com/alexsandroprado/mager/blob/main/R/fontes.R" class="external-link"><code>R/fontes.R</code></a></small>
       <div class="d-none name"><code>cvm_fontes.Rd</code></div>
     </div>
 
@@ -62,12 +62,12 @@ arquivo. Sem <code>x</code>, descreve os arquivos guardados em <code>pasta</code
     </div>
 
     <div class="section level2">
-    <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
+    <h2 id="ref-usage">Uso<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">cvm_fontes</span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, pasta <span class="op">=</span> <span class="fu"><a href="cvm_pasta_cache.html">cvm_pasta_cache</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
-    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+    <h2 id="argumentos">Argumentos<a class="anchor" aria-label="anchor" href="#argumentos"></a></h2>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
@@ -81,7 +81,7 @@ de <code>pasta</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <h2 id="valor">Valor<a class="anchor" aria-label="anchor" href="#valor"></a></h2>
     <p>Tibble com <code>arquivo</code>, <code>ano</code>, <code>tamanho_bytes</code>, <code>md5</code>, <code>baixado_em</code>
 (data e hora do download, em UTC, quando o arquivo foi baixado pelo
 pacote) e <code>conferido_em</code> (data do arquivo na pasta: a do download ou a da
@@ -108,28 +108,28 @@ exatamente as mesmas versões dos arquivos.</p></li>
 </ul></div>
 
     <div class="section level2">
-    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <h2 id="ref-examples">Exemplos<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">cvm_fontes</span><span class="op">(</span>pasta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 6</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   arquivo        ano tamanho_bytes md5   baixado_em          conferido_em       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> cad_cia_abe…    <span style="color: #BB0000;">NA</span>       1<span style="text-decoration: underline;">497</span>304 3fa3… 2026-12-29 <span style="color: #949494;">13:46:34</span> 2026-12-29 <span style="color: #949494;">13:46:34</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> cad_cia_abe…    <span style="color: #BB0000;">NA</span>       1<span style="text-decoration: underline;">497</span>304 3fa3… 2026-12-29 <span style="color: #949494;">13:49:47</span> 2026-12-29 <span style="color: #949494;">13:49:47</span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">painel</span> <span class="op">&lt;-</span> <span class="fu"><a href="cvm_painel.html">cvm_painel</a></span><span class="op">(</span><span class="fl">2014</span><span class="op">:</span><span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">cvm_fontes</span><span class="op">(</span><span class="va">painel</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Índice"><h2>Nesta página</h2>
     </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Alexsandro Prado.</p>
+  <p>Desenvolvido por Alexsandro Prado.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
+  <p>Site criado com <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

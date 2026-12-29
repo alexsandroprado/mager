@@ -1,6 +1,6 @@
 # MAGER: Mensuração e Análise do Gerenciamento de Resultados
 
-## Details
+## Detalhes
 
 O MAGER (Mensuração e Análise do Gerenciamento de Resultados) estima os
 principais modelos de gerenciamento de resultados com os dados abertos
@@ -76,7 +76,7 @@ parcela dos accruals que não é explicada pelos determinantes econômicos
 "normais" estimados por um modelo de expectativa. O resíduo desse modelo
 é a proxy de discricionariedade.
 
-## References
+## Referências
 
 Healy, P. M., & Wahlen, J. M. (1999). A review of the earnings
 management literature and its implications for standard setting.
@@ -89,7 +89,7 @@ Paulo, E. (2007). *Manipulação das informações contábeis: uma análise
 teórica e empírica sobre os modelos operacionais de detecção de
 gerenciamento de resultados*. Tese (Doutorado), FEA/USP.
 
-## See also
+## Veja também
 
 Useful links:
 
@@ -97,7 +97,7 @@ Useful links:
 
 - Report bugs at <https://github.com/alexsandroprado/mager/issues>
 
-## Author
+## Autor
 
 **Maintainer**: Alexsandro Prado <alexsandro.prado@ufersa.edu.br>
 ([ORCID](https://orcid.org/0000-0002-7072-3621)) \[copyright holder\]

@@ -7,7 +7,7 @@ duplicariam o saldo) e, por padrão, descarta linhas com valor zero, que
 algumas companhias mantêm no plano enquanto reportam o saldo em outra
 linha.
 
-## Usage
+## Uso
 
 ``` r
 cvm_extrair_conta(
@@ -19,7 +19,7 @@ cvm_extrair_conta(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - df:
 
@@ -43,17 +43,17 @@ cvm_extrair_conta(
 
   Se `TRUE`, ignora linhas com valor zero.
 
-## Value
+## Valor
 
 Tibble com `cd_cvm`, `dt_fim_exerc` e `valor`.
 
-## Details
+## Detalhes
 
 Prefira padrões só com caracteres ASCII, usando `.` no lugar das letras
 acentuadas (ex.: `"Opera..es de Cr.dito"`), para que funcionem em
 qualquer codificação.
 
-## Examples
+## Exemplos
 
 ``` r
 dre <- data.frame(

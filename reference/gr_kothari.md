@@ -3,13 +3,13 @@
 Acrescenta o retorno sobre o ativo (ROA) ao modelo de Jones e devolve o
 resíduo como accrual discricionário (`da_kothari`).
 
-## Usage
+## Uso
 
 ``` r
 gr_kothari(dados, grupos = c("setor", "ano"), n_min = 10, roa = c("t", "t-1"))
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -28,11 +28,11 @@ gr_kothari(dados, grupos = c("setor", "ano"), n_min = 10, roa = c("t", "t-1"))
 
   `"t"` (padrão) para o ROA do ano ou `"t-1"` para o do ano anterior.
 
-## Value
+## Valor
 
 Tibble com `firma`, `ano`, `setor` e `da_kothari`.
 
-## Details
+## Detalhes
 
 O desempenho operacional está correlacionado com os accruals por razões
 econômicas, não discricionárias. Se a amostra de interesse tem
@@ -49,13 +49,13 @@ absorver parte do gerenciamento. O ROA do ano anterior (`roa = "t-1"`,
 lucro de t-1 sobre o ativo de t-2) evita esse componente, ao custo de
 controlar pior o desempenho corrente.
 
-## References
+## Referências
 
 Kothari, S. P., Leone, A. J., & Wasley, C. E. (2005). Performance
 matched discretionary accrual measures. *Journal of Accounting and
 Economics*, 39(1), 163-197.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

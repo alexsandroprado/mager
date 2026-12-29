@@ -5,7 +5,7 @@ padronizados: valores em reais (a coluna `ESCALA_MOEDA` é aplicada),
 códigos de conta como texto, código CVM como inteiro e só a versão mais
 recente de cada demonstração.
 
-## Usage
+## Uso
 
 ``` r
 cvm_ler_demonstracao(
@@ -17,7 +17,7 @@ cvm_ler_demonstracao(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - ano:
 
@@ -44,7 +44,7 @@ cvm_ler_demonstracao(
   esteja desatualizado (ver
   [`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md)).
 
-## Value
+## Valor
 
 Tibble com as colunas da CVM em minúsculas, mais `fonte`, ou `NULL` se o
 arquivo não estiver disponível.
@@ -69,7 +69,7 @@ algumas companhias apresentam a DFC consolidada por um método e a
 individual pelo outro, e o CFO seria somado duas vezes. A coluna `fonte`
 registra a origem.
 
-## Examples
+## Exemplos
 
 ``` r
 if (FALSE) { # \dontrun{

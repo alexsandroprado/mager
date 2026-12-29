@@ -14,13 +14,13 @@ S\_{it}/A\_{i,t-1} + e\_{it}\$\$ em que \\S\\ é a receita líquida,
 (circulantes e de longo prazo) e \\DESP\\ são as despesas com vendas,
 gerais e administrativas.
 
-## Usage
+## Uso
 
 ``` r
 gr_roychowdhury(dados, grupos = c("setor", "ano"), n_min = 10)
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -35,12 +35,12 @@ gr_roychowdhury(dados, grupos = c("setor", "ano"), n_min = 10)
 
   Número mínimo de observações completas por grupo.
 
-## Value
+## Valor
 
 Tibble com `firma`, `ano`, `setor`, `ab_prod`, `ab_desp`, `ab_cfo` e
 `rem`.
 
-## Details
+## Detalhes
 
 Roychowdhury (2006) identifica três formas de manipular o resultado
 pelas decisões operacionais: descontos e condições de crédito que
@@ -60,7 +60,7 @@ Roychowdhury (2006) estima as regressões por setor e ano, com pelo menos
 de vendas, gerais e administrativas, pesquisa e desenvolvimento e
 propaganda, que a DFP não separa.
 
-## References
+## Referências
 
 Paulo, E., & Mota, R. H. G. (2019). Ciclos econômicos e estratégias de
 gerenciamento de resultados contábeis: um estudo nas companhias abertas
@@ -69,7 +69,7 @@ brasileiras. *Revista Contabilidade & Finanças*, 30(80), 216-233.
 Roychowdhury, S. (2006). Earnings management through real activities
 manipulation. *Journal of Accounting and Economics*, 42(3), 335-370.
 
-## Examples
+## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())

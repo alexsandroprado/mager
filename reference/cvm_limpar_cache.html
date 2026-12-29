@@ -14,29 +14,29 @@ se pedido, o cadastro de companhias, junto com as anotações
 correspondentes no registro de downloads (ver cvm_fontes()). Quando a
 pasta fica vazia, ela também é removida. Os arquivos são baixados de novo
 quando forem necessários."><meta property="og:image" content="https://alexsandroprado.github.io/mager/logo.png"></head><body>
-    <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
+    <a href="#main" class="visually-hidden-focusable">Avance para o conteúdo</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Navegação do site"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">MAGER</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Alternar de navegação">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Referência</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/metodologia.html">Metodologia do pacote MAGER</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-artigos" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Artigos</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-artigos"><li><a class="dropdown-item" href="../articles/metodologia.html">Metodologia do pacote MAGER</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
- <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Pesquisar site" placeholder="Procurar" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/alexsandroprado/mager/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
@@ -46,7 +46,7 @@ quando forem necessários."><meta property="og:image" content="https://alexsandr
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Remove os arquivos da CVM guardados pelo pacote</h1>
-      <small class="dont-index">Source: <a href="https://github.com/alexsandroprado/mager/blob/main/R/cvm_download.R" class="external-link"><code>R/cvm_download.R</code></a></small>
+      <small class="dont-index">Fonte: <a href="https://github.com/alexsandroprado/mager/blob/main/R/cvm_download.R" class="external-link"><code>R/cvm_download.R</code></a></small>
       <div class="d-none name"><code>cvm_limpar_cache.Rd</code></div>
     </div>
 
@@ -59,7 +59,7 @@ quando forem necessários.</p>
     </div>
 
     <div class="section level2">
-    <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
+    <h2 id="ref-usage">Uso<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">cvm_limpar_cache</span><span class="op">(</span></span>
 <span>  anos <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  cadastro <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">anos</span><span class="op">)</span>,</span>
@@ -69,7 +69,7 @@ quando forem necessários.</p>
     </div>
 
     <div class="section level2">
-    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+    <h2 id="argumentos">Argumentos<a class="anchor" aria-label="anchor" href="#argumentos"></a></h2>
 
 
 <dl><dt id="arg-anos">anos<a class="anchor" aria-label="anchor" href="#arg-anos"></a></dt>
@@ -91,18 +91,18 @@ confirmação antes de apagar.</p></dd>
 
 </dl></div>
     <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <h2 id="valor">Valor<a class="anchor" aria-label="anchor" href="#valor"></a></h2>
     <p>Vetor com os caminhos dos arquivos removidos, de forma invisível.</p>
     </div>
     <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <h2 id="detalhes">Detalhes<a class="anchor" aria-label="anchor" href="#detalhes"></a></h2>
     <p>Antes de limpar, guarde a tabela de <code><a href="cvm_fontes.html">cvm_fontes()</a></code> dos resultados que
 precisarão ser reproduzidos: com os arquivos apagados, a versão usada só
 poderá ser conferida contra uma cópia guardada à parte.</p>
     </div>
 
     <div class="section level2">
-    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <h2 id="ref-examples">Exemplos<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">pasta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"cache_exemplo"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="va">pasta</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">pasta</span>, <span class="st">"dfp_cia_aberta_2023.zip"</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -113,16 +113,16 @@ poderá ser conferida contra uma cópia guardada à parte.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 1 arquivo(s) removido(s) (0.0 MB liberados).</span>
 </code></pre></div>
     </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Índice"><h2>Nesta página</h2>
     </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Alexsandro Prado.</p>
+  <p>Desenvolvido por Alexsandro Prado.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
+  <p>Site criado com <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

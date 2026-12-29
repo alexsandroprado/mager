@@ -7,7 +7,7 @@ correspondentes no registro de downloads (ver
 Quando a pasta fica vazia, ela também é removida. Os arquivos são
 baixados de novo quando forem necessários.
 
-## Usage
+## Uso
 
 ``` r
 cvm_limpar_cache(
@@ -18,7 +18,7 @@ cvm_limpar_cache(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anos:
 
@@ -39,11 +39,11 @@ cvm_limpar_cache(
   Se `TRUE` (padrão em sessões interativas), pede confirmação antes de
   apagar.
 
-## Value
+## Valor
 
 Vetor com os caminhos dos arquivos removidos, de forma invisível.
 
-## Details
+## Detalhes
 
 Antes de limpar, guarde a tabela de
 [`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)
@@ -51,7 +51,7 @@ dos resultados que precisarão ser reproduzidos: com os arquivos
 apagados, a versão usada só poderá ser conferida contra uma cópia
 guardada à parte.
 
-## Examples
+## Exemplos
 
 ``` r
 pasta <- file.path(tempdir(), "cache_exemplo")

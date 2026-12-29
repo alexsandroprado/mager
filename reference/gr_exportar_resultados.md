@@ -13,13 +13,13 @@ a aba `fontes_cvm` lista os arquivos usados e o identificador (MD5) da
 versão de cada um (ver
 [`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)).
 
-## Usage
+## Uso
 
 ``` r
 gr_exportar_resultados(resultado, arquivo)
 ```
 
-## Arguments
+## Argumentos
 
 - resultado:
 
@@ -34,15 +34,15 @@ gr_exportar_resultados(resultado, arquivo)
 
   Caminho do arquivo `.xlsx`.
 
-## Value
+## Valor
 
 Caminho do arquivo (invisível).
 
-## Examples
+## Exemplos
 
 ``` r
 res <- gr_estimar_todos(gr_dados_exemplo())
 #> Kang-Sivaramakrishnan: 0 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor >= 10 e Cragg-Donald >= 7.03).
 gr_exportar_resultados(res, tempfile(fileext = ".xlsx"))
-#> Resultados gravados em /tmp/Rtmpn7wvpD/file189e308cf87a.xlsx
+#> Resultados gravados em /tmp/RtmpZJGOqf/file197619f6dabf.xlsx
 ```

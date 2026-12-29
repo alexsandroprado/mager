@@ -6,7 +6,7 @@ a partir de um painel de instituições financeiras (formato de
 [`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md)
 ou da aba `bancos` do layout).
 
-## Usage
+## Uso
 
 ``` r
 gr_preparar_dllp(
@@ -17,7 +17,7 @@ gr_preparar_dllp(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
@@ -38,11 +38,11 @@ gr_preparar_dllp(
   Proporção para winsorização em cada cauda (padrão 0,01); use 0 para
   não winsorizar.
 
-## Value
+## Valor
 
 Tibble com as variáveis do modelo.
 
-## Details
+## Detalhes
 
 Mantém só instituições com carteira de crédito de pelo menos
 `carteira_min` do ativo em t e em t-1. A carteira de t-1 é o denominador
@@ -61,7 +61,7 @@ está líquida da provisão), a variação da carteira não é calculada no ano
 em que essa base muda, como já ocorre quando `fonte` muda entre
 consolidado e individual.
 
-## Examples
+## Exemplos
 
 ``` r
 b <- gr_dados_exemplo("bancos")
