@@ -46,6 +46,6 @@ if (requireNamespace("duckdb", quietly = TRUE) && requireNamespace("DBI", quietl
   gr_salvar_duckdb(tempfile(fileext = ".duckdb"), painel = d, resultado = res)
 }
 #> Kang-Sivaramakrishnan: 0 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor >= 10 e Cragg-Donald >= 7.03).
-#> Tabelas gravadas em /tmp/Rtmpip5DlB/file197c7395a7bf.duckdb: painel, resultado_dados, resultado_da, resultado_aq, resultado_diagnostico_ks
+#> Tabelas gravadas em /tmp/RtmpC0xBnX/file19735418fa52.duckdb: painel, resultado_dados, resultado_da, resultado_aq, resultado_diagnostico_ks
 # }
 ```
