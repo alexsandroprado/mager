@@ -57,6 +57,6 @@ Primeira versão.
 * Arquivos de citação (`citation("MAGER")` e `CITATION.cff`).
 * Hexsticker no padrão do tidyverse, desenhado com dados reais da CVM: a lupa
   sobre as pilhas de moedas do ROA mostra o salto logo acima de zero
-  (Burgstahler e Dichev, 1997). O código que o reproduz está em
-  `data-raw/hex-sticker.R`.
+  (Burgstahler e Dichev, 1997). Usa as cores do ContabiliDados, e o código que
+  o reproduz está em `data-raw/hex-sticker.R`.
 * Checagem automática do pacote em Windows, macOS e Linux (GitHub Actions).

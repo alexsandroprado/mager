@@ -4,7 +4,8 @@ lang: pt
 template:
   bootstrap: 5
   bslib:
-    primary: "#0E2A57"
+    primary: "#333335"
+    link-color: "#B4530A"
   math-rendering: mathjax
 
 navbar:
