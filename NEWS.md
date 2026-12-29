@@ -56,7 +56,8 @@ Primeira versão.
   descritivas e correlações das medidas, no total ou por setor, ano ou outro
   grupo, e compara dois grupos com erros-padrão agrupados por firma;
   `gr_grafico()` faz o histograma, a evolução das medidas, a comparação entre
-  grupos e o perfil de uma firma em relação ao setor.
+  grupos e o perfil de uma firma em relação ao setor, com uma nota de
+  interpretação calculada com os resultados (`interpretar = FALSE` a retira).
 * `gr_preparar()` calcula também a variação do lucro (`dlucro_esc`), usada no
   teste de descontinuidade.
 * Metodologia em vinheta (`gr_metodologia()`, também em Word), com a

@@ -139,3 +139,33 @@ test_that("gr_grafico recusa combinações inválidas", {
   expect_error(gr_grafico(res_an, por = "setor", firma = 1), "por")
   expect_error(gr_grafico(res_an, firma = 99999), "encontrada")
 })
+
+test_that("as notas de interpretação correspondem aos resultados", {
+  skip_if_not_installed("ggplot2")
+  nota <- function(g) gsub("\n", " ", ggplot2::ggplot_build(g)$plot$labels$caption)
+  d <- gr_descontinuidade(res_an)
+  com_p <- function(abaixo, acima) { d$teste$p_valor <- c(abaixo, acima); nota(gr_grafico(d)) }
+  expect_match(com_p(0.001, 0.002), "a 1% dos dois lados")
+  expect_match(com_p(0.001, 0.03), "a 5% dos dois lados")
+  expect_match(com_p(0.40, 0.002), "parcial, com mais pequenos lucros")
+  expect_match(com_p(0.002, 0.40), "parcial, com menos pequenos")
+  expect_match(com_p(0.40, 0.40), "sem salto")
+  expect_match(com_p(0.40, 0.40), "1,64 a 5%")
+
+  v <- mean(abs(res_an$da$da_kothari), na.rm = TRUE)
+  expect_match(nota(gr_grafico(res_an, "da_kothari")), num_br(100 * v, 1), fixed = TRUE)
+  expect_match(nota(gr_grafico(res_an, c("da_jones", "da_mcnichols"))), "deflator de cada medida")
+  expect_match(nota(gr_grafico(res_an, "da_mcnichols")), "ativo m")
+
+  da <- res_an$da
+  f <- da[da$firma == 7 & !is.na(da$da_kothari), ]
+  fora <- sum(vapply(seq_len(nrow(f)), function(i) {
+    q <- quantile(da$da_kothari[da$setor == f$setor[i] & da$ano == f$ano[i]], c(.25, .75), na.rm = TRUE)
+    f$da_kothari[i] < q[1] || f$da_kothari[i] > q[2]
+  }, logical(1)))
+  g <- gr_grafico(res_an, "da_kothari", firma = 7)
+  expect_match(nota(g), paste("em", fora, "de", nrow(f)))
+  expect_match(nota(gr_grafico(res_an, "ab_desp", firma = 7)), "Abaixo de zero")
+  expect_match(nota(gr_grafico(gr_dllp(gr_dados_exemplo("bancos")), firma = 1001)), "reduz o lucro")
+  expect_null(ggplot2::ggplot_build(gr_grafico(res_an, interpretar = FALSE))$plot$labels$caption)
+})

@@ -132,6 +132,10 @@ gr_grafico(res, "da_kothari", firma = 9512)            # uma firma e o seu setor
 
 <img src="man/figures/descontinuidade.png" width="600" alt="Histograma do lucro líquido sobre o ativo de t-1 nas companhias abertas brasileiras, de 2015 a 2025: 124 firmas-ano logo abaixo de zero e 216 logo acima" />
 
+Cada gráfico traz uma nota com os parâmetros de interpretação (valores
+críticos do teste, direção do efeito sobre o lucro, comparação com a média ou
+com o setor); para retirá-la, use `interpretar = FALSE`.
+
 Para comparar grupos que não vêm no painel, como os segmentos de listagem da
 B3, junte a coluna ao painel antes de `gr_estimar_todos()` e use-a em `por`;
 com dois grupos, `gr_descritiva()` testa também a diferença de médias.

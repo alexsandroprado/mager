@@ -19,6 +19,28 @@
 #' em cada grupo de estimação, por construção (veja [gr_descritiva()], que
 #' também dá os números de cada gráfico).
 #'
+#' @section Parâmetros de interpretação:
+#' Com `interpretar = TRUE`, a nota abaixo do gráfico traz as referências
+#' para a leitura, calculadas com os próprios resultados:
+#' * **Descontinuidade**: os valores críticos do teste unicaudal (z de 1,64 a
+#'   5% e de 2,33 a 1%, negativos abaixo do corte e positivos acima) e a
+#'   conclusão. Só é indício completo o salto significativo dos dois lados.
+#' * **Média do valor absoluto**: a conversão para porcentagem do deflator
+#'   (0,05 equivale a 5% do ativo) e a média geral como linha tracejada.
+#'   Quanto maior, maior a magnitude, sem indicar a direção.
+#' * **Medidas com sinal**: a direção do efeito sobre o lucro, que depende da
+#'   medida. Accruals, produção anormal e REM positivos aumentam o lucro;
+#'   despesas anormais negativas o aumentam; PCLD discricionária positiva o
+#'   reduz.
+#' * **Perfil da firma**: o número de anos fora da barra, isto é, abaixo do
+#'   primeiro ou acima do terceiro quartil do setor. Metade das firmas do
+#'   setor está sempre fora: a posição é relativa, e não um teste.
+#'
+#' Não há na literatura um valor dos accruals discricionários a partir do
+#' qual se conclua que houve gerenciamento. Por isso, as notas comparam com
+#' o setor, o período ou a média, e não classificam as firmas.
+#'
+#' @details
 #' O resultado é um objeto do ggplot2: pode ser alterado com `+` e gravado
 #' com `ggplot2::ggsave()`.
 #'
@@ -31,6 +53,8 @@
 #' @param firma Código da firma (coluna `firma`).
 #' @param absoluto Se `TRUE` (padrão), usa a média do valor absoluto; se
 #'   `FALSE`, a média com sinal. Não se aplica a `firma`.
+#' @param interpretar Se `TRUE` (padrão), inclui a nota com os parâmetros de
+#'   interpretação e a linha da média do período.
 #' @param ... Não utilizado.
 #' @return Objeto `ggplot`.
 #' @export
@@ -78,7 +102,81 @@ tema_grafico <- function() {
                    legend.title = ggplot2::element_blank(),
                    plot.title = ggplot2::element_text(face = "bold", colour = "#333335"),
                    plot.subtitle = ggplot2::element_text(colour = "#59595C"),
-                   plot.title.position = "plot")
+                   plot.title.position = "plot", plot.caption.position = "plot",
+                   plot.caption = ggplot2::element_text(hjust = 0, colour = "#59595C", size = 8.5,
+                                                        lineheight = 1.15,
+                                                        margin = ggplot2::margin(t = 10)))
+}
+
+# Nota de leitura, uma frase por linha; as longas são quebradas.
+nota_leitura <- function(...) {
+  linhas <- unlist(lapply(c(...), strwrap, width = 112))
+  if (length(linhas) == 0) NULL else paste(linhas, collapse = "\n")
+}
+
+# O que divide a medida (para ler 0,05 como 5%).
+deflator_medida <- function(v) {
+  d <- ifelse(v %in% c("da_mcnichols", "residuo_dd"), "do ativo m\u00E9dio",
+              ifelse(v == "dllp", "da carteira de cr\u00E9dito de t-1",
+                     ifelse(v %in% names(rotulos_medidas), "do ativo de t-1", NA)))
+  d <- unique(d)
+  if (length(d) == 1) d else "do deflator de cada medida"
+}
+
+# Efeito dos valores com sinal sobre o lucro.
+direcao_medida <- function(v) {
+  aumenta <- "Acima de zero, a medida aumenta o lucro; abaixo, reduz."
+  switch(v,
+    da_jones = , da_jones_mod = , da_kothari = , da_ks_iv = , da_mcnichols = , da_paulo = aumenta,
+    ab_prod = "Acima de zero, produ\u00E7\u00E3o acima do normal, que dilui custos fixos e aumenta o lucro.",
+    ab_desp = "Abaixo de zero, despesas menores que as normais, o que aumenta o lucro.",
+    ab_cfo = "Abaixo de zero, caixa menor que o normal, compat\u00EDvel com descontos ou superprodu\u00E7\u00E3o.",
+    rem = "Acima de zero, decis\u00F5es operacionais que aumentam o lucro; abaixo, que reduzem.",
+    dllp = "Acima de zero, provis\u00E3o maior que a esperada, que reduz o lucro; abaixo, que aumenta.",
+    residuo_dd = "Mede o erro de estima\u00E7\u00E3o dos accruals: importa a dist\u00E2ncia de zero, e n\u00E3o o sinal.",
+    NULL)
+}
+
+sem_limite <- paste("N\u00E3o h\u00E1 valor a partir do qual se conclua que houve gerenciamento:",
+                    "a leitura \u00E9 por compara\u00E7\u00E3o.")
+
+nota_media <- function(variaveis, exemplo, absoluto) {
+  if (length(variaveis) > 1) exemplo <- 0.05
+  porc <- paste0(num_br(100 * exemplo, 1), "% ", deflator_medida(variaveis))
+  nota_leitura(
+    if (absoluto) paste0("Leitura: ", num_br(exemplo, 3), " equivale a ", porc,
+                         ". Quanto maior, maior a magnitude, em qualquer dire\u00E7\u00E3o.")
+    else if (length(variaveis) == 1) direcao_medida(variaveis),
+    if (!absoluto) paste("A m\u00E9dia com sinal \u00E9 zero por constru\u00E7\u00E3o em cada grupo de",
+                         "estima\u00E7\u00E3o (em geral, setor-ano)."),
+    sem_limite)
+}
+
+nota_descontinuidade <- function(x) {
+  pr <- x$parametros; t <- x$teste
+  critico <- paste0("Valores cr\u00EDticos de z (teste unicaudal): ", num_br(stats::qnorm(0.95)), " a 5% e ",
+                    num_br(stats::qnorm(0.99)), " a 1%; negativos antes do corte.")
+  ressalva <- "O salto \u00E9 compat\u00EDvel com gerenciamento, mas n\u00E3o o prova."
+  if (!is.null(pr$por)) return(nota_leitura(critico, ressalva))
+  p <- dplyr::coalesce(t$p_valor, 1)      # abaixo, acima
+  nivel <- function(q) if (q < 0.01) "1%" else "5%"
+  zero <- isTRUE(all.equal(pr$corte, 0))
+  nomes <- if (zero && pr$variavel == "roa") c("pequenos preju\u00EDzos", "pequenos lucros") else
+    if (zero && pr$variavel == "dlucro_esc") c("pequenas quedas do lucro", "pequenos aumentos do lucro") else
+      c("observa\u00E7\u00F5es logo abaixo do corte", "observa\u00E7\u00F5es logo acima do corte")
+  conclusao <- if (all(p < 0.05)) {
+    paste0("Resultado: menos ", nomes[1], " e mais ", nomes[2], " do que o esperado (a ",
+           nivel(max(p)), " dos dois lados).")
+  } else if (p[2] < 0.05) {
+    paste0("Resultado: ind\u00EDcio parcial, com mais ", nomes[2], " do que o esperado (", nivel(p[2]),
+           "), mas sem falta significativa de ", nomes[1], ".")
+  } else if (p[1] < 0.05) {
+    paste0("Resultado: ind\u00EDcio parcial, com menos ", nomes[1], " do que o esperado (", nivel(p[1]),
+           "), mas sem excesso significativo de ", nomes[2], ".")
+  } else {
+    "Resultado: sem salto significativo a 5% em torno do corte."
+  }
+  nota_leitura(conclusao, critico, if (any(p < 0.05)) ressalva)
 }
 
 escala_anos <- function(anos) {
@@ -89,7 +187,7 @@ escala_anos <- function(anos) {
 
 #' @rdname gr_grafico
 #' @export
-gr_grafico.gr_descontinuidade <- function(x, ...) {
+gr_grafico.gr_descontinuidade <- function(x, interpretar = TRUE, ...) {
   exigir_ggplot2()
   pr <- x$parametros
   meio <- pr$largura / 2
@@ -118,7 +216,8 @@ gr_grafico.gr_descontinuidade <- function(x, ...) {
     ggplot2::scale_x_continuous(labels = rotulo_num()) +
     ggplot2::scale_y_continuous(labels = rotulo_num(0), expand = ggplot2::expansion(mult = c(0, 0.06))) +
     ggplot2::labs(x = rotular(pr$variavel), y = "Firmas-ano", title = "Descontinuidade na distribui\u00E7\u00E3o",
-                  subtitle = if (is.null(pr$por)) rot[[1]]) +
+                  subtitle = if (is.null(pr$por)) rot[[1]],
+                  caption = if (interpretar) nota_descontinuidade(x)) +
     ggplot2::guides(fill = ggplot2::guide_legend(order = 1), shape = ggplot2::guide_legend(order = 2)) +
     tema_grafico()
   if (!is.null(pr$por)) {
@@ -130,7 +229,8 @@ gr_grafico.gr_descontinuidade <- function(x, ...) {
 
 #' @rdname gr_grafico
 #' @export
-gr_grafico.gr_resultado <- function(x, variaveis = NULL, por = NULL, firma = NULL, absoluto = TRUE, ...) {
+gr_grafico.gr_resultado <- function(x, variaveis = NULL, por = NULL, firma = NULL, absoluto = TRUE,
+                                   interpretar = TRUE, ...) {
   exigir_ggplot2()
   if (!is.null(por) && !is.null(firma)) stop("gr_grafico(): use `por` ou `firma`, e n\u00E3o os dois.", call. = FALSE)
   if (!is.null(por) && (!is.character(por) || length(por) != 1)) {
@@ -147,7 +247,7 @@ gr_grafico.gr_resultado <- function(x, variaveis = NULL, por = NULL, firma = NUL
   if ((!is.null(por) || !is.null(firma)) && length(variaveis) > 1) {
     stop("gr_grafico(): com `por` ou `firma`, informe uma s\u00F3 medida.", call. = FALSE)
   }
-  if (!is.null(firma)) return(grafico_firma(d, variaveis, firma))
+  if (!is.null(firma)) return(grafico_firma(d, variaveis, firma, interpretar))
 
   resumo <- if (absoluto) function(v) mean(abs(v)) else mean
   longo <- dplyr::bind_rows(purrr::map(variaveis, function(v) tibble::tibble(
@@ -161,13 +261,18 @@ gr_grafico.gr_resultado <- function(x, variaveis = NULL, por = NULL, firma = NUL
   titulo <- if (length(variaveis) == 1) titulo_medida(variaveis) else "Medidas de gerenciamento de resultados"
 
   if (!is.null(por) && (por == "ano" || length(unique(longo$serie)) > 6)) {
-    if (por != "ano") return(grafico_ordenado(longo, resumo, eixo_y, titulo))
+    if (por != "ano") {
+      nota <- if (interpretar) nota_media(variaveis, resumo(longo$valor), absoluto)
+      return(grafico_ordenado(longo, resumo, eixo_y, titulo, nota))
+    }
     longo$serie <- titulo; ordem <- titulo
   }
   m <- longo %>%
     group_by(.data$serie, .data$ano) %>%
     summarise(valor = resumo(.data$valor), .groups = "drop") %>%
     mutate(serie = factor(.data$serie, levels = intersect(ordem, .data$serie)))
+  uma_serie <- nlevels(m$serie) == 1
+  geral <- resumo(longo$valor)
   g <- ggplot2::ggplot(m, ggplot2::aes(x = .data$ano, y = .data$valor, colour = .data$serie,
                                        shape = .data$serie, fill = .data$serie)) +
     ggplot2::geom_line(linewidth = 0.8) +
@@ -176,22 +281,30 @@ gr_grafico.gr_resultado <- function(x, variaveis = NULL, por = NULL, firma = NUL
     ggplot2::scale_shape_manual(values = formas_grafico) +
     escala_anos(m$ano) +
     ggplot2::scale_y_continuous(labels = rotulo_num()) +
-    ggplot2::labs(x = NULL, y = eixo_y, title = titulo) +
+    ggplot2::labs(x = NULL, y = eixo_y, title = titulo,
+                  subtitle = if (interpretar && uma_serie && absoluto) {
+                    paste0("Linha tracejada: m\u00E9dia do per\u00EDodo (", num_br(geral, 3), ")")
+                  },
+                  caption = if (interpretar) nota_media(variaveis, geral, absoluto)) +
     tema_grafico()
-  if (nlevels(m$serie) == 1) g <- g + ggplot2::theme(legend.position = "none")
+  if (uma_serie) g <- g + ggplot2::theme(legend.position = "none")
+  if (interpretar && uma_serie && absoluto) {
+    g <- g + ggplot2::geom_hline(yintercept = geral, colour = "#8A8A8D", linetype = "22", linewidth = 0.4)
+  }
   if (absoluto) g + ggplot2::expand_limits(y = 0) else
     g + ggplot2::geom_hline(yintercept = 0, colour = "#8A8A8D", linewidth = 0.3)
 }
 
 #' @rdname gr_grafico
 #' @export
-gr_grafico.gr_dllp <- function(x, por = NULL, firma = NULL, absoluto = TRUE, ...) {
+gr_grafico.gr_dllp <- function(x, por = NULL, firma = NULL, absoluto = TRUE, interpretar = TRUE, ...) {
   if (!is.null(firma)) x$dados$setor <- "Institui\u00E7\u00F5es financeiras"
-  gr_grafico.gr_resultado(x, "dllp", por = por, firma = firma, absoluto = absoluto)
+  gr_grafico.gr_resultado(x, "dllp", por = por, firma = firma, absoluto = absoluto,
+                         interpretar = interpretar)
 }
 
 # Muitos grupos: pontos em ordem decrescente, com a média geral como linha.
-grafico_ordenado <- function(longo, resumo, eixo, titulo) {
+grafico_ordenado <- function(longo, resumo, eixo, titulo, nota = NULL) {
   m <- longo %>%
     group_by(.data$serie) %>%
     summarise(valor = resumo(.data$valor), n = dplyr::n(), .groups = "drop") %>%
@@ -206,12 +319,13 @@ grafico_ordenado <- function(longo, resumo, eixo, titulo) {
     ggplot2::scale_x_continuous(labels = rotulo_num()) +
     ggplot2::labs(x = eixo, y = NULL, title = titulo,
                   subtitle = paste0("M\u00E9dia de ", anos, "; firmas-ano entre par\u00EAnteses; ",
-                                    "linha tracejada: m\u00E9dia geral")) +
+                                    "linha tracejada: m\u00E9dia geral (", num_br(geral, 3), ")"),
+                  caption = nota) +
     tema_grafico() +
     ggplot2::theme(panel.grid.major.y = ggplot2::element_line(colour = "#F0F0F1", linewidth = 0.3))
 }
 
-grafico_firma <- function(d, variavel, firma) {
+grafico_firma <- function(d, variavel, firma, interpretar = TRUE) {
   if (length(firma) != 1) stop("gr_grafico(): informe uma s\u00F3 firma.", call. = FALSE)
   exigir_colunas(d, "setor", "gr_grafico()")
   da_firma <- !is.na(d$firma) & as.character(d$firma) == as.character(firma)
@@ -239,6 +353,13 @@ grafico_firma <- function(d, variavel, firma) {
   if (length(nome) == 0) nome <- paste("Firma", firma)
   setores <- unique(f$setor)
   faixa <- "Entre os quartis do setor"
+  k <- match(f$ano, s$ano)
+  fora <- sum(f$valor < s$q1[k] | f$valor > s$q3[k])
+  nota <- if (interpretar) nota_leitura(
+    direcao_medida(variavel),
+    paste0("A barra re\u00FAne a metade central do setor em cada ano. A firma ficou fora dela em ", fora,
+           " de ", nrow(f), if (nrow(f) == 1) " ano." else " anos."),
+    "Metade do setor fica sempre fora da barra: \u00E9 uma posi\u00E7\u00E3o relativa, e n\u00E3o prova de gerenciamento.")
   ggplot2::ggplot(f, ggplot2::aes(x = .data$ano)) +
     ggplot2::geom_linerange(data = s, ggplot2::aes(ymin = .data$q1, ymax = .data$q3, colour = faixa),
                             linewidth = 5) +
@@ -249,6 +370,6 @@ grafico_firma <- function(d, variavel, firma) {
     escala_anos(f$ano) +
     ggplot2::scale_y_continuous(labels = rotulo_num()) +
     ggplot2::labs(x = NULL, y = titulo_medida(variavel), title = nome,
-                  subtitle = if (length(setores) == 1) setores) +
+                  subtitle = if (length(setores) == 1) setores, caption = nota) +
     tema_grafico()
 }

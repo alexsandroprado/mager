@@ -9,17 +9,35 @@
 \usage{
 gr_grafico(x, ...)
 
-\method{gr_grafico}{gr_descontinuidade}(x, ...)
+\method{gr_grafico}{gr_descontinuidade}(x, interpretar = TRUE, ...)
 
-\method{gr_grafico}{gr_resultado}(x, variaveis = NULL, por = NULL, firma = NULL, absoluto = TRUE, ...)
+\method{gr_grafico}{gr_resultado}(
+  x,
+  variaveis = NULL,
+  por = NULL,
+  firma = NULL,
+  absoluto = TRUE,
+  interpretar = TRUE,
+  ...
+)
 
-\method{gr_grafico}{gr_dllp}(x, por = NULL, firma = NULL, absoluto = TRUE, ...)
+\method{gr_grafico}{gr_dllp}(
+  x,
+  por = NULL,
+  firma = NULL,
+  absoluto = TRUE,
+  interpretar = TRUE,
+  ...
+)
 }
 \arguments{
 \item{x}{Resultado de \code{\link[=gr_descontinuidade]{gr_descontinuidade()}}, \code{\link[=gr_estimar_todos]{gr_estimar_todos()}} ou
 \code{\link[=gr_dllp]{gr_dllp()}}.}
 
 \item{...}{Não utilizado.}
+
+\item{interpretar}{Se \code{TRUE} (padrão), inclui a nota com os parâmetros de
+interpretação e a linha da média do período.}
 
 \item{variaveis}{Medidas do gráfico, até seis. O padrão é a primeira
 medida disponível entre Kothari, Jones e a PCLD discricionária. Com
@@ -60,6 +78,31 @@ também dá os números de cada gráfico).
 O resultado é um objeto do ggplot2: pode ser alterado com \code{+} e gravado
 com \code{ggplot2::ggsave()}.
 }
+\section{Parâmetros de interpretação}{
+
+Com \code{interpretar = TRUE}, a nota abaixo do gráfico traz as referências
+para a leitura, calculadas com os próprios resultados:
+\itemize{
+\item \strong{Descontinuidade}: os valores críticos do teste unicaudal (z de 1,64 a
+5\% e de 2,33 a 1\%, negativos abaixo do corte e positivos acima) e a
+conclusão. Só é indício completo o salto significativo dos dois lados.
+\item \strong{Média do valor absoluto}: a conversão para porcentagem do deflator
+(0,05 equivale a 5\% do ativo) e a média geral como linha tracejada.
+Quanto maior, maior a magnitude, sem indicar a direção.
+\item \strong{Medidas com sinal}: a direção do efeito sobre o lucro, que depende da
+medida. Accruals, produção anormal e REM positivos aumentam o lucro;
+despesas anormais negativas o aumentam; PCLD discricionária positiva o
+reduz.
+\item \strong{Perfil da firma}: o número de anos fora da barra, isto é, abaixo do
+primeiro ou acima do terceiro quartil do setor. Metade das firmas do
+setor está sempre fora: a posição é relativa, e não um teste.
+}
+
+Não há na literatura um valor dos accruals discricionários a partir do
+qual se conclua que houve gerenciamento. Por isso, as notas comparam com
+o setor, o período ou a média, e não classificam as firmas.
+}
+
 \examples{
 \dontshow{if (requireNamespace("ggplot2", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 res <- gr_estimar_todos(gr_dados_exemplo(n_firmas = 60))
