@@ -145,7 +145,7 @@ nota_media <- function(variaveis, exemplo, absoluto) {
   porc <- paste0(num_br(100 * exemplo, 1), "% ", deflator_medida(variaveis))
   nota_leitura(
     if (absoluto) paste0("Leitura: ", num_br(exemplo, 3), " equivale a ", porc,
-                         ". Quanto maior, maior a magnitude, em qualquer dire\u00E7\u00E3o.")
+                         ". Quanto maior, maior a magnitude (sem dire\u00E7\u00E3o).")
     else if (length(variaveis) == 1) direcao_medida(variaveis),
     if (!absoluto) paste("A m\u00E9dia com sinal \u00E9 zero por constru\u00E7\u00E3o em cada grupo de",
                          "estima\u00E7\u00E3o (em geral, setor-ano)."),
@@ -288,6 +288,11 @@ gr_grafico.gr_resultado <- function(x, variaveis = NULL, por = NULL, firma = NUL
                   caption = if (interpretar) nota_media(variaveis, geral, absoluto)) +
     tema_grafico()
   if (uma_serie) g <- g + ggplot2::theme(legend.position = "none")
+  # Mais de três séries: legenda em três colunas, para caber na largura.
+  if (nlevels(m$serie) > 3) {
+    k <- ggplot2::guide_legend(ncol = 3)
+    g <- g + ggplot2::guides(colour = k, fill = k, shape = k)
+  }
   if (interpretar && uma_serie && absoluto) {
     g <- g + ggplot2::geom_hline(yintercept = geral, colour = "#8A8A8D", linetype = "22", linewidth = 0.4)
   }
