@@ -85,7 +85,9 @@ Primeira versão.
   agrupados por firma;
   [`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
   faz o histograma, a evolução das medidas, a comparação entre grupos e
-  o perfil de uma firma em relação ao setor.
+  o perfil de uma firma em relação ao setor, com uma nota de
+  interpretação calculada com os resultados (`interpretar = FALSE` a
+  retira).
 - [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md)
   calcula também a variação do lucro (`dlucro_esc`), usada no teste de
   descontinuidade.

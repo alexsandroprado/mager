@@ -138,6 +138,10 @@ gr_grafico(res, "da_kothari", firma = 9512)            # uma firma e o seu setor
 abertas brasileiras, de 2015 a 2025: 124 firmas-ano logo abaixo de zero
 e 216 logo acima](reference/figures/descontinuidade.png)
 
+Cada gráfico traz uma nota com os parâmetros de interpretação (valores
+críticos do teste, direção do efeito sobre o lucro, comparação com a
+média ou com o setor); para retirá-la, use `interpretar = FALSE`.
+
 Para comparar grupos que não vêm no painel, como os segmentos de
 listagem da B3, junte a coluna ao painel antes de
 [`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md)

@@ -50,5 +50,5 @@ Caminho do arquivo (invisível).
 res <- gr_estimar_todos(gr_dados_exemplo())
 #> Kang-Sivaramakrishnan: 0 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor >= 10 e Cragg-Donald >= 7.03).
 gr_exportar_resultados(res, tempfile(fileext = ".xlsx"))
-#> Resultados gravados em /tmp/Rtmp65oVM0/file18ac33c6e0b3.xlsx
+#> Resultados gravados em /tmp/RtmpfASkX1/file18a17f90cd3b.xlsx
 ```

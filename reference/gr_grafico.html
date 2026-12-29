@@ -57,13 +57,28 @@ de uma firma em relação ao seu setor.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gr_grafico</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># método S3 para a classe 'gr_descontinuidade'</span></span>
-<span><span class="fu">gr_grafico</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">gr_grafico</span><span class="op">(</span><span class="va">x</span>, interpretar <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># método S3 para a classe 'gr_resultado'</span></span>
-<span><span class="fu">gr_grafico</span><span class="op">(</span><span class="va">x</span>, variaveis <span class="op">=</span> <span class="cn">NULL</span>, por <span class="op">=</span> <span class="cn">NULL</span>, firma <span class="op">=</span> <span class="cn">NULL</span>, absoluto <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">gr_grafico</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  variaveis <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  por <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  firma <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  absoluto <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  interpretar <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># método S3 para a classe 'gr_dllp'</span></span>
-<span><span class="fu">gr_grafico</span><span class="op">(</span><span class="va">x</span>, por <span class="op">=</span> <span class="cn">NULL</span>, firma <span class="op">=</span> <span class="cn">NULL</span>, absoluto <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">gr_grafico</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  por <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  firma <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  absoluto <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  interpretar <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -77,6 +92,11 @@ de uma firma em relação ao seu setor.</p>
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Não utilizado.</p></dd>
+
+
+<dt id="arg-interpretar">interpretar<a class="anchor" aria-label="anchor" href="#arg-interpretar"></a></dt>
+<dd><p>Se <code>TRUE</code> (padrão), inclui a nota com os parâmetros de
+interpretação e a linha da média do período.</p></dd>
 
 
 <dt id="arg-variaveis">variaveis<a class="anchor" aria-label="anchor" href="#arg-variaveis"></a></dt>
@@ -117,6 +137,28 @@ em cada grupo de estimação, por construção (veja <code><a href="gr_descritiv
 também dá os números de cada gráfico).</p>
 <p>O resultado é um objeto do ggplot2: pode ser alterado com <code>+</code> e gravado
 com <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggplot2::ggsave()</a></code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="par-metros-de-interpreta-o">Parâmetros de interpretação<a class="anchor" aria-label="anchor" href="#par-metros-de-interpreta-o"></a></h2>
+
+
+<p>Com <code>interpretar = TRUE</code>, a nota abaixo do gráfico traz as referências
+para a leitura, calculadas com os próprios resultados:</p><ul><li><p><strong>Descontinuidade</strong>: os valores críticos do teste unicaudal (z de 1,64 a
+5% e de 2,33 a 1%, negativos abaixo do corte e positivos acima) e a
+conclusão. Só é indício completo o salto significativo dos dois lados.</p></li>
+<li><p><strong>Média do valor absoluto</strong>: a conversão para porcentagem do deflator
+(0,05 equivale a 5% do ativo) e a média geral como linha tracejada.
+Quanto maior, maior a magnitude, sem indicar a direção.</p></li>
+<li><p><strong>Medidas com sinal</strong>: a direção do efeito sobre o lucro, que depende da
+medida. Accruals, produção anormal e REM positivos aumentam o lucro;
+despesas anormais negativas o aumentam; PCLD discricionária positiva o
+reduz.</p></li>
+<li><p><strong>Perfil da firma</strong>: o número de anos fora da barra, isto é, abaixo do
+primeiro ou acima do terceiro quartil do setor. Metade das firmas do
+setor está sempre fora: a posição é relativa, e não um teste.</p></li>
+</ul><p>Não há na literatura um valor dos accruals discricionários a partir do
+qual se conclua que houve gerenciamento. Por isso, as notas comparam com
+o setor, o período ou a média, e não classificam as firmas.</p>
     </div>
 
     <div class="section level2">

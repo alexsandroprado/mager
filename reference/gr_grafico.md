@@ -10,13 +10,28 @@ de uma firma em relação ao seu setor.
 gr_grafico(x, ...)
 
 # método S3 para a classe 'gr_descontinuidade'
-gr_grafico(x, ...)
+gr_grafico(x, interpretar = TRUE, ...)
 
 # método S3 para a classe 'gr_resultado'
-gr_grafico(x, variaveis = NULL, por = NULL, firma = NULL, absoluto = TRUE, ...)
+gr_grafico(
+  x,
+  variaveis = NULL,
+  por = NULL,
+  firma = NULL,
+  absoluto = TRUE,
+  interpretar = TRUE,
+  ...
+)
 
 # método S3 para a classe 'gr_dllp'
-gr_grafico(x, por = NULL, firma = NULL, absoluto = TRUE, ...)
+gr_grafico(
+  x,
+  por = NULL,
+  firma = NULL,
+  absoluto = TRUE,
+  interpretar = TRUE,
+  ...
+)
 ```
 
 ## Argumentos
@@ -32,6 +47,11 @@ gr_grafico(x, por = NULL, firma = NULL, absoluto = TRUE, ...)
 - ...:
 
   Não utilizado.
+
+- interpretar:
+
+  Se `TRUE` (padrão), inclui a nota com os parâmetros de interpretação e
+  a linha da média do período.
 
 - variaveis:
 
@@ -83,6 +103,32 @@ que também dá os números de cada gráfico).
 O resultado é um objeto do ggplot2: pode ser alterado com `+` e gravado
 com
 [`ggplot2::ggsave()`](https://ggplot2.tidyverse.org/reference/ggsave.html).
+
+## Parâmetros de interpretação
+
+Com `interpretar = TRUE`, a nota abaixo do gráfico traz as referências
+para a leitura, calculadas com os próprios resultados:
+
+- **Descontinuidade**: os valores críticos do teste unicaudal (z de 1,64
+  a 5% e de 2,33 a 1%, negativos abaixo do corte e positivos acima) e a
+  conclusão. Só é indício completo o salto significativo dos dois lados.
+
+- **Média do valor absoluto**: a conversão para porcentagem do deflator
+  (0,05 equivale a 5% do ativo) e a média geral como linha tracejada.
+  Quanto maior, maior a magnitude, sem indicar a direção.
+
+- **Medidas com sinal**: a direção do efeito sobre o lucro, que depende
+  da medida. Accruals, produção anormal e REM positivos aumentam o
+  lucro; despesas anormais negativas o aumentam; PCLD discricionária
+  positiva o reduz.
+
+- **Perfil da firma**: o número de anos fora da barra, isto é, abaixo do
+  primeiro ou acima do terceiro quartil do setor. Metade das firmas do
+  setor está sempre fora: a posição é relativa, e não um teste.
+
+Não há na literatura um valor dos accruals discricionários a partir do
+qual se conclua que houve gerenciamento. Por isso, as notas comparam com
+o setor, o período ou a média, e não classificam as firmas.
 
 ## Exemplos
 
