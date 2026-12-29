@@ -1,0 +1,23 @@
+# Authors and Citation
+
+## Authors
+
+- **Alexsandro Prado**. Author, maintainer, copyright holder.
+  [](https://orcid.org/0000-0002-7072-3621)
+
+## Citation
+
+Source:
+[`inst/CITATION`](https://github.com/alexsandroprado/mager/blob/main/inst/CITATION)
+
+PRADO, A. MAGER: Mensuração e Análise do Gerenciamento de Resultados.
+Versão 0.1.0. \[S. l.: s. n.\], 2026. Pacote do R. Disponível em:
+https://github.com/alexsandroprado/mager. Acesso em: 29 dez. 2026.
+
+    @Manual{mager,
+      title = {{MAGER}: Mensuração e Análise do Gerenciamento de Resultados},
+      author = {Alexsandro Prado},
+      year = {2026},
+      note = {Pacote do R, versão 0.1.0},
+      url = {https://github.com/alexsandroprado/mager},
+    }

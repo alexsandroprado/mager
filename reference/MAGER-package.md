@@ -1,0 +1,103 @@
+# MAGER: Mensuração e Análise do Gerenciamento de Resultados
+
+## Details
+
+O MAGER (Mensuração e Análise do Gerenciamento de Resultados) estima os
+principais modelos de gerenciamento de resultados com os dados abertos
+da CVM ou com dados de outras fontes inseridos por um layout de
+planilha. O pacote tem três grupos de funções.
+
+**Dados da CVM** (prefixo `cvm_`):
+[`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md),
+[`cvm_baixar_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_cadastro.md),
+[`cvm_ler_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_cadastro.md),
+[`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md),
+[`cvm_extrair_codigo()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_codigo.md),
+[`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md),
+[`cvm_auditar_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_auditar_conta.md),
+[`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md),
+[`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md)
+e
+[`cvm_exportar_layout()`](https://alexsandroprado.github.io/mager/reference/cvm_exportar_layout.md).
+
+**Modelos** (prefixo `gr_`):
+[`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md),
+[`gr_jones()`](https://alexsandroprado.github.io/mager/reference/gr_jones.md),
+[`gr_jones_modificado()`](https://alexsandroprado.github.io/mager/reference/gr_jones_modificado.md),
+[`gr_kothari()`](https://alexsandroprado.github.io/mager/reference/gr_kothari.md),
+[`gr_kang_siva()`](https://alexsandroprado.github.io/mager/reference/gr_kang_siva.md),
+[`gr_dechow_dichev()`](https://alexsandroprado.github.io/mager/reference/gr_dechow_dichev.md),
+[`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md),
+[`gr_mcnichols()`](https://alexsandroprado.github.io/mager/reference/gr_mcnichols.md),
+[`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md),
+[`gr_paulo()`](https://alexsandroprado.github.io/mager/reference/gr_paulo.md),
+[`gr_estimar_todos()`](https://alexsandroprado.github.io/mager/reference/gr_estimar_todos.md),
+[`gr_testar_modelos()`](https://alexsandroprado.github.io/mager/reference/gr_testar_modelos.md)
+(testes de especificação e de poder),
+[`gr_preparar_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_preparar_dllp.md),
+[`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md)
+e
+[`gr_tabela()`](https://alexsandroprado.github.io/mager/reference/gr_tabela.md).
+
+**Layout de planilha**:
+[`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)
+gera a planilha a ser preenchida,
+[`gr_layout_ler()`](https://alexsandroprado.github.io/mager/reference/gr_layout_ler.md)
+lê e valida a planilha preenchida,
+[`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md)
+estima todos os modelos a partir dela e
+[`gr_exportar_resultados()`](https://alexsandroprado.github.io/mager/reference/gr_exportar_resultados.md)
+grava os resultados em Excel.
+
+**Outros**:
+[`gr_dados_exemplo()`](https://alexsandroprado.github.io/mager/reference/gr_dados_exemplo.md)
+gera dados simulados para testes e exemplos,
+[`gr_salvar_duckdb()`](https://alexsandroprado.github.io/mager/reference/gr_salvar_duckdb.md)
+grava painéis e resultados num banco DuckDB e
+[`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md)
+indica a pasta dos arquivos baixados.
+
+**Metodologia**: a vinheta
+[`vignette("metodologia", package = "MAGER")`](https://alexsandroprado.github.io/mager/articles/metodologia.md)
+descreve todos os procedimentos, com equações, critérios de amostra,
+resultados de referência e referências (ABNT).
+[`gr_metodologia()`](https://alexsandroprado.github.io/mager/reference/gr_metodologia.md)
+abre a vinheta ou gera uma versão editável em Word.
+
+## Gerenciamento de resultados
+
+Gerenciamento de resultados é o uso do julgamento gerencial na
+elaboração das demonstrações contábeis e na estruturação de transações
+para alterar os relatórios financeiros, seja para enganar usuários sobre
+o desempenho econômico da empresa, seja para influenciar resultados
+contratuais que dependem de números contábeis (Healy e Wahlen, 1999). A
+literatura empírica mede o fenômeno pelos accruals discricionários: a
+parcela dos accruals que não é explicada pelos determinantes econômicos
+"normais" estimados por um modelo de expectativa. O resíduo desse modelo
+é a proxy de discricionariedade.
+
+## References
+
+Healy, P. M., & Wahlen, J. M. (1999). A review of the earnings
+management literature and its implications for standard setting.
+*Accounting Horizons*, 13(4), 365-383.
+
+Martinez, A. L. (2001). *Gerenciamento dos resultados contábeis: estudo
+empírico das companhias abertas brasileiras*. Tese (Doutorado), FEA/USP.
+
+Paulo, E. (2007). *Manipulação das informações contábeis: uma análise
+teórica e empírica sobre os modelos operacionais de detecção de
+gerenciamento de resultados*. Tese (Doutorado), FEA/USP.
+
+## See also
+
+Useful links:
+
+- <https://github.com/alexsandroprado/mager>
+
+- Report bugs at <https://github.com/alexsandroprado/mager/issues>
+
+## Author
+
+**Maintainer**: Alexsandro Prado <alexsandro.prado@ufersa.edu.br>
+([ORCID](https://orcid.org/0000-0002-7072-3621)) \[copyright holder\]

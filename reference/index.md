@@ -1,0 +1,108 @@
+# Package index
+
+## Dados da CVM
+
+Download das DFPs e montagem dos painéis firma-ano.
+
+- [`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md)
+  : Monta o painel firma-ano a partir da DFP
+- [`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md)
+  : Monta o painel de instituições financeiras para o modelo de PCLD
+- [`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md)
+  : Baixa as Demonstrações Financeiras Padronizadas (DFP) da CVM
+- [`cvm_baixar_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_cadastro.md)
+  : Baixa o cadastro de companhias abertas da CVM
+- [`cvm_ler_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_cadastro.md)
+  : Lê o cadastro de companhias abertas
+
+## Leitura e auditoria das contas
+
+- [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md)
+  : Lê uma demonstração da DFP
+- [`cvm_extrair_codigo()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_codigo.md)
+  : Extrai uma conta pelo código padronizado da CVM
+- [`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md)
+  : Extrai uma conta pela descrição
+- [`cvm_auditar_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_auditar_conta.md)
+  : Mostra as linhas que uma busca por descrição captura
+
+## Arquivos baixados e reprodutibilidade
+
+- [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md)
+  : Pasta onde os arquivos da CVM ficam guardados
+- [`cvm_limpar_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_limpar_cache.md)
+  : Remove os arquivos da CVM guardados pelo pacote
+- [`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)
+  : Arquivos da CVM usados num painel ou resultado
+- [`cvm_conferir_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_conferir_fontes.md)
+  : Confere se os arquivos da CVM são as mesmas versões de uma pesquisa
+
+## Preparação dos dados
+
+- [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md)
+  : Prepara as variáveis dos modelos de accruals
+- [`gr_preparar_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_preparar_dllp.md)
+  : Prepara as variáveis do modelo de PCLD discricionária
+- [`gr_dados_exemplo()`](https://alexsandroprado.github.io/mager/reference/gr_dados_exemplo.md)
+  : Dados simulados no formato do layout
+
+## Accruals discricionários
+
+- [`gr_jones()`](https://alexsandroprado.github.io/mager/reference/gr_jones.md)
+  : Modelo de Jones (1991)
+- [`gr_jones_modificado()`](https://alexsandroprado.github.io/mager/reference/gr_jones_modificado.md)
+  : Modelo de Jones Modificado (Dechow, Sloan e Sweeney, 1995)
+- [`gr_kothari()`](https://alexsandroprado.github.io/mager/reference/gr_kothari.md)
+  : Modelo de Kothari, Leone e Wasley (2005)
+- [`gr_kang_siva()`](https://alexsandroprado.github.io/mager/reference/gr_kang_siva.md)
+  : Modelo de Kang e Sivaramakrishnan (1995) por variáveis instrumentais
+- [`gr_dechow_dichev()`](https://alexsandroprado.github.io/mager/reference/gr_dechow_dichev.md)
+  : Modelo de Dechow e Dichev (2002)
+- [`gr_mcnichols()`](https://alexsandroprado.github.io/mager/reference/gr_mcnichols.md)
+  : Modelo de McNichols (2002)
+- [`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md)
+  : Qualidade dos accruals (Dechow e Dichev, 2002)
+- [`gr_paulo()`](https://alexsandroprado.github.io/mager/reference/gr_paulo.md)
+  : Modelo de Paulo (2007)
+
+## Atividades reais e instituições financeiras
+
+- [`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md)
+  : Atividades reais anormais (Roychowdhury, 2006)
+- [`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md)
+  : Modelo de provisão discricionária para créditos de liquidação
+  duvidosa
+
+## Estimação, testes e resultados
+
+- [`gr_estimar_todos()`](https://alexsandroprado.github.io/mager/reference/gr_estimar_todos.md)
+  : Estima todos os modelos de accruals discricionários
+- [`gr_tabela()`](https://alexsandroprado.github.io/mager/reference/gr_tabela.md)
+  : Tabela dos modelos com erros-padrão agrupados por firma
+- [`gr_testar_modelos()`](https://alexsandroprado.github.io/mager/reference/gr_testar_modelos.md)
+  : Testes de especificação e de poder dos modelos de accruals
+- [`gr_exportar_resultados()`](https://alexsandroprado.github.io/mager/reference/gr_exportar_resultados.md)
+  : Grava os resultados em Excel
+- [`gr_salvar_duckdb()`](https://alexsandroprado.github.io/mager/reference/gr_salvar_duckdb.md)
+  : Grava painéis e resultados num banco DuckDB
+- [`gr_metodologia()`](https://alexsandroprado.github.io/mager/reference/gr_metodologia.md)
+  : Abre ou exporta o documento de metodologia
+
+## Dados de outras fontes
+
+Layout de planilha para estimar os modelos com dados que não vêm da CVM.
+
+- [`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)
+  : Gera o layout de planilha para estimar os modelos
+- [`gr_layout_ler()`](https://alexsandroprado.github.io/mager/reference/gr_layout_ler.md)
+  : Lê e valida uma aba do layout preenchido
+- [`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md)
+  : Estima todos os modelos a partir do layout preenchido
+- [`cvm_exportar_layout()`](https://alexsandroprado.github.io/mager/reference/cvm_exportar_layout.md)
+  : Exporta os dados da CVM no formato do layout
+
+## Pacote
+
+- [`MAGER`](https://alexsandroprado.github.io/mager/reference/MAGER-package.md)
+  [`MAGER-package`](https://alexsandroprado.github.io/mager/reference/MAGER-package.md)
+  : MAGER: Mensuração e Análise do Gerenciamento de Resultados
