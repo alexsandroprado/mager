@@ -77,19 +77,21 @@ pilula <- function(xc, yc, w, h) {
 # Onze faixas de ROA de 1 ponto percentual (-5% a +6%), simetricas em torno da
 # primeira faixa de lucro, que fica no centro da lupa. Cada moeda vale cerca de
 # 25 firmas-ano (227 / 9); as contagens sao arredondadas para moedas inteiras.
-# A lupa amplia o que esta dentro dela (m vezes, em torno do seu centro).
+# A lupa (raio r) amplia o que esta dentro dela (m vezes, em torno do seu centro).
 # Ilustracao, nao dado: a moeda tracejada no topo da ultima pilha de prejuizo
 # e o pontilhado que salta o zero ate o "$" representam o pequeno prejuizo que
 # vira pequeno lucro (Burgstahler; Dichev, 1997).
-artistica <- function(m = 1.12, url = TRUE) {
-  cx <- 1; base <- .93; r <- .30
+artistica <- function(m = 1.12, url = TRUE, r = .38) {
+  cx <- 1; base <- .93
   n <- length(roa_faixas_11); passo <- 1.20 / n; x0 <- cx - passo * 5.5; x1 <- x0 + passo * n
   moedas <- round(9 * roa_faixas_11 / max(roa_faixas_11))
   w <- passo * .86; h <- .033; esp <- .040
   rm <- .058; ym <- base + esp * moedas[6] + rm + .012       # moeda do "$" (coordenadas do mundo)
-  # Centro da lupa escolhido para deixar folga de .03 entre a moeda ampliada e o
-  # aro (o traco do aro ocupa cerca de .015 para dentro)
-  cy <- ym + rm - (r - .045) / m
+  # Centro da lupa: o de uma lente de raio .30 com folga de .03 entre a moeda
+  # ampliada e o aro (o traco do aro ocupa cerca de .015 para dentro), elevado
+  # em .02. Com o raio maior, sobra espaco acima da moeda, e o cabo fica longe
+  # do nome.
+  cy <- ym + rm - (.30 - .045) / m + .02
   circ <- list(x = cx + r * cos(volta), y = cy + r * sin(volta))
   amplia <- function(q) list(x = cx + (q$x - cx) * m, y = cy + (q$y - cy) * m)
   dentro <- function(q) polyclip::polyclip(amplia(q), circ, "intersection")
@@ -112,7 +114,7 @@ artistica <- function(m = 1.12, url = TRUE) {
   face <- vapply(pilhas, function(q) q$face, logical(1))
   # Fora da lupa, azul apagado que some para as bordas
   dx <- vapply(pilhas, function(q) abs(mean(range(q$x)) - cx), numeric(1))
-  esmaece <- 1 + round(70 * pmin(1, pmax(0, (dx - .25) / .40)))
+  esmaece <- 1 + round(70 * pmin(1, pmax(0, (dx - (r - .05)) / .40)))
   cor_fora <- mapply(function(c0, k) colorRampPalette(c(c0, "#143668"))(100)[k],
                      ifelse(face, "#2D5088", "#22416F"), esmaece)
   # Dentro: prata mais escura que o ouro, para o lucro ser o protagonista
