@@ -392,12 +392,14 @@ tabela_coeficientes <- function(modelos, vcovs) {
 #' fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 #' `instrumentos_ks`) e, se houver, a provisão discricionária dos bancos.
 #' Com um objeto de [gr_testar_modelos()], grava as abas `especificacao` e
-#' `poder`. Quando os dados vieram da CVM, a aba `fontes_cvm` lista os
+#' `poder`; com um de [gr_descontinuidade()] ou [gr_descritiva()], uma aba
+#' para cada tabela. Quando os dados vieram da CVM, a aba `fontes_cvm` lista os
 #' arquivos usados e o identificador (MD5) da versão de cada um (ver
 #' [cvm_fontes()]).
 #'
 #' @param resultado Objeto de [gr_estimar_todos()], [gr_dllp()],
-#'   [gr_layout_estimar()] ou [gr_testar_modelos()].
+#'   [gr_layout_estimar()], [gr_testar_modelos()], [gr_descontinuidade()] ou
+#'   [gr_descritiva()].
 #' @param arquivo Caminho do arquivo `.xlsx`.
 #' @return Caminho do arquivo (invisível).
 #' @export
@@ -408,6 +410,15 @@ gr_exportar_resultados <- function(resultado, arquivo) {
   fontes <- cvm_fontes(resultado)
   if (inherits(resultado, "gr_testes")) {
     abas <- list(especificacao = resultado$especificacao, poder = resultado$poder)
+    if (!is.null(fontes) && nrow(fontes) > 0) abas$fontes_cvm <- fontes_para_planilha(fontes)
+    writexl::write_xlsx(abas, path = arquivo)
+    message("Resultados gravados em ", arquivo)
+    return(invisible(arquivo))
+  }
+  if (inherits(resultado, c("gr_descontinuidade", "gr_descritiva"))) {
+    nomes <- if (inherits(resultado, "gr_descontinuidade")) c("teste", "intervalos", "sensibilidade") else
+      c("descritivas", "correlacoes", "diferencas")
+    abas <- purrr::compact(unclass(resultado)[nomes])
     if (!is.null(fontes) && nrow(fontes) > 0) abas$fontes_cvm <- fontes_para_planilha(fontes)
     writexl::write_xlsx(abas, path = arquivo)
     message("Resultados gravados em ", arquivo)

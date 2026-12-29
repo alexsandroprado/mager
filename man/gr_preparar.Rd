@@ -52,6 +52,9 @@ Receber), \code{ppe_esc} (Imobilizado), \code{cfo_esc} e \code{roa}. O termo \co
 os dados da CVM, que estão em reais), para evitar problemas numéricos; a
 unidade só reescala o coeficiente desse termo e não altera os resíduos.
 
+A variação do lucro sobre o ativo de t-1 (\code{dlucro_esc}) não entra nos
+modelos: serve para \code{\link[=gr_descontinuidade]{gr_descontinuidade()}}.
+
 Para Dechow-Dichev e McNichols, os accruals de capital de giro são
 calculados pela abordagem do balanço, como em Francis et al. (2005): ΔWC =
 (ΔAtivo Circulante - ΔCaixa e Aplicações) - (ΔPassivo Circulante -

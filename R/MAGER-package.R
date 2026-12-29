@@ -5,7 +5,7 @@
 #' O MAGER (Mensuração e Análise do Gerenciamento de Resultados) estima os
 #' principais modelos de gerenciamento de resultados com os dados abertos da
 #' CVM ou com dados de outras fontes inseridos por um layout de planilha. O
-#' pacote tem três grupos de funções.
+#' pacote tem quatro grupos de funções.
 #'
 #' **Dados da CVM** (prefixo `cvm_`): [cvm_baixar_dfp()], [cvm_baixar_cadastro()],
 #' [cvm_ler_cadastro()], [cvm_ler_demonstracao()], [cvm_extrair_codigo()],
@@ -18,6 +18,11 @@
 #' [gr_roychowdhury()], [gr_paulo()], [gr_estimar_todos()],
 #' [gr_testar_modelos()] (testes de especificação e de poder),
 #' [gr_preparar_dllp()], [gr_dllp()] e [gr_tabela()].
+#'
+#' **Análise dos resultados**: [gr_descontinuidade()] testa o salto da
+#' distribuição dos lucros em torno de zero, [gr_descritiva()] resume,
+#' correlaciona e compara as medidas entre grupos e [gr_grafico()] faz os
+#' gráficos.
 #'
 #' **Layout de planilha**: [gr_layout_modelo()] gera a planilha a ser
 #' preenchida, [gr_layout_ler()] lê e valida a planilha preenchida,
@@ -84,5 +89,5 @@ utils::globalVariables(c(
   "ab_prod", "ab_desp", "ab_cfo", "rem", "da_paulo", "ta_esc", "ta_t1_esc", "cfo_t1_esc",
   "dlucro_t1", "d_dlucro_t1", "receita_t2", "prod", "desp", "rec_esc",
   "rec_t1_esc", "drec_t1_esc", "int_esc", "prod_esc", "desp_esc", "roa2", "dlucro_x_d",
-  "q_roa", "q_cresc", "q_cfo", "q_tam", "ativo_total_t1", "cfo_esc"
+  "dlucro", "dlucro_esc", "q_roa", "q_cresc", "q_cfo", "q_tam", "ativo_total_t1", "cfo_esc"
 ))

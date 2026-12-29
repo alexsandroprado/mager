@@ -1054,7 +1054,84 @@ remanescentes decorrem de escolhas de método (agrupamento da estimação,
 winsorização e definição do fluxo de caixa) e da cobertura das bases
 comerciais, e não de erros de cálculo.
 
-# 10 LIMITAÇÕES
+# 10 ANÁLISE DAS MEDIDAS
+
+## 10.1 Descontinuidade na distribuição dos lucros
+
+Os modelos das seções anteriores mensuram o gerenciamento a partir dos
+*accruals* e das atividades operacionais. Uma abordagem alternativa, proposta
+por Burgstahler e Dichev (1997), examina a distribuição dos lucros: se os
+gestores evitam divulgar pequenos prejuízos, espera-se observar menos
+firmas-ano logo abaixo de zero e mais firmas-ano logo acima do que em uma
+distribuição suave. A função `gr_descontinuidade()` divide o lucro líquido
+sobre o ativo total de t-1 em intervalos de mesma largura (0,01 por padrão),
+com um limite em zero, e compara a frequência de cada intervalo com a média
+das frequências dos dois vizinhos, por meio da diferença padronizada:
+
+$$z_i = \frac{n_i - (n_{i-1} + n_{i+1})/2}{\sqrt{N p_i (1 - p_i) + \frac{1}{4} N (p_{i-1} + p_{i+1})(1 - p_{i-1} - p_{i+1})}}$$
+
+em que $n_i$ é o número de observações do intervalo $i$, $N$ é o total de
+observações e $p_i = n_i/N$. O teste é unicaudal: espera-se diferença negativa
+no intervalo logo abaixo de zero e positiva no logo acima. O mesmo
+procedimento aplica-se à variação do lucro (`variavel = "dlucro_esc"`), para
+verificar se as firmas evitam divulgar quedas do lucro. Tendo em vista que o
+resultado depende da largura dos intervalos, a função repete o teste com
+metade, uma vez e meia e o dobro da largura e, com `largura = NULL`, adota a
+regra de Degeorge, Patel e Zeckhauser (1999), isto é, $2 \, IQR \, N^{-1/3}$,
+em que $IQR$ é o intervalo interquartil.
+
+A Tabela 8 apresenta os resultados com os dados da CVM, para a mesma amostra
+da seção 8.
+
+**Tabela 8 - Teste de descontinuidade em torno de zero, DFP de 2014 a 2025**
+
+| Variável | Intervalo | Observado | Esperado | z | p-valor |
+|---|---|---|---|---|---|
+| Lucro líquido / Ativo(t-1) | De -0,01 a 0 | 124 | 162,0 | -2,73 | 0,003 |
+| Lucro líquido / Ativo(t-1) | De 0 a 0,01 | 216 | 173,0 | 2,56 | 0,005 |
+| ΔLucro líquido / Ativo(t-1) | De -0,01 a 0 | 327 | 331,0 | -0,19 | 0,424 |
+| ΔLucro líquido / Ativo(t-1) | De 0 a 0,01 | 393 | 330,5 | 2,83 | 0,002 |
+
+Fonte: elaborada pelo autor (2026), com dados da CVM.
+
+Nota: 3.789 observações para o lucro e 3.788 para a variação do lucro;
+p-valores unicaudais.
+
+Constata-se que o número de firmas-ano passa de 124 no intervalo logo abaixo
+de zero para 216 no logo acima, com diferenças significativas a 1% nos dois
+lados, o que sugere que as companhias evitam divulgar pequenos prejuízos, em
+consonância com Burgstahler e Dichev (1997). O resultado mantém-se significativo a 1% nas
+demais larguras testadas (0,005, 0,015 e 0,02). Quanto à variação do lucro,
+os indícios são mais fracos: há excesso de pequenos aumentos, mas não
+escassez de pequenas quedas, e, como o pico dessa distribuição está próximo de
+zero, a frequência esperada pela média dos vizinhos é menos confiável.
+
+Ressalta-se que a descontinuidade é compatível com o gerenciamento de
+resultados, mas não o comprova, visto que a escolha do deflator e a seleção
+da amostra também podem produzi-la (Durtschi; Easton, 2005). Além disso, o
+teste supõe observações independentes, ao passo que a mesma companhia aparece
+em vários anos, os testes dos dois intervalos não são independentes entre si
+e a fórmula da variância ignora a covariância entre intervalos vizinhos.
+
+## 10.2 Estatísticas descritivas e comparação de grupos
+
+A função `gr_descritiva()` apresenta as estatísticas descritivas das medidas e
+as correlações de Pearson e de Spearman entre elas, no total ou por setor, ano
+ou outra coluna do painel. Como os *accruals* discricionários são resíduos de
+regressões por grupo, sua média é nula em cada grupo de estimação, por
+construção; por essa razão, para comparar setores ou anos, recomenda-se a
+média do valor absoluto, que mede a magnitude do gerenciamento em qualquer
+direção. Quando a coluna define dois grupos, a função testa a diferença de
+médias, tanto da medida com sinal quanto do valor absoluto, com erros-padrão
+agrupados por firma e graus de liberdade iguais ao número de firmas menos um.
+A comparação não controla outras características das companhias, de modo que
+não permite, por si só, atribuir a diferença ao grupo.
+
+Os gráficos das medidas são obtidos com `gr_grafico()`: o histograma do teste
+de descontinuidade, a evolução anual, a comparação entre grupos e o perfil de
+uma companhia em relação aos quartis do seu setor.
+
+# 11 LIMITAÇÕES
 
 Os procedimentos descritos apresentam limitações que devem ser consideradas
 na interpretação dos resultados. Em primeiro lugar, a DFP divulga o
@@ -1102,7 +1179,7 @@ que os resíduos combinam gerenciamento e erros de mensuração dos *accruals*
 normais (Dechow; Sloan; Sweeney, 1995), o que recomenda o uso de mais de um
 modelo como teste de robustez.
 
-# 11 REPRODUÇÃO
+# 12 REPRODUÇÃO
 
 Com os dados da CVM, o fluxo completo é o seguinte:
 
@@ -1119,6 +1196,11 @@ tst <- gr_testar_modelos(painel, semente = 2026)  # especificação e poder (se�
 bancos <- cvm_painel_financeiras(2014:2025,
                                  firmas = unique(painel$firma[painel$eh_financeira]))
 dllp <- gr_dllp(bancos)
+
+d <- gr_descontinuidade(res)             # salto em torno de zero (seção 10)
+gr_grafico(d)
+gr_descritiva(res)                       # descritivas e correlações
+gr_grafico(res, "da_kothari", por = "setor")
 ```
 
 Como a CVM continua atualizando os arquivos depois de publicados, com
@@ -1178,6 +1260,10 @@ Banco Central do Brasil. Brasília, DF: CMN, 2021. Disponível em:
 https://www.normasbrasil.com.br/norma/resolucao-4966-2021_423489.html.
 Acesso em: 5 dez. 2026.
 
+BURGSTAHLER, D.; DICHEV, I. Earnings management to avoid earnings decreases
+and losses. **Journal of Accounting and Economics**, v. 24, n. 1, p. 99-126,
+1997.
+
 CAMERON, A. C.; MILLER, D. L. A practitioner's guide to cluster-robust
 inference. **Journal of Human Resources**, v. 50, n. 2, p. 317-372, 2015.
 
@@ -1213,9 +1299,16 @@ DEFOND, M. L.; JIAMBALVO, J. Debt covenant violation and manipulation of
 accruals. **Journal of Accounting and Economics**, v. 17, n. 1-2, p. 145-176,
 1994.
 
+DEGEORGE, F.; PATEL, J.; ZECKHAUSER, R. Earnings management to exceed
+thresholds. **The Journal of Business**, v. 72, n. 1, p. 1-33, 1999.
+
 DIAS, A. L. *et al.* Efeitos do CPC 47 no gerenciamento de resultados das
 empresas listadas na B3. **Revista Ambiente Contábil**, v. 15, n. 1, p.
 154-179, 2023. DOI: 10.21680/2176-9036.2023v15n1ID27956.
+
+DURTSCHI, C.; EASTON, P. Earnings management? The shapes of the frequency
+distributions of earnings metrics are not evidence ipso facto. **Journal of
+Accounting Research**, v. 43, n. 4, p. 557-592, 2005.
 
 FRANCIS, J. *et al.* The market pricing of accruals quality. **Journal of
 Accounting and Economics**, v. 39, n. 2, p. 295-327, 2005.

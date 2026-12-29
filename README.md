@@ -19,7 +19,9 @@ Problemas e sugestões podem ser registrados nas
 
 O pacote baixa e organiza as Demonstrações Financeiras Padronizadas (DFP) do
 Portal de Dados Abertos da CVM e estima os principais modelos de accruals
-discricionários da literatura. Também traz um layout de planilha para estimar
+discricionários da literatura. Também testa o
+salto da distribuição dos lucros em torno de zero e traz estatísticas
+descritivas, comparações entre grupos e gráficos das medidas, além de um layout de planilha para estimar
 todos os modelos com dados de outras fontes (Economatica, Refinitiv, IF.data)
 ou para conferir e completar os dados da CVM antes da estimação.
 
@@ -108,6 +110,31 @@ prazo é ajustável com `options(MAGER.max_idade_dias = 60)`. Como a DFP é
 entregue em até três meses após o fim do exercício, o arquivo do ano corrente
 (e o do ano anterior, até abril) está incompleto; o pacote avisa quando esses
 anos são pedidos.
+
+### Análise dos resultados
+
+```r
+# Há menos pequenos prejuízos e mais pequenos lucros do que o esperado?
+d <- gr_descontinuidade(res)                 # Burgstahler e Dichev (1997)
+d
+gr_descontinuidade(res, "dlucro_esc")        # quedas do lucro, em vez de prejuízos
+
+# Descritivas, correlações e comparações
+gr_descritiva(res)
+gr_descritiva(res, "da_kothari", por = "setor")
+
+# Gráficos (requerem o ggplot2)
+gr_grafico(d)                                          # histograma
+gr_grafico(res, c("da_jones", "da_kothari", "da_paulo"))  # evolução por ano
+gr_grafico(res, "da_kothari", por = "setor")           # comparação dos setores
+gr_grafico(res, "da_kothari", firma = 9512)            # uma firma e o seu setor
+```
+
+<img src="man/figures/descontinuidade.png" width="600" alt="Histograma do lucro líquido sobre o ativo de t-1 nas companhias abertas brasileiras, de 2015 a 2025: 124 firmas-ano logo abaixo de zero e 216 logo acima" />
+
+Para comparar grupos que não vêm no painel, como os segmentos de listagem da
+B3, junte a coluna ao painel antes de `gr_estimar_todos()` e use-a em `por`;
+com dois grupos, `gr_descritiva()` testa também a diferença de médias.
 
 ### Reprodutibilidade
 

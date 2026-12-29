@@ -50,6 +50,15 @@ Primeira versão.
 
 ## Documentação
 
+* Análise dos resultados: `gr_descontinuidade()` testa o salto da distribuição
+  dos lucros em torno de zero (Burgstahler e Dichev, 1997), com a
+  sensibilidade à largura dos intervalos; `gr_descritiva()` traz estatísticas
+  descritivas e correlações das medidas, no total ou por setor, ano ou outro
+  grupo, e compara dois grupos com erros-padrão agrupados por firma;
+  `gr_grafico()` faz o histograma, a evolução das medidas, a comparação entre
+  grupos e o perfil de uma firma em relação ao setor.
+* `gr_preparar()` calcula também a variação do lucro (`dlucro_esc`), usada no
+  teste de descontinuidade.
 * Metodologia em vinheta (`gr_metodologia()`, também em Word), com a
   comparação dos resultados do pacote com três artigos publicados (Viana e
   Lourenço, 2022; Dias et al., 2023; Medeiros et al., 2019); o script da

@@ -19,7 +19,10 @@ Description: Mensuração e análise do gerenciamento de resultados com dados
     mercado brasileiro, além das atividades reais anormais de Roychowdhury
     (2006) <doi:10.1016/j.jacceco.2006.01.002> e da provisão discricionária
     para créditos de liquidação duvidosa de instituições financeiras de
-    Beatty, Ke e Petroni (2002) <doi:10.2308/accr.2002.77.3.547>. Inclui
+    Beatty, Ke e Petroni (2002) <doi:10.2308/accr.2002.77.3.547>. Testa a
+    descontinuidade na distribuição dos lucros, como em Burgstahler e Dichev
+    (1997) <doi:10.1016/S0165-4101(97)00017-7>, e traz estatísticas
+    descritivas, comparações entre grupos e gráficos das medidas. Inclui
     testes de especificação e de poder dos modelos, um layout de planilha
     para estimá-los com dados de outras fontes e o registro das versões dos
     arquivos da CVM usados, para a reprodutibilidade das pesquisas.
@@ -47,6 +50,7 @@ Imports:
 Suggests:
     DBI,
     duckdb,
+    ggplot2 (>= 3.4.0),
     knitr,
     modelsummary,
     rmarkdown,

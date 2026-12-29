@@ -68,6 +68,12 @@ reference:
   - gr_exportar_resultados
   - gr_salvar_duckdb
   - gr_metodologia
+- title: Análise dos resultados
+  desc: Descontinuidade em torno de zero, estatísticas descritivas, comparações e gráficos.
+  contents:
+  - gr_descontinuidade
+  - gr_descritiva
+  - gr_grafico
 - title: Dados de outras fontes
   desc: Layout de planilha para estimar os modelos com dados que não vêm da CVM.
   contents:

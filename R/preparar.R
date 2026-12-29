@@ -52,6 +52,9 @@ preparar_colunas_paulo <- function(dados) {
 #' os dados da CVM, que estão em reais), para evitar problemas numéricos; a
 #' unidade só reescala o coeficiente desse termo e não altera os resíduos.
 #'
+#' A variação do lucro sobre o ativo de t-1 (`dlucro_esc`) não entra nos
+#' modelos: serve para [gr_descontinuidade()].
+#'
 #' Para Dechow-Dichev e McNichols, os accruals de capital de giro são
 #' calculados pela abordagem do balanço, como em Francis et al. (2005): ΔWC =
 #' (ΔAtivo Circulante - ΔCaixa e Aplicações) - (ΔPassivo Circulante -
@@ -142,6 +145,7 @@ gr_preparar <- function(dados, exigir_receita_positiva = TRUE, winsorizar = 0.01
       delta_receita     = receita - receita_t1,
       delta_cr          = contas_receber - contas_receber_t1,
       ta                = lucro_liquido - cfo,
+      dlucro            = lucro_liquido - lag_consec(lucro_liquido, ano, fonte),
       roa               = lucro_liquido / ativo_total_t1,
       roa_t1            = lag_consec(roa, ano, fonte),
       caixa_e_aplic     = caixa + dplyr::coalesce(aplicacoes_cp, 0),
@@ -168,6 +172,7 @@ gr_preparar <- function(dados, exigir_receita_positiva = TRUE, winsorizar = 0.01
            !exigir_receita_positiva | (receita > 0 & receita_t1 > 0)) %>%
     mutate(
       ta_esc     = ta / ativo_total_t1,
+      dlucro_esc = dlucro / ativo_total_t1,
       inv_at1    = 1 / (ativo_total_t1 / 1e6),
       drec_esc   = delta_receita / ativo_total_t1,
       dcr_esc    = delta_cr / ativo_total_t1,
@@ -191,7 +196,7 @@ gr_preparar <- function(dados, exigir_receita_positiva = TRUE, winsorizar = 0.01
   vars_wins <- c("ta_esc", "inv_at1", "drec_esc", "dcr_esc", "ppe_esc", "roa", "roa_t1", "cfo_esc",
                  "wca_dd", "cfo_tm1_dd", "cfo_t_dd", "cfo_tp1_dd", "drec_dd", "ppe_dd",
                  "rec_esc", "rec_t1_esc", "drec_t1_esc", "int_esc", "prod_esc", "desp_esc",
-                 "dlucro_t1", "cfo_t1_esc", "ta_t1_esc")
+                 "dlucro_t1", "dlucro_esc", "cfo_t1_esc", "ta_t1_esc")
   dados <- dados %>%
     mutate(across(dplyr::all_of(vars_wins), ~ winsorizar(.x, winsorizar)),
            roa2       = roa^2,

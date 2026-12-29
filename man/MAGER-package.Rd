@@ -12,7 +12,7 @@
 O MAGER (Mensuração e Análise do Gerenciamento de Resultados) estima os
 principais modelos de gerenciamento de resultados com os dados abertos da
 CVM ou com dados de outras fontes inseridos por um layout de planilha. O
-pacote tem três grupos de funções.
+pacote tem quatro grupos de funções.
 
 \strong{Dados da CVM} (prefixo \code{cvm_}): \code{\link[=cvm_baixar_dfp]{cvm_baixar_dfp()}}, \code{\link[=cvm_baixar_cadastro]{cvm_baixar_cadastro()}},
 \code{\link[=cvm_ler_cadastro]{cvm_ler_cadastro()}}, \code{\link[=cvm_ler_demonstracao]{cvm_ler_demonstracao()}}, \code{\link[=cvm_extrair_codigo]{cvm_extrair_codigo()}},
@@ -25,6 +25,11 @@ pacote tem três grupos de funções.
 \code{\link[=gr_roychowdhury]{gr_roychowdhury()}}, \code{\link[=gr_paulo]{gr_paulo()}}, \code{\link[=gr_estimar_todos]{gr_estimar_todos()}},
 \code{\link[=gr_testar_modelos]{gr_testar_modelos()}} (testes de especificação e de poder),
 \code{\link[=gr_preparar_dllp]{gr_preparar_dllp()}}, \code{\link[=gr_dllp]{gr_dllp()}} e \code{\link[=gr_tabela]{gr_tabela()}}.
+
+\strong{Análise dos resultados}: \code{\link[=gr_descontinuidade]{gr_descontinuidade()}} testa o salto da
+distribuição dos lucros em torno de zero, \code{\link[=gr_descritiva]{gr_descritiva()}} resume,
+correlaciona e compara as medidas entre grupos e \code{\link[=gr_grafico]{gr_grafico()}} faz os
+gráficos.
 
 \strong{Layout de planilha}: \code{\link[=gr_layout_modelo]{gr_layout_modelo()}} gera a planilha a ser
 preenchida, \code{\link[=gr_layout_ler]{gr_layout_ler()}} lê e valida a planilha preenchida,
@@ -68,6 +73,7 @@ gerenciamento de resultados}. Tese (Doutorado), FEA/USP.
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://alexsandroprado.site/mager/}
   \item \url{https://github.com/alexsandroprado/mager}
   \item Report bugs at \url{https://github.com/alexsandroprado/mager/issues}
 }
@@ -75,6 +81,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Alexsandro Prado \email{alexsandro.prado@ufersa.edu.br} (\href{https://orcid.org/0000-0002-7072-3621}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item Alexsandro Prado \email{alexsandro.prado@ufersa.edu.br} (\href{https://orcid.org/0000-0002-7072-3621}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}
