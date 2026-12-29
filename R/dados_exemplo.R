@@ -33,7 +33,7 @@ gr_dados_exemplo <- function(tipo = c("empresas", "bancos"), n_firmas = NULL,
 }
 
 simular_empresas <- function(n_firmas, anos, n_anos, n_setores) {
-  purrr::map_dfr(seq_len(n_firmas), function(i) {
+  dplyr::bind_rows(purrr::map(seq_len(n_firmas), function(i) {
     cresc <- stats::rnorm(n_anos, 0.06, 0.10)
     ativo <- exp(stats::rnorm(1, log(2e9), 1)) * cumprod(1 + pmax(cresc, -0.5))
     giro <- stats::runif(1, 0.5, 1.2)
@@ -70,11 +70,11 @@ simular_empresas <- function(n_firmas, anos, n_anos, n_setores) {
       despesas_administrativas = -despesas * (1 - part_vendas),
       lucro_liquido = cfo + delta_wc - depreciacao + discricionario, cfo = cfo
     )
-  })
+  }))
 }
 
 simular_bancos <- function(n_bancos, anos, n_anos) {
-  purrr::map_dfr(seq_len(n_bancos), function(i) {
+  dplyr::bind_rows(purrr::map(seq_len(n_bancos), function(i) {
     cresc <- stats::rnorm(n_anos, 0.07, 0.08)
     ativo <- exp(stats::rnorm(1, log(5e10), 1.2)) * cumprod(1 + pmax(cresc, -0.3))
     carteira <- ativo * stats::runif(1, 0.3, 0.6) * exp(stats::rnorm(n_anos, 0, 0.03))
@@ -87,5 +87,5 @@ simular_bancos <- function(n_bancos, anos, n_anos) {
       ativo_total = ativo, carteira_credito = carteira, pcld = -pcld_liquida,
       lucro_liquido = lucro_antes - pcld_liquida
     )
-  })
+  }))
 }

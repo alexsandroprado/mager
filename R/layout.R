@@ -376,11 +376,11 @@ print.gr_layout_resultado <- function(x, ...) {
 
 # Coeficientes de vários modelos, sem os efeitos fixos.
 tabela_coeficientes <- function(modelos, vcovs) {
-  purrr::imap_dfr(modelos, function(m, nome) {
+  dplyr::bind_rows(purrr::imap(modelos, function(m, nome) {
     ct <- coef_agrupado(m, vcovs[[nome]])
     ct <- ct[!startsWith(ct$termo, "factor("), ]
     tibble::as_tibble(cbind(modelo = nome, ct, n_obs = stats::nobs(m)))
-  })
+  }))
 }
 
 #' Grava os resultados em Excel
@@ -446,6 +446,10 @@ gr_exportar_resultados <- function(resultado, arquivo) {
 #' exemplo, com carteira e PCLD de bancos obtidas no IF.data) ou corrigido
 #' antes de ser estimado com [gr_layout_estimar()].
 #'
+#' Os argumentos `valores` e `ativo_minimo` têm o mesmo efeito que em
+#' [cvm_painel()]; `valores` vale só para a aba `empresas`, pois o painel de
+#' instituições financeiras usa sempre os valores originais.
+#'
 #' @inheritParams cvm_painel
 #' @param arquivo Caminho do arquivo `.xlsx`.
 #' @param incluir_bancos Se `TRUE`, preenche também a aba `bancos`.
@@ -460,18 +464,23 @@ gr_exportar_resultados <- function(resultado, arquivo) {
 cvm_exportar_layout <- function(anos, arquivo = "layout_gerenciamento_cvm.xlsx",
                                 tipo = c("con_ind", "con", "ind"), apenas_categoria_A = TRUE,
                                 incluir_bancos = TRUE, pasta = cvm_pasta_cache(), baixar = TRUE,
-                                sobrescrever = FALSE) {
+                                sobrescrever = FALSE,
+                                valores = c("originais", "reapresentados"), ativo_minimo = 1000) {
   tipo <- match.arg(tipo)
+  valores <- match.arg(valores)
+  checar_ativo_minimo(ativo_minimo)
   if (file.exists(arquivo) && !sobrescrever) {
     stop("O arquivo ", arquivo, " j\u00E1 existe. Use sobrescrever = TRUE.", call. = FALSE)
   }
-  p <- cvm_painel(anos, tipo, apenas_categoria_A, pasta, baixar)
+  p <- cvm_painel(anos, tipo, apenas_categoria_A, pasta, baixar,
+                  valores = valores, ativo_minimo = ativo_minimo)
   fontes <- cvm_fontes(p)
   emp <- p %>%
     filter(!eh_financeira) %>%
     select(dplyr::all_of(colunas_layout_empresas), setor_cadastro)
   ban <- if (incluir_bancos && any(p$eh_financeira)) {
-    cvm_painel_financeiras(anos, unique(p$firma[p$eh_financeira]), tipo, pasta, baixar) %>%
+    cvm_painel_financeiras(anos, unique(p$firma[p$eh_financeira]), tipo, pasta, baixar,
+                           ativo_minimo = ativo_minimo) %>%
       select(dplyr::all_of(colunas_layout_bancos))
   } else {
     modelo_vazio(colunas_layout_bancos)

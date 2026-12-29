@@ -129,7 +129,7 @@ gr_testar_modelos <- function(dados, modelos = names(rotulos_testes), n_amostra 
 
   com_semente <- function(s, expr) if (is.null(semente)) expr else withr::with_seed(s, expr)
 
-  especificacao <- com_semente(semente, purrr::imap_dfr(amostras, function(d, nm) {
+  especificacao <- com_semente(semente, dplyr::bind_rows(purrr::imap(amostras, function(d, nm) {
     k <- length(modelos)
     if (nrow(d) < n_amostra) {
       if (verbose) message("Amostra '", nm, "' com menos de ", n_amostra, " firmas-ano: omitida.")
@@ -146,10 +146,10 @@ gr_testar_modelos <- function(dados, modelos = names(rotulos_testes), n_amostra 
                    n_disponivel = nrow(d),
                    rejeicao_positivo = rowMeans(r[seq_len(k), , drop = FALSE], na.rm = TRUE),
                    rejeicao_negativo = rowMeans(r[k + seq_len(k), , drop = FALSE], na.rm = TRUE))
-  }))
+  })))
 
   chave_prep <- paste(prep$firma, prep$ano)
-  poder <- purrr::map_dfr(niveis, function(nivel) {
+  poder <- dplyr::bind_rows(purrr::map(niveis, function(nivel) {
     if (verbose) {
       message("Poder: manipula\u00E7\u00E3o de ", format(nivel * 100), "% do ativo (",
               n_rep, " amostras)...")
@@ -166,7 +166,7 @@ gr_testar_modelos <- function(dados, modelos = names(rotulos_testes), n_amostra 
     r <- matrix(r, nrow = length(modelos))
     tibble::tibble(nivel = nivel, modelo = unname(rotulos_testes[modelos]),
                    deteccao = rowMeans(r, na.rm = TRUE))
-  })
+  }))
   if (length(niveis) == 0) {
     poder <- tibble::tibble(nivel = double(), modelo = character(), deteccao = double())
   }

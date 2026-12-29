@@ -579,7 +579,7 @@ cvm_painel_financeiras <- function(anos, firmas = NULL, tipo = c("con_ind", "con
   tipo <- match.arg(tipo)
   checar_ativo_minimo(ativo_minimo)
   avisar_dfp_incompleta(anos)
-  painel <- purrr::map_dfr(anos, function(a) {
+  painel <- dplyr::bind_rows(purrr::map(anos, function(a) {
     message("Processando institui\u00E7\u00F5es financeiras - DFP ", a, "...")
     bpa <- cvm_ler_demonstracao(a, "BPA", tipo, pasta, baixar)
     dre <- cvm_ler_demonstracao(a, "DRE", tipo, pasta, baixar)
@@ -614,7 +614,7 @@ cvm_painel_financeiras <- function(anos, firmas = NULL, tipo = c("con_ind", "con
     out %>%
       left_join(fonte_e_nome(bpa), by = c("cd_cvm", "dt_fim_exerc")) %>%
       mutate(ano = as.integer(a))
-  })
+  }))
   if (nrow(painel) == 0) stop("Nenhuma DFP foi lida.", call. = FALSE)
   painel <- painel %>%
     mutate(across(dplyr::all_of(c(colunas_bancos, "dias_exercicio", "intervalo_balanco",

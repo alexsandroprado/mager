@@ -395,3 +395,11 @@ test_that("firmas-ano com ativo simbólico saem do painel", {
   expect_error(cvm_painel_financeiras(2099, ativo_minimo = NA), "ativo_minimo")
   expect_error(cvm_painel(2099, ativo_minimo = "mil"), "ativo_minimo")
 })
+
+test_that("cvm_exportar_layout() confere valores e ativo_minimo antes de baixar", {
+  arq <- tempfile(fileext = ".xlsx")
+  expect_error(cvm_exportar_layout(2099, arq, ativo_minimo = -1), "ativo_minimo")
+  expect_error(cvm_exportar_layout(2099, arq, valores = "corrigidos"), "reapresentados")
+  expect_false(file.exists(arq))
+  expect_true(all(c("valores", "ativo_minimo") %in% names(formals(cvm_exportar_layout))))
+})

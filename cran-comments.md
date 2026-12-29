@@ -9,8 +9,11 @@ models used in the earnings management literature.
 ## Test environments
 
 * Local: Ubuntu 24.04, R 4.3.3 (`R CMD check --as-cran`, with `--run-donttest`).
-* GitHub Actions: Windows (R release), macOS (R release), Ubuntu (R devel,
-  release and oldrel-1).
+* GitHub Actions:
+  * Windows Server 2025, R 4.6.2 (release);
+  * macOS 26 (arm64), R 4.6.2 (release);
+  * Ubuntu 26.04, R 4.6.2 (release), R 4.5.3 (oldrel-1) and R-devel
+    (4.7.0 development version).
 
 ## R CMD check results
 

@@ -12,7 +12,9 @@ cvm_exportar_layout(
   incluir_bancos = TRUE,
   pasta = cvm_pasta_cache(),
   baixar = TRUE,
-  sobrescrever = FALSE
+  sobrescrever = FALSE,
+  valores = c("originais", "reapresentados"),
+  ativo_minimo = 1000
 )
 }
 \arguments{
@@ -38,6 +40,15 @@ Categoria A.}
 desatualizados (ver \code{\link[=cvm_baixar_dfp]{cvm_baixar_dfp()}}).}
 
 \item{sobrescrever}{Se \code{TRUE}, substitui um arquivo existente.}
+
+\item{valores}{\code{"originais"} (padrão), valores como publicados na DFP do
+próprio ano, ou \code{"reapresentados"}, valores do comparativo da DFP do
+ano seguinte. Ver a seção "Valores originais ou reapresentados".}
+
+\item{ativo_minimo}{Ativo total mínimo, em reais, para a firma-ano entrar
+no painel (padrão: 1000). Abaixo disso, os valores são tratados como
+simbólicos (DFPs de preenchimento). Use \code{0} para não excluir nenhuma
+firma-ano por esse critério.}
 }
 \value{
 Lista com os painéis \code{empresas} e \code{bancos} (invisível).
@@ -48,6 +59,11 @@ financeiras (\code{\link[=cvm_painel_financeiras]{cvm_painel_financeiras()}}) e 
 de \code{\link[=gr_layout_modelo]{gr_layout_modelo()}}. O arquivo pode ser conferido, completado (por
 exemplo, com carteira e PCLD de bancos obtidas no IF.data) ou corrigido
 antes de ser estimado com \code{\link[=gr_layout_estimar]{gr_layout_estimar()}}.
+}
+\details{
+Os argumentos \code{valores} e \code{ativo_minimo} têm o mesmo efeito que em
+\code{\link[=cvm_painel]{cvm_painel()}}; \code{valores} vale só para a aba \code{empresas}, pois o painel de
+instituições financeiras usa sempre os valores originais.
 }
 \examples{
 \dontrun{
