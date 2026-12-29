@@ -258,6 +258,14 @@ intervalo_balanco <- function(bpa) {
 #' * Companhias sem setor no cadastro são excluídas; com
 #'   `apenas_categoria_A = TRUE`, também as que não são Categoria A
 #'   (emissoras só de dívida, muitas delas veículos sem operação própria).
+#' * Firmas-ano com ativo total abaixo de `ativo_minimo` (padrão: R$ 1.000)
+#'   são excluídas. Algumas companhias entregam DFPs de preenchimento, com
+#'   valores simbólicos em todas as contas (a GLOBAL BRASIL SA, código CVM
+#'   19402, informou R$ 1 de ativo, receita, lucro e CFO em 2010 e 2011).
+#'   Essas linhas passam pelo filtro de receita positiva de [gr_preparar()]
+#'   e, como o termo 1/A dos modelos explode, dominam as regressões estimadas
+#'   sem winsorização. Como os anos vizinhos deixam de ser consecutivos, a
+#'   firma-ano seguinte também perde as defasagens.
 #' * `eh_financeira` marca instituições financeiras pelo setor do cadastro ou
 #'   pelo plano de contas da DRE; elas não devem entrar nos modelos da
 #'   família Jones (ver [cvm_painel_financeiras()] e [gr_dllp()]).
@@ -293,6 +301,10 @@ intervalo_balanco <- function(bpa) {
 #'   [cvm_ler_demonstracao()].
 #' @param apenas_categoria_A Se `TRUE` (padrão), mantém só companhias
 #'   Categoria A.
+#' @param ativo_minimo Ativo total mínimo, em reais, para a firma-ano entrar
+#'   no painel (padrão: 1000). Abaixo disso, os valores são tratados como
+#'   simbólicos (DFPs de preenchimento). Use `0` para não excluir nenhuma
+#'   firma-ano por esse critério.
 #' @param pasta Pasta dos arquivos. Padrão: [cvm_pasta_cache()].
 #' @param baixar Se `TRUE`, baixa os arquivos que faltarem e atualiza os
 #'   desatualizados (ver [cvm_baixar_dfp()]).
@@ -312,9 +324,10 @@ intervalo_balanco <- function(bpa) {
 #' }
 cvm_painel <- function(anos, tipo = c("con_ind", "con", "ind"), apenas_categoria_A = TRUE,
                        pasta = cvm_pasta_cache(), baixar = TRUE,
-                       valores = c("originais", "reapresentados")) {
+                       valores = c("originais", "reapresentados"), ativo_minimo = 1000) {
   tipo <- match.arg(tipo)
   valores <- match.arg(valores)
+  checar_ativo_minimo(ativo_minimo)
   reap <- valores == "reapresentados"
   avisar_dfp_incompleta(anos)
   cadastro <- cvm_ler_cadastro(pasta, baixar)
@@ -367,6 +380,7 @@ cvm_painel <- function(anos, tipo = c("con_ind", "con", "ind"), apenas_categoria
     message(n_distinct(painel$firma[fora]), " companhias fora da Categoria A foram exclu\u00EDdas.")
     painel <- painel[!fora, ]
   }
+  painel <- excluir_ativo_simbolico(painel, ativo_minimo)
 
   out <- painel %>%
     group_by(firma) %>%
@@ -380,6 +394,25 @@ cvm_painel <- function(anos, tipo = c("con_ind", "con", "ind"), apenas_categoria
   attr(out, "fontes_cvm") <- descrever_fontes(c(caminho_dfp(anos, pasta),
                                                 file.path(pasta, "cad_cia_aberta.csv")))
   out
+}
+
+checar_ativo_minimo <- function(ativo_minimo) {
+  if (!is.numeric(ativo_minimo) || length(ativo_minimo) != 1 || is.na(ativo_minimo) ||
+      ativo_minimo < 0) {
+    stop("`ativo_minimo` deve ser um n\u00FAmero n\u00E3o negativo (em reais).", call. = FALSE)
+  }
+}
+
+# Exclui firmas-ano com ativo total abaixo do mínimo (DFPs de preenchimento,
+# com valores simbólicos). Ativo ausente não é afetado.
+excluir_ativo_simbolico <- function(painel, ativo_minimo) {
+  simbolico <- dplyr::coalesce(painel$ativo_total < ativo_minimo, FALSE)
+  if (any(simbolico)) {
+    message(sum(simbolico), " firma(s)-ano com ativo total abaixo de R$ ",
+            format(ativo_minimo, big.mark = ".", decimal.mark = ",", scientific = FALSE),
+            " (valores simb\u00F3licos) foram exclu\u00EDda(s).")
+  }
+  painel[!simbolico, ]
 }
 
 # Despesa de PCLD pela descrição. Primeiro, as linhas específicas de crédito
@@ -525,7 +558,8 @@ extrair_carteira_banco <- function(bpa) {
 #' e ABC Brasil em alguns anos), não é deduzida da PCLD. Quando a linha final
 #' do lucro vem zerada, usa-se o lucro das operações continuadas. Exercícios
 #' que não cobrem 12 meses têm PCLD e lucro
-#' anulados, como em [cvm_painel()]. Para estudos sobre bancos, o IF.data
+#' anulados, e firmas-ano com ativo total abaixo de `ativo_minimo` são
+#' excluídas, como em [cvm_painel()]. Para estudos sobre bancos, o IF.data
 #' do Banco Central é a fonte mais adequada para carteira e PCLD; esses dados
 #' podem ser inseridos no layout (ver [gr_layout_modelo()]).
 #'
@@ -540,8 +574,10 @@ extrair_carteira_banco <- function(bpa) {
 #' bancos <- cvm_painel_financeiras(2014:2025, firmas = unique(p$firma[p$eh_financeira]))
 #' }
 cvm_painel_financeiras <- function(anos, firmas = NULL, tipo = c("con_ind", "con", "ind"),
-                                   pasta = cvm_pasta_cache(), baixar = TRUE) {
+                                   pasta = cvm_pasta_cache(), baixar = TRUE,
+                                   ativo_minimo = 1000) {
   tipo <- match.arg(tipo)
+  checar_ativo_minimo(ativo_minimo)
   avisar_dfp_incompleta(anos)
   painel <- purrr::map_dfr(anos, function(a) {
     message("Processando institui\u00E7\u00F5es financeiras - DFP ", a, "...")
@@ -598,6 +634,7 @@ cvm_painel_financeiras <- function(anos, firmas = NULL, tipo = c("con_ind", "con
   out <- painel %>%
     mutate(across(dplyr::any_of(c("pcld", "lucro_liquido", "resultado_intermediacao")),
                   ~ dplyr::if_else(curtos, NA_real_, .x))) %>%
+    excluir_ativo_simbolico(ativo_minimo) %>%
     arrange(firma, ano) %>%
     select(firma, nome, ano, dt_fim_exerc, fonte, ativo_total, carteira_credito, carteira_liquida,
            dplyr::all_of(setdiff(colunas_bancos, c("ativo_total", "carteira_credito"))),

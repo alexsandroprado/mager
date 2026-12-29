@@ -259,14 +259,29 @@ Jones e analisadas por modelo específico (seção 6.9).
 A amostra dos modelos de *accruals* é composta pelas observações firma-ano que
 atendem, simultaneamente, aos seguintes critérios: (i) companhia registrada na
 Categoria A, isto é, autorizada a negociar ações; (ii) companhia não
-financeira; (iii) setor de atividade informado no cadastro; (iv) receita
-positiva em t e em t-1; (v) dados de t-1 disponíveis no exercício
-imediatamente anterior e na mesma base de consolidação; e (vi) grupo de
+financeira; (iii) setor de atividade informado no cadastro; (iv) ativo total
+de, no mínimo, R$ 1.000 (argumento `ativo_minimo` de `cvm_painel()`); (v)
+receita positiva em t e em t-1; (vi) dados de t-1 disponíveis no exercício
+imediatamente anterior e na mesma base de consolidação; e (vii) grupo de
 estimação com, no mínimo, dez observações completas (30 no modelo de Paulo,
 seção 6.8). As variáveis contínuas
 são winsorizadas a 1% em cada cauda.
 
-Os critérios (i) e (iv) mostraram-se determinantes para a qualidade das
+O critério (iv) exclui as DFPs de preenchimento, entregues com valores
+simbólicos. A GLOBAL BRASIL SA (código CVM 19402), por exemplo, informou
+R$ 1 de ativo total, receita, lucro e fluxo de caixa operacional em 2010 e
+2011; como a receita é positiva, a observação de 2011 atendia aos demais
+critérios, e o termo $1/A_{t-1}$, com o ativo em R$ milhões, valia
+1.000.000, contra a média de 0,008 nas demais firmas-ano de 2011 a 2015. Com a
+winsorização, o efeito sobre as estimativas é pequeno, mas, em regressões
+sem winsorização, essa única observação passava a dominar o ajuste (seção
+9.3). Nas DFPs de 2010 a 2021, o critério exclui dez firmas-ano de
+companhias da Categoria A com setor informado, das quais apenas as duas da
+companhia citada tinham receita positiva; nas de 2014 a 2025, o critério
+exclui quatro firmas-ano, nenhuma delas presente na amostra de estimação da
+seção 8, cujos resultados permanecem inalterados.
+
+Os critérios (i) e (v) mostraram-se determinantes para a qualidade das
 estimativas. Em teste com as DFPs de 2019 a 2023, sem esses critérios,
 ingressavam na amostra emissoras exclusivamente de dívida, sociedades de propósito específico, companhias inativas e entidades
 recém-reestruturadas cujo ativo em t-1 era próximo de zero. Nessa
@@ -868,7 +883,178 @@ observa-se um *trade-off* entre especificação e poder, semelhante ao
 documentado por Kothari, Leone e Wasley (2005), razão pela qual se
 recomenda reportar resultados com mais de um modelo.
 
-# 9 LIMITAÇÕES
+# 9 COMPARAÇÃO COM RESULTADOS PUBLICADOS
+
+Com o objetivo de verificar se as variáveis e as medidas produzidas pelo
+pacote são compatíveis com as da literatura, replicaram-se, com as DFPs de
+2010 a 2021, os procedimentos de três estudos brasileiros recentes: (i)
+Viana e Lourenço (2022), que estimam o modelo de Kothari, Leone e Wasley
+(2005) por indústria e ano; (ii) Dias *et al.* (2023), que estimam o mesmo
+modelo com o ROA de t-1 e efeitos fixos de firma; e (iii) Medeiros *et al.*
+(2019), que estimam as equações de Roychowdhury (2006) ano a ano. Em cada
+caso, reproduziram-se o período, a especificação e o tratamento de valores
+extremos descritos pelos autores, com as variáveis calculadas pelo pacote.
+Cabe ressaltar que os três estudos utilizam bases comerciais (Compustat,
+Economatica e Bloomberg, respectivamente), que diferem da CVM na cobertura
+das companhias e, em alguns casos, na definição das contas, razão pela qual
+não se espera igualdade exata. O script da comparação, com a lista dos
+arquivos da CVM utilizados, baixados em dezembro de 2026, está em
+`data-raw/validacao-artigos.R`, no repositório do pacote.
+
+## 9.1 Kothari, Leone e Wasley (2005) por indústria e ano
+
+Viana e Lourenço (2022) estimam o modelo de Jones Modificado acrescido do ROA
+de t para cada indústria, definida pelas divisões do SIC, e ano com, no
+mínimo, 15 observações, em uma amostra de 1.387 firmas-ano de 2011 a 2018,
+com as variáveis contínuas winsorizadas a 1% e 99%. Conforme a Tabela 5, com
+os parâmetros-padrão do pacote, que estimam o modelo por setor da CVM e ano,
+o valor absoluto dos *accruals* discricionários é cerca de 22% menor que o
+publicado (média de 0,0507, contra 0,0653). Quando o modelo é estimado com
+um único grupo por ano, mais próximo das quatro divisões amplas do SIC
+presentes na amostra dos autores, a distribuição praticamente coincide com a
+do artigo (média de 0,0652 e mediana de 0,0464, contra 0,0653 e 0,0471).
+Infere-se, portanto, que a diferença decorre do agrupamento: grupos mais
+homogêneos absorvem parte da variação dos *accruals* e reduzem os resíduos,
+o que deve ser considerado na comparação de níveis de *accruals*
+discricionários entre estudos.
+
+**Tabela 5 - Valor absoluto dos *accruals* discricionários do modelo de Kothari, Leone e Wasley (2005), 2011 a 2018**
+
+| Estatística | Viana e Lourenço (2022) | MAGER, por setor e ano | MAGER, por ano |
+|---|---|---|---|
+| Observações | 1.387 | 1.906 | 2.440 |
+| Média | 0,0653 | 0,0507 | 0,0652 |
+| Mediana | 0,0471 | 0,0368 | 0,0464 |
+| Primeiro quartil | 0,0222 | 0,0174 | 0,0207 |
+| Terceiro quartil | 0,0861 | 0,0695 | 0,0857 |
+| Desvio padrão | 0,0626 | 0,0479 | 0,0687 |
+
+Fonte: elaborada pelo autor (2026), com dados da CVM e de Viana e Lourenço
+(2022, Tabela 3).
+
+As variáveis de controle, calculadas na amostra-padrão e winsorizadas da
+mesma forma, apresentam medianas próximas às publicadas: tamanho, medido
+pelo logaritmo do ativo em US$ milhões convertido pela PTAX do fim de cada
+ano (6,521, contra 6,545), endividamento (0,618, contra 0,605), crescimento
+da receita (0,067, contra 0,075) e EBIT sobre o ativo (0,057, contra
+0,059); a proporção de firmas-ano com prejuízo é de 34,5%, contra 31,7%. A
+maior diferença ocorre no giro do ativo (0,545, contra 0,654), o que pode
+ser explicado pela cobertura da Compustat, concentrada em companhias
+maiores.
+
+## 9.2 Kothari, Leone e Wasley (2005) com efeitos fixos de firma
+
+Dias *et al.* (2023) estimam o modelo com o ROA de t-1 e efeitos fixos de
+firma em um painel balanceado de 207 companhias não financeiras de 2012 a
+2021 (2.070 observações), com dados da Economatica e sem winsorização
+declarada. Com os dados da CVM, 204 companhias apresentam as variáveis nos
+dez anos (2.040 observações). Conforme a Tabela 6, o coeficiente da variação
+da receita ajustada é próximo do publicado (0,105 e 0,118, contra 0,084), o
+do imobilizado não é significativo em nenhum dos casos, e o R² situa-se na
+mesma faixa (0,287 e 0,379, contra 0,259). O ROA de t-1, por sua vez, muda
+de sinal sem winsorização (-0,130) e aproxima-se do publicado com
+winsorização (0,171, contra 0,120), o que revela a influência dos valores
+extremos: os dados da CVM incluem companhias pequenas e em dificuldade
+financeira ausentes da amostra do artigo, com endividamento máximo de 70,4
+(contra 9,5) e menor ativo de R$ 2,1 milhões (contra cerca de R$ 15
+milhões, implícito no mínimo de 9,625 do logaritmo do ativo em R$ mil).
+
+**Tabela 6 - Modelo de Kothari, Leone e Wasley (2005) com ROA de t-1 e efeitos fixos de firma, painel balanceado de 2012 a 2021**
+
+| Variável | Dias *et al.* (2023) | MAGER, sem winsorização | MAGER, winsorizado a 1% |
+|---|---|---|---|
+| Intercepto | -0,077 (0,030) | -0,048 (0,043) | -0,029 (0,016) |
+| $1/A_{t-1}$ | 5,832 (2,438)$^a$ | 16,278 (12,504) | -1,506 (2,827) |
+| $\Delta REV - \Delta REC$ | 0,084 (0,033) | 0,105 (0,036) | 0,118 (0,030) |
+| $PPE$ | 0,034 (0,098) | 0,069 (0,152) | 0,060 (0,054) |
+| $ROA_{t-1}$ | 0,120 (0,070) | -0,130 (0,045) | 0,171 (0,059) |
+| Observações | 2.070 | 2.040 | 2.040 |
+| R² | 0,259 | 0,287 | 0,379 |
+| \|DA\|: média (desvio padrão) | 0,075 (0,133) | 0,101 (0,380) | 0,068 (0,080) |
+
+Fonte: elaborada pelo autor (2026), com dados da CVM e de Dias *et al.*
+(2023, Tabelas 4 e 5). Nota: erros-padrão entre parênteses (no pacote,
+agrupados por firma, com a correção HC1); R² da regressão com indicadoras
+de firma. $^a$ O artigo informa 5.832,36 (2.437,53), com o ativo em R$ mil;
+no pacote, o ativo do termo $1/A_{t-1}$ é medido em R$ milhões.
+
+As estatísticas descritivas da amostra balanceada também são próximas às do
+artigo: logaritmo do ativo em R$ mil de 14,71 em média (contra 14,87), com
+o mesmo máximo (20,711), fluxo de caixa operacional sobre o ativo de 0,066
+(contra 0,058) e ROA de -0,010 (contra -0,000). Em suma, os resultados do
+artigo situam-se entre as versões com e sem winsorização, o que é
+compatível com uma amostra com menos valores extremos. Ressalta-se, ainda,
+que a tabela de resultados do artigo identifica a variável como ROA de t,
+ao passo que a equação especifica t-1; com o ROA de t, o R² obtido com os
+dados do pacote sobe para 0,720 e o coeficiente para 0,703, distantes dos
+publicados, o que indica que os autores utilizaram o ROA de t-1.
+
+## 9.3 Atividades reais anormais (Roychowdhury, 2006) ano a ano
+
+Medeiros *et al.* (2019) estimam as equações de Roychowdhury (2006) ano a
+ano, de 2010 a 2015, com dados da Bloomberg e sem winsorização declarada, e
+reportam a média dos coeficientes anuais. O fluxo de caixa operacional dos
+autores não provém da DFC, mas do lucro operacional deduzido dos
+*accruals*. No pacote, reproduziu-se a estimação ano a ano sem
+winsorização; as equações do fluxo de caixa e das despesas cobrem de 2011 a
+2015, e a dos custos de produção, que exige a receita de t-2, de 2012 a
+2015, pois as DFPs abertas começam em 2010.
+
+**Tabela 7 - Equações de Roychowdhury (2006) estimadas ano a ano, médias dos coeficientes anuais, 2010 a 2015**
+
+| Item | Medeiros *et al.* (2019) | MAGER |
+|---|---|---|
+| Produção: $REV_t$ | 0,831 | 0,827 |
+| Produção: $\Delta REV_t$ | -0,104 | -0,070 |
+| Produção: $\Delta REV_{t-1}$ | -0,020 | 0,002 |
+| Produção: intercepto | -0,078 | -0,064 |
+| Produção: R² médio | 0,919 | 0,923 |
+| Despesas: $REV_{t-1}$ | 0,139 | 0,166 |
+| Despesas: intercepto | 0,060 | 0,032 |
+| Despesas: R² médio | 0,218 | 0,426 |
+| Fluxo de caixa: $REV_t$ | 0,020 | 0,006 |
+| Fluxo de caixa: intercepto | 0,060 | 0,065 |
+| Fluxo de caixa: R² médio | 0,350 | 0,062 |
+| Produção anormal: Q1; mediana; Q3 | -0,051; 0,019; 0,072 | -0,050; 0,021; 0,076 |
+| Fluxo de caixa anormal: Q1; mediana; Q3 | -0,058; -0,004; 0,054 | -0,064; -0,011; 0,045 |
+| Despesas anormais: Q1; mediana; Q3 | -0,077; -0,038; 0,004 | -0,061; -0,027; 0,031 |
+| $REV_t$: média (desvio padrão) | 0,751 (0,644) | 0,731 (0,639) |
+| $REV_{t-1}$: média (desvio padrão) | 0,677 (0,571) | 0,681 (0,595) |
+| $\Delta REV_t$: média (desvio padrão) | 0,040 (0,289) | 0,050 (0,328) |
+| Logaritmo do ativo: média; mediana | 7,392; 7,52 | 7,349; 7,482 |
+| Imobilizado sobre o ativo: média; mediana | 0,279; 0,234 | 0,278; 0,224 |
+| Dívida sobre o ativo: mediana | 0,289 | 0,296 |
+| Observações (fluxo de caixa; produção; despesas) | 1.590; 1.500; 1.590 | 1.538; 1.168; 1.538 |
+
+Fonte: elaborada pelo autor (2026), com dados da CVM e de Medeiros *et al.*
+(2019, Tabelas 1, 3 e 5). Nota: variáveis divididas pelo ativo total de
+t-1; logaritmo do ativo em R$ milhões no pacote.
+
+Conforme a Tabela 7, a equação dos custos de produção é praticamente
+idêntica à do artigo, tanto nos coeficientes da receita (0,827, contra
+0,831) quanto no R² médio (0,923, contra 0,919), e os quartis da produção
+anormal coincidem. As médias dos regressores e as variáveis de controle
+(tamanho, imobilizado e dívida) também são próximas às publicadas. Por outro
+lado, o R² médio da equação do fluxo de caixa é menor no pacote (0,062,
+contra 0,350), o que pode ser explicado pela definição da variável: o fluxo
+obtido do lucro operacional deduzido dos *accruals* carrega a relação
+mecânica entre lucro e receita, ao passo que o pacote utiliza o fluxo de
+caixa operacional da DFC. Na equação das despesas discricionárias, os
+coeficientes têm o mesmo sinal e magnitude semelhante, mas o R² médio do
+pacote é maior (0,426, contra 0,218), diferença que pode decorrer da
+composição das despesas na Bloomberg, não detalhada pelos autores. A
+comparação também evidenciou a DFP de preenchimento descrita na seção 4:
+mantida na amostra (`cvm_painel(2010:2021, ativo_minimo = 0)`), essa única
+observação elevava o R² médio da equação do fluxo de caixa de 0,062 para
+0,094.
+
+Em linhas gerais, onde as definições coincidem, as variáveis e as medidas do
+pacote reproduzem de perto os resultados publicados, e as diferenças
+remanescentes decorrem de escolhas de método (agrupamento da estimação,
+winsorização e definição do fluxo de caixa) e da cobertura das bases
+comerciais, e não de erros de cálculo.
+
+# 10 LIMITAÇÕES
 
 Os procedimentos descritos apresentam limitações que devem ser consideradas
 na interpretação dos resultados. Em primeiro lugar, a DFP divulga o
@@ -916,7 +1102,7 @@ que os resíduos combinam gerenciamento e erros de mensuração dos *accruals*
 normais (Dechow; Sloan; Sweeney, 1995), o que recomenda o uso de mais de um
 modelo como teste de robustez.
 
-# 10 REPRODUÇÃO
+# 11 REPRODUÇÃO
 
 Com os dados da CVM, o fluxo completo é o seguinte:
 
@@ -1027,6 +1213,10 @@ DEFOND, M. L.; JIAMBALVO, J. Debt covenant violation and manipulation of
 accruals. **Journal of Accounting and Economics**, v. 17, n. 1-2, p. 145-176,
 1994.
 
+DIAS, A. L. *et al.* Efeitos do CPC 47 no gerenciamento de resultados das
+empresas listadas na B3. **Revista Ambiente Contábil**, v. 15, n. 1, p.
+154-179, 2023. DOI: 10.21680/2176-9036.2023v15n1ID27956.
+
 FRANCIS, J. *et al.* The market pricing of accruals quality. **Journal of
 Accounting and Economics**, v. 39, n. 2, p. 295-327, 2005.
 
@@ -1068,6 +1258,11 @@ MCNICHOLS, M. F. Discussion of the quality of accruals and earnings: the role
 of accrual estimation errors. **The Accounting Review**, v. 77, supplement, p.
 61-69, 2002.
 
+MEDEIROS, J. T. *et al.* Previsão de analistas e as estratégias de
+gerenciamento de resultados utilizadas para evitar surpresa nos lucros.
+**Revista Universo Contábil**, v. 15, n. 1, p. 49-64, 2019. DOI:
+10.4270/ruc.2019103.
+
 MOTA, R. H. G. **A influência dos ciclos econômicos no gerenciamento de
 resultados contábeis**. 2018. Tese (Doutorado em Ciências Contábeis) -
 Programa Multi-Institucional e Inter-Regional de Pós-Graduação em Ciências
@@ -1104,3 +1299,8 @@ STOCK, J. H.; YOGO, M. Testing for weak instruments in linear IV regression.
 In: ANDREWS, D. W. K.; STOCK, J. H. (ed.). **Identification and inference for
 econometric models**: essays in honor of Thomas Rothenberg. Cambridge:
 Cambridge University Press, 2005. p. 80-108.
+
+VIANA, D. B. C.; LOURENÇO, I. Earnings management of Brazilian firms in the
+IFRS era: the role of economic and institutional factors. **Contaduría y
+Administración**, v. 67, n. 1, p. 176-213, 2022. DOI:
+10.22201/fca.24488410e.2022.2599.

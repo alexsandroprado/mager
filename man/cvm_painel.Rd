@@ -10,7 +10,8 @@ cvm_painel(
   apenas_categoria_A = TRUE,
   pasta = cvm_pasta_cache(),
   baixar = TRUE,
-  valores = c("originais", "reapresentados")
+  valores = c("originais", "reapresentados"),
+  ativo_minimo = 1000
 )
 }
 \arguments{
@@ -34,6 +35,11 @@ desatualizados (ver \code{\link[=cvm_baixar_dfp]{cvm_baixar_dfp()}}).}
 \item{valores}{\code{"originais"} (padrão), valores como publicados na DFP do
 próprio ano, ou \code{"reapresentados"}, valores do comparativo da DFP do
 ano seguinte. Ver a seção "Valores originais ou reapresentados".}
+
+\item{ativo_minimo}{Ativo total mínimo, em reais, para a firma-ano entrar
+no painel (padrão: 1000). Abaixo disso, os valores são tratados como
+simbólicos (DFPs de preenchimento). Use \code{0} para não excluir nenhuma
+firma-ano por esse critério.}
 }
 \value{
 Tibble com uma linha por firma-ano. O atributo \code{fontes_cvm} lista
@@ -71,6 +77,14 @@ longo prazo (conta "Estoques" do grupo 1.02.01, cujo código passou de
 \item Companhias sem setor no cadastro são excluídas; com
 \code{apenas_categoria_A = TRUE}, também as que não são Categoria A
 (emissoras só de dívida, muitas delas veículos sem operação própria).
+\item Firmas-ano com ativo total abaixo de \code{ativo_minimo} (padrão: R$ 1.000)
+são excluídas. Algumas companhias entregam DFPs de preenchimento, com
+valores simbólicos em todas as contas (a GLOBAL BRASIL SA, código CVM
+19402, informou R$ 1 de ativo, receita, lucro e CFO em 2010 e 2011).
+Essas linhas passam pelo filtro de receita positiva de \code{\link[=gr_preparar]{gr_preparar()}}
+e, como o termo 1/A dos modelos explode, dominam as regressões estimadas
+sem winsorização. Como os anos vizinhos deixam de ser consecutivos, a
+firma-ano seguinte também perde as defasagens.
 \item \code{eh_financeira} marca instituições financeiras pelo setor do cadastro ou
 pelo plano de contas da DRE; elas não devem entrar nos modelos da
 família Jones (ver \code{\link[=cvm_painel_financeiras]{cvm_painel_financeiras()}} e \code{\link[=gr_dllp]{gr_dllp()}}).

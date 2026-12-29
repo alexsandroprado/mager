@@ -14,6 +14,14 @@ Primeira versão.
   `gr_exportar_resultados()` e de `cvm_exportar_layout()`).
   `cvm_conferir_fontes()` verifica se os arquivos de uma pasta são as mesmas
   versões usadas numa pesquisa.
+* `cvm_painel()` e `cvm_painel_financeiras()` excluem as firmas-ano com ativo
+  total abaixo de `ativo_minimo` (padrão: R$ 1.000), que são DFPs de
+  preenchimento com valores simbólicos (por exemplo, R$ 1 em todas as contas).
+  Sem winsorização, uma só dessas linhas dominava as regressões, pelo termo
+  1/A.
+* A vinheta de metodologia compara os resultados do pacote com três artigos
+  publicados (Viana e Lourenço, 2022; Dias et al., 2023; Medeiros et al.,
+  2019); o script da comparação está em `data-raw/validacao-artigos.R`.
 * `cvm_limpar_cache()` apaga os arquivos baixados da CVM (todos ou de anos
   escolhidos) e mostra o espaço liberado.
 * `cvm_auditar_conta()` devolve as linhas encontradas (classe

@@ -9,7 +9,8 @@ cvm_painel_financeiras(
   firmas = NULL,
   tipo = c("con_ind", "con", "ind"),
   pasta = cvm_pasta_cache(),
-  baixar = TRUE
+  baixar = TRUE,
+  ativo_minimo = 1000
 )
 }
 \arguments{
@@ -29,6 +30,11 @@ incluí-los, use \code{(T1 - 2):(T2 + 1)}.}
 
 \item{baixar}{Se \code{TRUE}, baixa os arquivos que faltarem e atualiza os
 desatualizados (ver \code{\link[=cvm_baixar_dfp]{cvm_baixar_dfp()}}).}
+
+\item{ativo_minimo}{Ativo total mínimo, em reais, para a firma-ano entrar
+no painel (padrão: 1000). Abaixo disso, os valores são tratados como
+simbólicos (DFPs de preenchimento). Use \code{0} para não excluir nenhuma
+firma-ano por esse critério.}
 }
 \value{
 Tibble com uma linha por firma-ano.
@@ -72,7 +78,8 @@ baixados como prejuízo, quando aparece em linha separada (Itaú, Pan, BMG
 e ABC Brasil em alguns anos), não é deduzida da PCLD. Quando a linha final
 do lucro vem zerada, usa-se o lucro das operações continuadas. Exercícios
 que não cobrem 12 meses têm PCLD e lucro
-anulados, como em \code{\link[=cvm_painel]{cvm_painel()}}. Para estudos sobre bancos, o IF.data
+anulados, e firmas-ano com ativo total abaixo de \code{ativo_minimo} são
+excluídas, como em \code{\link[=cvm_painel]{cvm_painel()}}. Para estudos sobre bancos, o IF.data
 do Banco Central é a fonte mais adequada para carteira e PCLD; esses dados
 podem ser inseridos no layout (ver \code{\link[=gr_layout_modelo]{gr_layout_modelo()}}).
 }

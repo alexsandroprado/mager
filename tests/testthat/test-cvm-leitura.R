@@ -382,3 +382,16 @@ test_that("comparativo zerado não apaga os valores originais", {
   expect_equal(out$ativo_total, c(100, 110))
   expect_equal(out$receita, c(50, 60))
 })
+
+test_that("firmas-ano com ativo simbólico saem do painel", {
+  p <- tibble::tibble(firma = c(1L, 1L, 2L, 2L, 3L), ano = c(2010L, 2011L, 2010L, 2011L, 2011L),
+                      ativo_total = c(1, 1, 2.1e6, 2.2e6, NA))
+  expect_message(out <- MAGER:::excluir_ativo_simbolico(p, 1000), "2 firma")
+  expect_equal(out$firma, c(2L, 2L, 3L))          # ativo ausente não é afetado
+  expect_silent(out0 <- MAGER:::excluir_ativo_simbolico(p, 0))
+  expect_equal(nrow(out0), 5)
+  expect_equal(nrow(MAGER:::excluir_ativo_simbolico(p, 3e6)), 1)
+  expect_error(cvm_painel(2099, ativo_minimo = -1), "ativo_minimo")
+  expect_error(cvm_painel_financeiras(2099, ativo_minimo = NA), "ativo_minimo")
+  expect_error(cvm_painel(2099, ativo_minimo = "mil"), "ativo_minimo")
+})

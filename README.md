@@ -125,6 +125,18 @@ cvm_conferir_fontes(fontes)
 Para publicar, informe a data de download e guarde a tabela de `cvm_fontes()`
 e uma cópia da pasta `cvm_pasta_cache()`.
 
+### Comparação com a literatura
+
+A seção 9 da metodologia (`gr_metodologia()`) compara os resultados do pacote
+com os de três artigos publicados, replicando o período, a especificação e o
+tratamento de valores extremos de cada um: Viana e Lourenço (2022), Kothari
+por indústria e ano; Dias et al. (2023), Kothari com efeitos fixos de firma;
+e Medeiros et al. (2019), Roychowdhury ano a ano. Onde as definições
+coincidem, os números são praticamente os mesmos; as diferenças vêm do
+agrupamento da estimação, da winsorização, da definição do fluxo de caixa e
+da cobertura das bases comerciais. O script está em
+[`data-raw/validacao-artigos.R`](data-raw/validacao-artigos.R).
+
 ## Uso 2: layout de planilha
 
 ```r
@@ -198,6 +210,8 @@ gr_metodologia("metodologia.docx")                # versão editável em Word
 - Balanço consolidado entregue zerado não tira a prioridade do individual.
 - Só companhias Categoria A (`apenas_categoria_A = TRUE`) e, nos modelos, só
   firmas-ano com receita positiva em t e t-1 (`exigir_receita_positiva = TRUE`).
+- Firmas-ano com ativo total abaixo de R$ 1.000 (`ativo_minimo`) ficam de
+  fora: são DFPs de preenchimento, com valores simbólicos em todas as contas.
 - Instituições financeiras identificadas pelo setor ou pelo plano de contas e
   tratadas em modelo próprio; a carteira entra bruta (a provisão em
   conta-filha é somada de volta) e, quando só existe a líquida, a variação
