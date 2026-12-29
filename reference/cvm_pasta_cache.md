@@ -23,11 +23,11 @@ Caminho da pasta (texto).
 Cada DFP anual compactada tem de 9 a 14 MB (cerca de 140 MB para as DFPs
 de 2014 a 2025), e o cadastro de companhias, cerca de 1,5 MB. Arquivos
 desatualizados são substituídos pela versão nova, e não acumulados (ver
-[`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md)).
+[`cvm_baixar_dfp()`](https://alexsandroprado.site/mager/reference/cvm_baixar_dfp.md)).
 Para ver o que está guardado, use
-[`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md);
+[`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md);
 para remover arquivos,
-[`cvm_limpar_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_limpar_cache.md).
+[`cvm_limpar_cache()`](https://alexsandroprado.site/mager/reference/cvm_limpar_cache.md).
 
 ## Exemplos
 

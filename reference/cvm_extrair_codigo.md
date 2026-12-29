@@ -23,7 +23,7 @@ cvm_extrair_codigo(df, codigo, exercicio = "ultimo")
 - df:
 
   Demonstração lida por
-  [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md).
+  [`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md).
 
 - codigo:
 

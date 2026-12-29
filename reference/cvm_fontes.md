@@ -2,15 +2,15 @@
 
 Lista os arquivos da CVM (DFP de cada ano e cadastro de companhias) de
 que vieram os dados de um painel
-([`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md),
-[`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md))
+([`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md),
+[`cvm_painel_financeiras()`](https://alexsandroprado.site/mager/reference/cvm_painel_financeiras.md))
 ou de um resultado
-([`gr_estimar_todos()`](https://alexsandroprado.github.io/mager/reference/gr_estimar_todos.md),
-[`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md),
-[`gr_testar_modelos()`](https://alexsandroprado.github.io/mager/reference/gr_testar_modelos.md),
-[`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md)
+([`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md),
+[`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md),
+[`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md),
+[`gr_layout_estimar()`](https://alexsandroprado.site/mager/reference/gr_layout_estimar.md)
 com um layout exportado por
-[`cvm_exportar_layout()`](https://alexsandroprado.github.io/mager/reference/cvm_exportar_layout.md)),
+[`cvm_exportar_layout()`](https://alexsandroprado.site/mager/reference/cvm_exportar_layout.md)),
 com o identificador (MD5) da versão de cada arquivo. Sem `x`, descreve
 os arquivos guardados em `pasta`.
 
@@ -30,7 +30,7 @@ cvm_fontes(x = NULL, pasta = cvm_pasta_cache())
 - pasta:
 
   Pasta dos arquivos, usada quando `x` é `NULL`. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 ## Valor
 
@@ -50,17 +50,17 @@ reproduzida:
 
 - informe no trabalho a data de download e guarde a tabela de
   `cvm_fontes()` (ela também vai para a aba `fontes_cvm` de
-  [`gr_exportar_resultados()`](https://alexsandroprado.github.io/mager/reference/gr_exportar_resultados.md));
+  [`gr_exportar_resultados()`](https://alexsandroprado.site/mager/reference/gr_exportar_resultados.md));
 
 - guarde uma cópia da pasta dos arquivos
-  ([`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md))
+  ([`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md))
   ou, ao menos, dos arquivos listados;
 
 - durante o projeto, para que os arquivos não sejam atualizados, use
   `options(MAGER.max_idade_dias = Inf)`;
 
 - quem for replicar pode conferir, com
-  [`cvm_conferir_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_conferir_fontes.md),
+  [`cvm_conferir_fontes()`](https://alexsandroprado.site/mager/reference/cvm_conferir_fontes.md),
   se tem exatamente as mesmas versões dos arquivos.
 
 ## Exemplos
@@ -70,7 +70,7 @@ cvm_fontes(pasta = tempdir())
 #> # A tibble: 1 × 6
 #>   arquivo        ano tamanho_bytes md5   baixado_em          conferido_em       
 #>   <chr>        <int>         <dbl> <chr> <dttm>              <dttm>             
-#> 1 cad_cia_abe…    NA       1497304 3fa3… 2026-12-29 13:49:47 2026-12-29 13:49:47
+#> 1 cad_cia_abe…    NA       1497304 3fa3… 2026-12-29 13:53:59 2026-12-29 13:53:59
 if (FALSE) { # \dontrun{
 painel <- cvm_painel(2014:2025)
 cvm_fontes(painel)

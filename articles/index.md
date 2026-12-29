@@ -3,4 +3,4 @@
 ### Metodologia
 
 - [Metodologia do pacote
-  MAGER](https://alexsandroprado.github.io/mager/articles/metodologia.md):
+  MAGER](https://alexsandroprado.site/mager/articles/metodologia.md):

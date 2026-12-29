@@ -1,11 +1,11 @@
 # Estima todos os modelos a partir do layout preenchido
 
 Lê as abas `empresas` e `bancos` do layout
-([`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md))
+([`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md))
 e estima, respectivamente, todos os modelos de accruals
-([`gr_estimar_todos()`](https://alexsandroprado.github.io/mager/reference/gr_estimar_todos.md))
+([`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md))
 e o modelo de PCLD discricionária
-([`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md)).
+([`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md)).
 Abas vazias são ignoradas.
 
 ## Uso
@@ -36,7 +36,7 @@ gr_layout_estimar(
 - arquivo_saida:
 
   Se informado, grava os resultados em Excel com
-  [`gr_exportar_resultados()`](https://alexsandroprado.github.io/mager/reference/gr_exportar_resultados.md).
+  [`gr_exportar_resultados()`](https://alexsandroprado.site/mager/reference/gr_exportar_resultados.md).
 
 - exigir_receita_positiva:
 

@@ -16,7 +16,7 @@ gr_jones(dados, grupos = c("setor", "ano"), n_min = 10, intercepto = TRUE)
 - dados:
 
   Painel preparado por
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md).
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md).
 
 - grupos:
 
@@ -44,7 +44,7 @@ setor-ano supõe que firmas do mesmo setor e ano compartilham a mesma
 "tecnologia" de geração de accruals (DeFond e Jiambalvo, 1994).
 Limitação conhecida: o modelo trata toda a receita como não
 discricionária, o que motivou o Jones Modificado
-([`gr_jones_modificado()`](https://alexsandroprado.github.io/mager/reference/gr_jones_modificado.md)).
+([`gr_jones_modificado()`](https://alexsandroprado.site/mager/reference/gr_jones_modificado.md)).
 
 A especificação original de Jones (1991) não tem intercepto; aqui ele é
 incluído por padrão, como em Kothari, Leone e Wasley (2005). Use

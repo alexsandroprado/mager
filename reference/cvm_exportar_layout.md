@@ -1,15 +1,15 @@
 # Exporta os dados da CVM no formato do layout
 
 Monta os painéis de empresas
-([`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md))
+([`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md))
 e de instituições financeiras
-([`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md))
+([`cvm_painel_financeiras()`](https://alexsandroprado.site/mager/reference/cvm_painel_financeiras.md))
 e grava-os no formato do layout de
-[`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md).
+[`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md).
 O arquivo pode ser conferido, completado (por exemplo, com carteira e
 PCLD de bancos obtidas no IF.data) ou corrigido antes de ser estimado
 com
-[`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md).
+[`gr_layout_estimar()`](https://alexsandroprado.site/mager/reference/gr_layout_estimar.md).
 
 ## Uso
 
@@ -45,7 +45,7 @@ cvm_exportar_layout(
 - tipo:
 
   `"con_ind"` (padrão), `"con"` ou `"ind"`. Ver
-  [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md).
+  [`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md).
 
 - apenas_categoria_A:
 
@@ -58,13 +58,13 @@ cvm_exportar_layout(
 - pasta:
 
   Pasta dos arquivos. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 - baixar:
 
   Se `TRUE`, baixa os arquivos que faltarem e atualiza os desatualizados
   (ver
-  [`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md)).
+  [`cvm_baixar_dfp()`](https://alexsandroprado.site/mager/reference/cvm_baixar_dfp.md)).
 
 - sobrescrever:
 
@@ -90,7 +90,7 @@ Lista com os painéis `empresas` e `bancos` (invisível).
 ## Detalhes
 
 Os argumentos `valores` e `ativo_minimo` têm o mesmo efeito que em
-[`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md);
+[`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md);
 `valores` vale só para a aba `empresas`, pois o painel de instituições
 financeiras usa sempre os valores originais.
 

@@ -27,7 +27,7 @@ cvm_baixar_dfp(
 - pasta:
 
   Pasta onde guardar os arquivos. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 - sobrescrever:
 
@@ -63,7 +63,7 @@ Para mudar o prazo em todas as funções, use
 Cada download bem-sucedido é anotado no arquivo `MAGER_downloads.csv` da
 pasta (data e hora, endereço, tamanho e MD5), e os painéis guardam a
 lista dos arquivos usados (ver
-[`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)).
+[`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)).
 
 ## Exemplos
 

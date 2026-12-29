@@ -4,7 +4,7 @@ Extrai, pela descrição das contas, a carteira de crédito, a despesa de
 provisão para créditos de liquidação duvidosa (PCLD) e o lucro das
 instituições financeiras. Os códigos de conta de bancos não são
 padronizados entre instituições, por isso a busca é por descrição (ver
-[`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md)).
+[`cvm_extrair_conta()`](https://alexsandroprado.site/mager/reference/cvm_extrair_conta.md)).
 
 ## Uso
 
@@ -33,23 +33,23 @@ cvm_painel_financeiras(
 
   Códigos CVM das instituições. Se `NULL`, todas as companhias (as que
   não tiverem carteira serão descartadas em
-  [`gr_preparar_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_preparar_dllp.md)).
+  [`gr_preparar_dllp()`](https://alexsandroprado.site/mager/reference/gr_preparar_dllp.md)).
 
 - tipo:
 
   `"con_ind"` (padrão), `"con"` ou `"ind"`. Ver
-  [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md).
+  [`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md).
 
 - pasta:
 
   Pasta dos arquivos. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 - baixar:
 
   Se `TRUE`, baixa os arquivos que faltarem e atualiza os desatualizados
   (ver
-  [`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md)).
+  [`cvm_baixar_dfp()`](https://alexsandroprado.site/mager/reference/cvm_baixar_dfp.md)).
 
 - ativo_minimo:
 
@@ -76,7 +76,7 @@ Bradesco até 2019, Itaú até 2017), é ela que entra, e a coluna
 `carteira_liquida` registra a base; quando a base muda entre dois anos
 (Banco do Brasil em 2020), a variação da carteira daquele ano não é
 calculada em
-[`gr_preparar_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_preparar_dllp.md).
+[`gr_preparar_dllp()`](https://alexsandroprado.site/mager/reference/gr_preparar_dllp.md).
 A categoria "Empréstimos e Recebíveis" do IAS 39, que mistura clientes,
 instituições financeiras e outros recebíveis, não é usada. A PCLD é
 buscada primeiro nas linhas específicas de crédito, no singular ou no
@@ -98,11 +98,11 @@ final do lucro vem zerada, usa-se o lucro das operações continuadas.
 Exercícios que não cobrem 12 meses têm PCLD e lucro anulados, e
 firmas-ano com ativo total abaixo de `ativo_minimo` são excluídas, como
 em
-[`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md).
+[`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md).
 Para estudos sobre bancos, o IF.data do Banco Central é a fonte mais
 adequada para carteira e PCLD; esses dados podem ser inseridos no layout
 (ver
-[`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)).
+[`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md)).
 
 ## Exemplos
 

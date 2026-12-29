@@ -4,10 +4,10 @@ Cria um arquivo Excel com as abas `instrucoes`, `empresas` (dados para
 os modelos de accruals), `bancos` (dados para o modelo de PCLD
 discricionária) e `dicionario` (descrição de cada coluna e conta
 correspondente na DFP). Depois de preenchido, o arquivo é lido por
-[`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md).
+[`gr_layout_estimar()`](https://alexsandroprado.site/mager/reference/gr_layout_estimar.md).
 O layout permite usar dados de outras fontes (Economatica, Refinitiv,
 IF.data) ou completar e corrigir os dados da CVM exportados por
-[`cvm_exportar_layout()`](https://alexsandroprado.github.io/mager/reference/cvm_exportar_layout.md).
+[`cvm_exportar_layout()`](https://alexsandroprado.site/mager/reference/cvm_exportar_layout.md).
 
 ## Uso
 
@@ -28,7 +28,7 @@ gr_layout_modelo(
 - exemplo:
 
   Se `TRUE`, preenche as abas com dados simulados de
-  [`gr_dados_exemplo()`](https://alexsandroprado.github.io/mager/reference/gr_dados_exemplo.md).
+  [`gr_dados_exemplo()`](https://alexsandroprado.site/mager/reference/gr_dados_exemplo.md).
 
 - sobrescrever:
 

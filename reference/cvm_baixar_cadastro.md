@@ -22,7 +22,7 @@ cvm_baixar_cadastro(
 - pasta:
 
   Pasta onde guardar os arquivos. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 - sobrescrever:
 

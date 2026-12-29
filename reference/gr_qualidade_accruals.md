@@ -1,9 +1,9 @@
 # Qualidade dos accruals (Dechow e Dichev, 2002)
 
 Desvio-padrão dos resíduos de
-[`gr_dechow_dichev()`](https://alexsandroprado.github.io/mager/reference/gr_dechow_dichev.md)
+[`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md)
 (ou de
-[`gr_mcnichols()`](https://alexsandroprado.github.io/mager/reference/gr_mcnichols.md),
+[`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md),
 com `coluna = "da_mcnichols"`). Valores maiores indicam pior qualidade
 dos accruals.
 
@@ -23,9 +23,9 @@ gr_qualidade_accruals(
 - residuos:
 
   Resultado de
-  [`gr_dechow_dichev()`](https://alexsandroprado.github.io/mager/reference/gr_dechow_dichev.md)
+  [`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md)
   ou
-  [`gr_mcnichols()`](https://alexsandroprado.github.io/mager/reference/gr_mcnichols.md),
+  [`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md),
   ou qualquer tabela com `firma`, `ano` e a coluna de resíduos.
 
 - n_min_anos:

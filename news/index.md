@@ -6,15 +6,15 @@ Primeira versão.
 
 ### Dados da CVM
 
-- [`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md)
+- [`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md)
   e
-  [`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md)
+  [`cvm_painel_financeiras()`](https://alexsandroprado.site/mager/reference/cvm_painel_financeiras.md)
   baixam as Demonstrações Financeiras Padronizadas (DFP) da CVM e montam
   painéis firma-ano de empresas e de instituições financeiras, com
   correção da escala monetária, tratamento de exercícios irregulares e
   de linhas repetidas.
 - Com `valores = "reapresentados"`,
-  [`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md)
+  [`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md)
   usa os valores reapresentados no comparativo da DFP do ano seguinte,
   em vez dos originais (padrão).
 - Firmas-ano com ativo total abaixo de `ativo_minimo` (padrão: R\$
@@ -22,14 +22,14 @@ Primeira versão.
   simbólicos em todas as contas, que dominariam as regressões estimadas
   sem winsorização.
 - Leitura e auditoria das contas:
-  [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md),
-  [`cvm_extrair_codigo()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_codigo.md),
-  [`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md)
+  [`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md),
+  [`cvm_extrair_codigo()`](https://alexsandroprado.site/mager/reference/cvm_extrair_codigo.md),
+  [`cvm_extrair_conta()`](https://alexsandroprado.site/mager/reference/cvm_extrair_conta.md)
   e
-  [`cvm_auditar_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_auditar_conta.md).
-- [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md)
+  [`cvm_auditar_conta()`](https://alexsandroprado.site/mager/reference/cvm_auditar_conta.md).
+- [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md)
   indica onde os arquivos baixados ficam guardados, e
-  [`cvm_limpar_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_limpar_cache.md)
+  [`cvm_limpar_cache()`](https://alexsandroprado.site/mager/reference/cvm_limpar_cache.md)
   apaga-os (todos ou de anos escolhidos), mostrando o espaço liberado.
 
 ### Modelos
@@ -38,28 +38,28 @@ Primeira versão.
   Wasley, Kang e Sivaramakrishnan, Dechow e Dichev, McNichols e Paulo
   (2007); atividades reais anormais de Roychowdhury (2006); provisão
   discricionária de instituições financeiras
-  ([`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md)).
-- [`gr_estimar_todos()`](https://alexsandroprado.github.io/mager/reference/gr_estimar_todos.md)
+  ([`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md)).
+- [`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md)
   estima todos os modelos, e
-  [`gr_tabela()`](https://alexsandroprado.github.io/mager/reference/gr_tabela.md)
+  [`gr_tabela()`](https://alexsandroprado.site/mager/reference/gr_tabela.md)
   gera a tabela de coeficientes, com erros-padrão agrupados por firma e
   correção para amostras pequenas (HC1).
-- [`gr_testar_modelos()`](https://alexsandroprado.github.io/mager/reference/gr_testar_modelos.md):
+- [`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md):
   testes de especificação e de poder dos modelos (Dechow, Sloan e
   Sweeney, 1995; Kothari, Leone e Wasley, 2005).
 
 ### Dados de outras fontes e exportação
 
 - Layout de planilha para dados de outras fontes
-  ([`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)
+  ([`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md)
   e
-  [`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md));
-  [`cvm_exportar_layout()`](https://alexsandroprado.github.io/mager/reference/cvm_exportar_layout.md)
+  [`gr_layout_estimar()`](https://alexsandroprado.site/mager/reference/gr_layout_estimar.md));
+  [`cvm_exportar_layout()`](https://alexsandroprado.site/mager/reference/cvm_exportar_layout.md)
   grava os dados da CVM nesse formato, com as mesmas opções de
-  [`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md).
-- [`gr_exportar_resultados()`](https://alexsandroprado.github.io/mager/reference/gr_exportar_resultados.md)
+  [`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md).
+- [`gr_exportar_resultados()`](https://alexsandroprado.site/mager/reference/gr_exportar_resultados.md)
   grava os resultados em Excel, e
-  [`gr_salvar_duckdb()`](https://alexsandroprado.github.io/mager/reference/gr_salvar_duckdb.md),
+  [`gr_salvar_duckdb()`](https://alexsandroprado.site/mager/reference/gr_salvar_duckdb.md),
   em um banco DuckDB.
 
 ### Reprodutibilidade
@@ -67,16 +67,16 @@ Primeira versão.
 - Cada download fica anotado em `MAGER_downloads.csv`, e painéis e
   resultados guardam os arquivos da CVM usados, com a data do download e
   o MD5 de cada um
-  ([`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)
+  ([`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)
   e aba `fontes_cvm` das planilhas exportadas).
-  [`cvm_conferir_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_conferir_fontes.md)
+  [`cvm_conferir_fontes()`](https://alexsandroprado.site/mager/reference/cvm_conferir_fontes.md)
   verifica se os arquivos de uma pasta são as mesmas versões usadas numa
   pesquisa.
 
 ### Documentação
 
 - Metodologia em vinheta
-  ([`gr_metodologia()`](https://alexsandroprado.github.io/mager/reference/gr_metodologia.md),
+  ([`gr_metodologia()`](https://alexsandroprado.site/mager/reference/gr_metodologia.md),
   também em Word), com a comparação dos resultados do pacote com três
   artigos publicados (Viana e Lourenço, 2022; Dias et al., 2023;
   Medeiros et al., 2019); o script da comparação está em

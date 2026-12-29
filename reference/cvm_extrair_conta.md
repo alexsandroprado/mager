@@ -24,7 +24,7 @@ cvm_extrair_conta(
 - df:
 
   Demonstração lida por
-  [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md).
+  [`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md).
 
 - padrao:
 

@@ -25,12 +25,12 @@ gr_dllp(
 
   Painel de instituições financeiras ou, com `preparar = FALSE`, o
   resultado de
-  [`gr_preparar_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_preparar_dllp.md).
+  [`gr_preparar_dllp()`](https://alexsandroprado.site/mager/reference/gr_preparar_dllp.md).
 
 - preparar:
 
   Se `TRUE`, aplica
-  [`gr_preparar_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_preparar_dllp.md)
+  [`gr_preparar_dllp()`](https://alexsandroprado.site/mager/reference/gr_preparar_dllp.md)
   antes.
 
 - pcld_positiva:

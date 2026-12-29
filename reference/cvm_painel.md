@@ -3,7 +3,7 @@
 Baixa (se necessário) e lê as DFPs dos anos pedidos e monta um painel
 com uma linha por companhia e ano, com as contas usadas pelos modelos de
 accruals, já no formato do layout (ver
-[`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)).
+[`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md)).
 
 ## Uso
 
@@ -32,7 +32,7 @@ cvm_painel(
 - tipo:
 
   `"con_ind"` (padrão), `"con"` ou `"ind"`. Ver
-  [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md).
+  [`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md).
 
 - apenas_categoria_A:
 
@@ -41,13 +41,13 @@ cvm_painel(
 - pasta:
 
   Pasta dos arquivos. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 - baixar:
 
   Se `TRUE`, baixa os arquivos que faltarem e atualiza os desatualizados
   (ver
-  [`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md)).
+  [`cvm_baixar_dfp()`](https://alexsandroprado.site/mager/reference/cvm_baixar_dfp.md)).
 
 - valores:
 
@@ -66,14 +66,14 @@ cvm_painel(
 
 Tibble com uma linha por firma-ano. O atributo `fontes_cvm` lista os
 arquivos da CVM usados, com o identificador da versão de cada um (ver
-[`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)).
+[`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)).
 
 ## Tratamentos aplicados
 
 - Valores em reais (coluna `ESCALA_MOEDA` aplicada).
 
 - Linhas repetidas nos arquivos da CVM lidas uma só vez (ver
-  [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md)).
+  [`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md)).
 
 - Consolidado quando existir, individual caso contrário (`tipo`).
 
@@ -96,7 +96,7 @@ arquivos da CVM usados, com o identificador da versão de cada um (ver
 - Custos (`custo_vendas`, conta 3.02) e despesas (`despesas_vendas`,
   3.04.01, e `despesas_administrativas`, 3.04.02) mantêm o sinal da DRE
   (negativos);
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md)
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md)
   usa o valor absoluto.
 
 - Companhias sem setor no cadastro são excluídas; com
@@ -109,7 +109,7 @@ arquivos da CVM usados, com o identificador da versão de cada um (ver
   BRASIL SA, código CVM 19402, informou R\$ 1 de ativo, receita, lucro e
   CFO em 2010 e 2011). Essas linhas passam pelo filtro de receita
   positiva de
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md)
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md)
   e, como o termo 1/A dos modelos explode, dominam as regressões
   estimadas sem winsorização. Como os anos vizinhos deixam de ser
   consecutivos, a firma-ano seguinte também perde as defasagens.
@@ -117,9 +117,9 @@ arquivos da CVM usados, com o identificador da versão de cada um (ver
 - `eh_financeira` marca instituições financeiras pelo setor do cadastro
   ou pelo plano de contas da DRE; elas não devem entrar nos modelos da
   família Jones (ver
-  [`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md)
+  [`cvm_painel_financeiras()`](https://alexsandroprado.site/mager/reference/cvm_painel_financeiras.md)
   e
-  [`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md)).
+  [`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md)).
 
 - `setor` agrupa holdings no setor operacional; o rótulo original fica
   em `setor_cadastro`.

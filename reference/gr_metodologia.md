@@ -28,7 +28,7 @@ Caminho do documento (invisível).
 
 Sem argumentos, abre a vinheta no navegador ou no painel de ajuda (o
 mesmo que
-[`vignette("metodologia", package = "MAGER")`](https://alexsandroprado.github.io/mager/articles/metodologia.md)).
+[`vignette("metodologia", package = "MAGER")`](https://alexsandroprado.site/mager/articles/metodologia.md)).
 Com `arquivo` terminado em `.docx`, gera uma versão editável em Word
 (requer os pacotes rmarkdown e knitr e o pandoc, já incluído no RStudio
 e no Positron).

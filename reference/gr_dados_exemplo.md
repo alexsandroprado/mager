@@ -2,7 +2,7 @@
 
 Gera um painel simulado de empresas não financeiras ou de bancos, no
 formato das abas do layout
-([`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)).
+([`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md)).
 Útil para testar as funções e entender o formato esperado. Os dados não
 representam companhias reais.
 

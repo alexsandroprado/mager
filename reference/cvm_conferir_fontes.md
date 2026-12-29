@@ -1,7 +1,7 @@
 # Confere se os arquivos da CVM são as mesmas versões de uma pesquisa
 
 Compara o MD5 dos arquivos guardados em `pasta` com o registrado em
-[`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md),
+[`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md),
 por exemplo para replicar os resultados de um trabalho publicado.
 Arquivos com MD5 diferente foram atualizados pela CVM depois da pesquisa
 original (e podem dar resultados um pouco diferentes).
@@ -17,15 +17,15 @@ cvm_conferir_fontes(fontes, pasta = cvm_pasta_cache())
 - fontes:
 
   Tabela de
-  [`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)
+  [`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)
   (também a aba `fontes_cvm` de
-  [`gr_exportar_resultados()`](https://alexsandroprado.github.io/mager/reference/gr_exportar_resultados.md),
+  [`gr_exportar_resultados()`](https://alexsandroprado.site/mager/reference/gr_exportar_resultados.md),
   lida de volta), ou um painel ou resultado do pacote.
 
 - pasta:
 
   Pasta dos arquivos a conferir. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 ## Valor
 

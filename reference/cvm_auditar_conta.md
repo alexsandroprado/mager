@@ -3,10 +3,10 @@
 Ferramenta de auditoria: para uma companhia, lista todas as linhas cuja
 descrição bate com `padrao` (e não bate com `excluir`) e informa quais
 seriam mantidas por
-[`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md)
+[`cvm_extrair_conta()`](https://alexsandroprado.site/mager/reference/cvm_extrair_conta.md)
 com os mesmos `padrao` e `excluir`, e o valor resultante. Útil para
 conferir uma amostra antes de confiar nos números. Observe que
-[`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md)
+[`cvm_painel_financeiras()`](https://alexsandroprado.site/mager/reference/cvm_painel_financeiras.md)
 usa padrões próprios (por exemplo, exclui empréstimos a instituições
 financeiras da carteira e dá prioridade às linhas específicas de crédito
 na PCLD); para reproduzir a carteira do painel, informe em `excluir` as
@@ -24,7 +24,7 @@ cvm_auditar_conta(df, cd_cvm, padrao, excluir = NULL, exercicio = "ultimo")
 - df:
 
   Demonstração lida por
-  [`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md).
+  [`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md).
 
 - cd_cvm:
 
@@ -48,7 +48,7 @@ cvm_auditar_conta(df, cd_cvm, padrao, excluir = NULL, exercicio = "ultimo")
 Tibble da classe `cvm_auditoria` com as linhas encontradas (`cd_cvm`,
 `dt_fim_exerc`, `cd_conta`, `ds_conta` e `vl_conta`). Ao ser impresso,
 mostra também as contas que
-[`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md)
+[`cvm_extrair_conta()`](https://alexsandroprado.site/mager/reference/cvm_extrair_conta.md)
 manteria e o valor resultante (atributos `mantidas` e `valor`).
 
 ## Exemplos

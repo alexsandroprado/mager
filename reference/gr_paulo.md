@@ -27,7 +27,7 @@ gr_paulo(
 - dados:
 
   Painel preparado por
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md).
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md).
 
 - grupos:
 
@@ -40,13 +40,13 @@ gr_paulo(
 - roychowdhury:
 
   Resultado de
-  [`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md)
+  [`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md)
   (com `firma`, `ano`, `ab_prod` e `ab_desp`) ou `NULL` para estimá-lo.
 
 - grupos_roychowdhury, n_min_roychowdhury:
 
   Grupos e mínimo de observações de
-  [`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md),
+  [`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md),
   quando `roychowdhury = NULL` (padrão: por setor, com pelo menos dez
   observações).
 
@@ -63,7 +63,7 @@ conservadorismo (a variação do lucro de t-1, a indicadora de variação
 negativa \\D\Delta E\\ e a interação das duas), a reversão dos accruals
 (accruals de t-1) e o gerenciamento por atividades reais (`ab_prod` e
 `ab_desp` de
-[`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md)),
+[`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md)),
 que também afeta os accruals. \\R\\ é a receita líquida em nível,
 \\Int\\ o intangível e \\E\\ o lucro líquido, de modo que \\E\_{it}\\ é
 o ROA e \\E\_{it}^2\\, o seu quadrado. O original de Paulo (2007) usa o
@@ -91,10 +91,10 @@ menos 30 observações (com 13 parâmetros, grupos menores teriam poucos
 graus de liberdade, e grupos sem nenhum recebem `NA`), e os resíduos de
 Roychowdhury, se não forem informados em `roychowdhury`, são estimados
 por
-[`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md)
+[`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md)
 também por setor, com pelo menos dez observações (`grupos_roychowdhury`
 e `n_min_roychowdhury`). Assim, eles diferem das medidas de
-[`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md)
+[`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md)
 com o padrão por setor-ano, que segue Roychowdhury (2006). O pacote não
 aplica o filtro do teste F.
 

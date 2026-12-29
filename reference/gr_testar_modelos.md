@@ -33,9 +33,9 @@ gr_testar_modelos(
 - dados:
 
   Painel firma-ano (formato de
-  [`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md)
+  [`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md)
   ou do layout) ou, se `preparar = FALSE`, o resultado de
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md).
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md).
 
 - modelos:
 
@@ -76,7 +76,7 @@ gr_testar_modelos(
 - preparar:
 
   Se `TRUE`, aplica
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md)
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md)
   antes.
 
 - exigir_receita_positiva:

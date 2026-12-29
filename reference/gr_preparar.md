@@ -1,9 +1,9 @@
 # Prepara as variáveis dos modelos de accruals
 
 Recebe um painel firma-ano com as contas em valores (o formato de
-[`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md)
+[`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md)
 ou do layout de
-[`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md))
+[`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md))
 e calcula as variáveis de todos os modelos.
 
 ## Uso

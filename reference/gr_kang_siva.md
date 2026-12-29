@@ -28,7 +28,7 @@ gr_kang_siva(
 - dados:
 
   Painel preparado por
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md).
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md).
 
 - grupos:
 
@@ -106,7 +106,7 @@ estatísticas supõem erros homocedásticos.
 
 O diagnóstico de cada grupo fica no atributo `"diagnostico"` do
 resultado (e em `$diagnostico_ks` de
-[`gr_estimar_todos()`](https://alexsandroprado.github.io/mager/reference/gr_estimar_todos.md)).
+[`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md)).
 Além disso, o instrumento das contas a receber previstas depende de
 dados de t-2, de modo que o modelo começa um ano depois dos demais. Por
 isso, costuma cobrir uma parte menor da amostra e é mais adequado como

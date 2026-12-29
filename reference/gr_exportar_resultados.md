@@ -7,11 +7,11 @@ qualidade dos accruals por firma, os coeficientes dos modelos agrupados
 fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 `instrumentos_ks`) e, se houver, a provisão discricionária dos bancos.
 Com um objeto de
-[`gr_testar_modelos()`](https://alexsandroprado.github.io/mager/reference/gr_testar_modelos.md),
+[`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md),
 grava as abas `especificacao` e `poder`. Quando os dados vieram da CVM,
 a aba `fontes_cvm` lista os arquivos usados e o identificador (MD5) da
 versão de cada um (ver
-[`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)).
+[`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)).
 
 ## Uso
 
@@ -24,11 +24,11 @@ gr_exportar_resultados(resultado, arquivo)
 - resultado:
 
   Objeto de
-  [`gr_estimar_todos()`](https://alexsandroprado.github.io/mager/reference/gr_estimar_todos.md),
-  [`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md),
-  [`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md)
+  [`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md),
+  [`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md),
+  [`gr_layout_estimar()`](https://alexsandroprado.site/mager/reference/gr_layout_estimar.md)
   ou
-  [`gr_testar_modelos()`](https://alexsandroprado.github.io/mager/reference/gr_testar_modelos.md).
+  [`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md).
 
 - arquivo:
 
@@ -44,5 +44,5 @@ Caminho do arquivo (invisível).
 res <- gr_estimar_todos(gr_dados_exemplo())
 #> Kang-Sivaramakrishnan: 0 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor >= 10 e Cragg-Donald >= 7.03).
 gr_exportar_resultados(res, tempfile(fileext = ".xlsx"))
-#> Resultados gravados em /tmp/RtmpZJGOqf/file197619f6dabf.xlsx
+#> Resultados gravados em /tmp/Rtmpip5DlB/file197c3b7fdfb4.xlsx
 ```

@@ -14,7 +14,7 @@ gr_kothari(dados, grupos = c("setor", "ano"), n_min = 10, roa = c("t", "t-1"))
 - dados:
 
   Painel preparado por
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md).
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md).
 
 - grupos:
 

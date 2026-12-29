@@ -36,13 +36,13 @@ cvm_ler_demonstracao(
 - pasta:
 
   Pasta dos arquivos. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 - baixar:
 
   Se `TRUE`, baixa o arquivo do ano caso ele não esteja na pasta ou
   esteja desatualizado (ver
-  [`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md)).
+  [`cvm_baixar_dfp()`](https://alexsandroprado.site/mager/reference/cvm_baixar_dfp.md)).
 
 ## Valor
 

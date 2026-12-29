@@ -7,8 +7,8 @@ Em fase experimental: funções e argumentos ainda podem mudar entre
 versões.
 
 Site do pacote, com a ajuda de todas as funções e a metodologia:
-<https://alexsandroprado.github.io/mager/>. Problemas e sugestões podem
-ser registrados nas
+<https://alexsandroprado.site/mager/>. Problemas e sugestões podem ser
+registrados nas
 [issues](https://github.com/alexsandroprado/mager/issues) do
 repositório.
 
@@ -21,15 +21,15 @@ da CVM antes da estimação.
 
 | Modelo | Função | Referência |
 |----|----|----|
-| Jones | [`gr_jones()`](https://alexsandroprado.github.io/mager/reference/gr_jones.md) | Jones (1991) |
-| Jones Modificado | [`gr_jones_modificado()`](https://alexsandroprado.github.io/mager/reference/gr_jones_modificado.md) | Dechow, Sloan e Sweeney (1995) |
-| Desempenho (ROA) | [`gr_kothari()`](https://alexsandroprado.github.io/mager/reference/gr_kothari.md) | Kothari, Leone e Wasley (2005) |
-| Variáveis instrumentais | [`gr_kang_siva()`](https://alexsandroprado.github.io/mager/reference/gr_kang_siva.md) | Kang e Sivaramakrishnan (1995) |
-| Qualidade dos accruals | [`gr_dechow_dichev()`](https://alexsandroprado.github.io/mager/reference/gr_dechow_dichev.md), [`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md) | Dechow e Dichev (2002) |
-| DD com regressores de Jones | [`gr_mcnichols()`](https://alexsandroprado.github.io/mager/reference/gr_mcnichols.md) | McNichols (2002) |
-| Atividades reais anormais | [`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md) | Roychowdhury (2006) |
-| Accruals com controle das atividades reais | [`gr_paulo()`](https://alexsandroprado.github.io/mager/reference/gr_paulo.md) | Paulo (2007) |
-| PCLD discricionária (bancos) | [`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md) | Beatty, Ke e Petroni (2002) |
+| Jones | [`gr_jones()`](https://alexsandroprado.site/mager/reference/gr_jones.md) | Jones (1991) |
+| Jones Modificado | [`gr_jones_modificado()`](https://alexsandroprado.site/mager/reference/gr_jones_modificado.md) | Dechow, Sloan e Sweeney (1995) |
+| Desempenho (ROA) | [`gr_kothari()`](https://alexsandroprado.site/mager/reference/gr_kothari.md) | Kothari, Leone e Wasley (2005) |
+| Variáveis instrumentais | [`gr_kang_siva()`](https://alexsandroprado.site/mager/reference/gr_kang_siva.md) | Kang e Sivaramakrishnan (1995) |
+| Qualidade dos accruals | [`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md), [`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md) | Dechow e Dichev (2002) |
+| DD com regressores de Jones | [`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md) | McNichols (2002) |
+| Atividades reais anormais | [`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md) | Roychowdhury (2006) |
+| Accruals com controle das atividades reais | [`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md) | Paulo (2007) |
+| PCLD discricionária (bancos) | [`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md) | Beatty, Ke e Petroni (2002) |
 
 ## Instalação
 
@@ -96,11 +96,11 @@ gr_salvar_duckdb("gerenciamento.duckdb", painel = painel, resultado = res, banco
 ```
 
 Os arquivos baixados ficam em
-[`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md)
+[`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md)
 (cerca de 140 MB para as DFPs de 2014 a 2025). Para usar outra pasta,
 defina `options(MAGER.pasta = "minha/pasta")`; para apagar os arquivos,
 use
-[`cvm_limpar_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_limpar_cache.md).
+[`cvm_limpar_cache()`](https://alexsandroprado.site/mager/reference/cvm_limpar_cache.md).
 A CVM continua atualizando os arquivos depois de publicados (entregas
 tardias e reapresentações): as DFPs dos últimos cinco anos são
 regravadas toda semana e o cadastro, todo dia. Por isso, quando um
@@ -131,14 +131,14 @@ cvm_conferir_fontes(fontes)
 ```
 
 Para publicar, informe a data de download e guarde a tabela de
-[`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)
+[`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)
 e uma cópia da pasta
-[`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+[`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 ### Comparação com a literatura
 
 A seção 9 da metodologia
-([`gr_metodologia()`](https://alexsandroprado.github.io/mager/reference/gr_metodologia.md))
+([`gr_metodologia()`](https://alexsandroprado.site/mager/reference/gr_metodologia.md))
 compara os resultados do pacote com os de três artigos publicados,
 replicando o período, a especificação e o tratamento de valores extremos
 de cada um: Viana e Lourenço (2022), Kothari por indústria e ano; Dias

@@ -16,13 +16,13 @@ cvm_ler_cadastro(pasta = cvm_pasta_cache(), baixar = TRUE)
 - pasta:
 
   Pasta onde guardar os arquivos. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 - baixar:
 
   Se `TRUE`, baixa o cadastro caso ele não esteja na pasta ou esteja
   desatualizado (ver
-  [`cvm_baixar_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_cadastro.md)).
+  [`cvm_baixar_cadastro()`](https://alexsandroprado.site/mager/reference/cvm_baixar_cadastro.md)).
 
 ## Valor
 

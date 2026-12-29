@@ -1,9 +1,9 @@
 # Prepara as variáveis do modelo de PCLD discricionária
 
 Calcula as variáveis do modelo de
-[`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md)
-a partir de um painel de instituições financeiras (formato de
-[`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md)
+[`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md) a
+partir de um painel de instituições financeiras (formato de
+[`cvm_painel_financeiras()`](https://alexsandroprado.site/mager/reference/cvm_painel_financeiras.md)
 ou da aba `bancos` do layout).
 
 ## Uso

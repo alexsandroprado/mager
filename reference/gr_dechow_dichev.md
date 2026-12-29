@@ -5,7 +5,7 @@ WC\_{it} = b_0 + b_1 CFO\_{i,t-1} + b_2 CFO\_{it} + b_3 CFO\_{i,t+1} +
 e\_{it}\$\$ com todas as variáveis divididas pelo ativo médio de t, e
 devolve o resíduo (`residuo_dd`). A qualidade dos accruals de cada firma
 é o desvio-padrão desses resíduos ao longo do tempo
-([`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md)).
+([`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md)).
 
 ## Uso
 
@@ -18,7 +18,7 @@ gr_dechow_dichev(dados, grupos = "setor", n_min = 10)
 - dados:
 
   Painel preparado por
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md).
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md).
 
 - grupos:
 
@@ -55,9 +55,9 @@ setores-ano com menos de dez firmas: com os dados da DFP de 2014 a 2025,
 o empilhamento estima o resíduo para 3.269 das 3.272 firmas-ano
 elegíveis (AQ para 419 firmas), contra 2.715 (AQ para 361 firmas) com
 `grupos = c("setor", "ano")`. Para reproduzir Francis et al. (2005), use
-[`gr_mcnichols()`](https://alexsandroprado.github.io/mager/reference/gr_mcnichols.md)
+[`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md)
 com `grupos = c("setor", "ano")` e
-[`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md)
+[`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md)
 com `janela = 5` e `coluna = "da_mcnichols"`.
 
 ## Referências

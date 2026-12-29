@@ -5,7 +5,7 @@ Kang e Sivaramakrishnan (IV), Dechow e Dichev, McNichols, as atividades
 reais anormais de Roychowdhury e o modelo de Paulo. Também estima
 versões agrupadas (pooled) de cinco modelos, com efeitos fixos de setor
 e ano, para reportar os coeficientes numa única tabela com
-[`gr_tabela()`](https://alexsandroprado.github.io/mager/reference/gr_tabela.md).
+[`gr_tabela()`](https://alexsandroprado.site/mager/reference/gr_tabela.md).
 
 ## Uso
 
@@ -30,14 +30,14 @@ gr_estimar_todos(
 - dados:
 
   Painel firma-ano (formato de
-  [`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md)
+  [`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md)
   ou do layout) ou, com `preparar = FALSE`, o resultado de
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md).
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md).
 
 - preparar:
 
   Se `TRUE`, aplica
-  [`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md)
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md)
   antes.
 
 - exigir_receita_positiva:
@@ -93,14 +93,14 @@ Objeto da classe `gr_resultado`, uma lista com:
   `da_jones_mod`, `da_kothari`, `da_ks_iv`, `da_mcnichols`, `da_paulo`),
   resíduo de Dechow-Dichev (`residuo_dd`) e atividades reais anormais
   (`ab_prod`, `ab_desp`, `ab_cfo` e `rem`; ver
-  [`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md));
+  [`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md));
 
 - `aq`: qualidade dos accruals por firma (para a medida por firma-ano em
   janela móvel, use `gr_qualidade_accruals(res$da, janela = 5)`);
 
 - `modelos` e `vcov`: modelos agrupados e matrizes de covariância
   agrupadas por firma, usados por
-  [`gr_tabela()`](https://alexsandroprado.github.io/mager/reference/gr_tabela.md);
+  [`gr_tabela()`](https://alexsandroprado.site/mager/reference/gr_tabela.md);
 
 - `diagnostico_ks`: diagnóstico de instrumentos fracos de cada grupo do
   modelo de Kang e Sivaramakrishnan (F de cada regressor, Cragg-Donald,

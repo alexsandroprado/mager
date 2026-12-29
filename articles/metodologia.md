@@ -44,12 +44,12 @@ indireto (DFC_MI), entre outras demonstrações, nas versões consolidada e
 individual. Ademais, o setor de atividade e a categoria de registro de
 cada companhia são obtidos do cadastro de companhias abertas (CVM,
 2026b). O download e a leitura são realizados pelas funções
-[`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md),
-[`cvm_baixar_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_cadastro.md)
+[`cvm_baixar_dfp()`](https://alexsandroprado.site/mager/reference/cvm_baixar_dfp.md),
+[`cvm_baixar_cadastro()`](https://alexsandroprado.site/mager/reference/cvm_baixar_cadastro.md)
 e
-[`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md),
+[`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md),
 e o painel firma-ano é montado por
-[`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md).
+[`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md).
 Tendo em vista que a CVM continua atualizando os arquivos depois de
 publicados, em função de entregas tardias e reapresentações (em dezembro
 de 2026, os arquivos de 2022 a 2026, este último ainda parcial, haviam
@@ -265,7 +265,7 @@ companhia registrada na Categoria A, isto é, autorizada a negociar
 ações; (ii) companhia não financeira; (iii) setor de atividade informado
 no cadastro; (iv) ativo total de, no mínimo, R\$ 1.000 (argumento
 `ativo_minimo` de
-[`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md));
+[`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md));
 (v) receita positiva em t e em t-1; (vi) dados de t-1 disponíveis no
 exercício imediatamente anterior e na mesma base de consolidação; e
 (vii) grupo de estimação com, no mínimo, dez observações completas (30
@@ -512,7 +512,7 @@ bem às companhias abertas brasileiras: as séries por firma são curtas, e
 muitos grupos setor-ano têm menos de dez firmas. Por esse motivo, o
 pacote estima o modelo, por padrão, por setor, com os anos empilhados, e
 calcula a medida para firmas com, no mínimo, três resíduos
-([`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md)).
+([`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md)).
 Com os dados da CVM de 2014 a 2025, essa escolha produz resíduos para
 3.269 das 3.272 firmas-ano elegíveis e \\AQ\\ para 419 firmas, contra
 2.715 firmas-ano e 361 firmas na estimação por setor e ano. A
@@ -699,15 +699,15 @@ O Quadro 2 sintetiza os modelos implementados.
 
 | Modelo | Variável dependente | Regressores | Grupo de estimação | Função |
 |----|----|----|----|----|
-| Jones (1991) | \\TA/A\_{t-1}\\ | \\1/A\_{t-1}\\, \\\Delta REV\\, \\PPE\\ | setor-ano | [`gr_jones()`](https://alexsandroprado.github.io/mager/reference/gr_jones.md) |
-| Dechow, Sloan e Sweeney (1995) | \\TA/A\_{t-1}\\ | idem, com \\\Delta REV - \Delta REC\\ no ajuste | setor-ano | [`gr_jones_modificado()`](https://alexsandroprado.github.io/mager/reference/gr_jones_modificado.md) |
-| Kothari, Leone e Wasley (2005) | \\TA/A\_{t-1}\\ | Jones e \\ROA\\ | setor-ano | [`gr_kothari()`](https://alexsandroprado.github.io/mager/reference/gr_kothari.md) |
-| Kang e Sivaramakrishnan (1995) | \\TA/A\_{t-1}\\ | \\1/A\_{t-1}\\, \\\widehat{REC}\\, \\PPE\\ (2SLS) | setor-ano | [`gr_kang_siva()`](https://alexsandroprado.github.io/mager/reference/gr_kang_siva.md) |
-| Dechow e Dichev (2002) | \\\Delta WC/\bar A\\ | \\CFO\_{t-1}\\, \\CFO_t\\, \\CFO\_{t+1}\\ | setor | [`gr_dechow_dichev()`](https://alexsandroprado.github.io/mager/reference/gr_dechow_dichev.md) |
-| McNichols (2002) | \\\Delta WC/\bar A\\ | Dechow e Dichev, \\\Delta REV\\, \\PPE\\ | setor | [`gr_mcnichols()`](https://alexsandroprado.github.io/mager/reference/gr_mcnichols.md) |
-| Roychowdhury (2006) | \\PROD\\, \\DESP\\ e \\CFO\\ sobre \\A\_{t-1}\\ | \\1/A\_{t-1}\\ e receita (nível, variação e defasagens) | setor-ano | [`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md) |
-| Paulo (2007) | \\TA/A\_{t-1}\\ | \\R\\, \\PPE\\, \\Int\\, \\E\\, \\E^2\\, \\\Delta E\_{t-1}\\, \\D\Delta E\_{t-1}\\, interação, \\CFO\_{t-1}\\, \\TA\_{t-1}\\, \\Ab\\Prod\\, \\Ab\\Desp\\ | setor | [`gr_paulo()`](https://alexsandroprado.github.io/mager/reference/gr_paulo.md) |
-| Beatty, Ke e Petroni (2002) | \\PCLD/C\_{t-1}\\ | \\\Delta C\\, \\LAP\\, ano | amostra agrupada | [`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md) |
+| Jones (1991) | \\TA/A\_{t-1}\\ | \\1/A\_{t-1}\\, \\\Delta REV\\, \\PPE\\ | setor-ano | [`gr_jones()`](https://alexsandroprado.site/mager/reference/gr_jones.md) |
+| Dechow, Sloan e Sweeney (1995) | \\TA/A\_{t-1}\\ | idem, com \\\Delta REV - \Delta REC\\ no ajuste | setor-ano | [`gr_jones_modificado()`](https://alexsandroprado.site/mager/reference/gr_jones_modificado.md) |
+| Kothari, Leone e Wasley (2005) | \\TA/A\_{t-1}\\ | Jones e \\ROA\\ | setor-ano | [`gr_kothari()`](https://alexsandroprado.site/mager/reference/gr_kothari.md) |
+| Kang e Sivaramakrishnan (1995) | \\TA/A\_{t-1}\\ | \\1/A\_{t-1}\\, \\\widehat{REC}\\, \\PPE\\ (2SLS) | setor-ano | [`gr_kang_siva()`](https://alexsandroprado.site/mager/reference/gr_kang_siva.md) |
+| Dechow e Dichev (2002) | \\\Delta WC/\bar A\\ | \\CFO\_{t-1}\\, \\CFO_t\\, \\CFO\_{t+1}\\ | setor | [`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md) |
+| McNichols (2002) | \\\Delta WC/\bar A\\ | Dechow e Dichev, \\\Delta REV\\, \\PPE\\ | setor | [`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md) |
+| Roychowdhury (2006) | \\PROD\\, \\DESP\\ e \\CFO\\ sobre \\A\_{t-1}\\ | \\1/A\_{t-1}\\ e receita (nível, variação e defasagens) | setor-ano | [`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md) |
+| Paulo (2007) | \\TA/A\_{t-1}\\ | \\R\\, \\PPE\\, \\Int\\, \\E\\, \\E^2\\, \\\Delta E\_{t-1}\\, \\D\Delta E\_{t-1}\\, interação, \\CFO\_{t-1}\\, \\TA\_{t-1}\\, \\Ab\\Prod\\, \\Ab\\Desp\\ | setor | [`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md) |
+| Beatty, Ke e Petroni (2002) | \\PCLD/C\_{t-1}\\ | \\\Delta C\\, \\LAP\\, ano | amostra agrupada | [`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md) |
 
 Fonte: elaborado pelo autor (2026).
 
@@ -726,7 +726,7 @@ há observações incompletas no grupo.
 Para fins de apresentação dos coeficientes, o pacote estima,
 adicionalmente, versões agrupadas (*pooled*) dos modelos, com efeitos
 fixos de setor e de ano
-([`gr_tabela()`](https://alexsandroprado.github.io/mager/reference/gr_tabela.md)).
+([`gr_tabela()`](https://alexsandroprado.site/mager/reference/gr_tabela.md)).
 Como a mesma companhia aparece em vários anos, os resíduos são
 correlacionados dentro da firma, e os erros-padrão convencionais de
 mínimos quadrados subestimam a incerteza das estimativas (Petersen,
@@ -744,7 +744,7 @@ agrupadas servem apenas para relatório e diagnóstico, e os *accruals*
 discricionários utilizados nas análises são os das regressões por grupo.
 
 O pacote permite, ainda, avaliar a especificação e o poder dos modelos
-([`gr_testar_modelos()`](https://alexsandroprado.github.io/mager/reference/gr_testar_modelos.md)),
+([`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md)),
 com o desenho de Dechow, Sloan e Sweeney (1995) na versão de Kothari,
 Leone e Wasley (2005) para modelos estimados em *cross-section*. No
 teste de especificação, sorteiam-se 250 amostras de 100 firmas-ano,
@@ -1213,18 +1213,18 @@ possa ser reproduzida, o pacote anota cada download na pasta dos
 arquivos e associa a cada painel e resultado a lista dos arquivos
 utilizados, com a data do download e o código MD5 que identifica a
 versão de cada arquivo
-([`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)).
+([`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)).
 Essa lista é gravada na aba `fontes_cvm` de
-[`gr_exportar_resultados()`](https://alexsandroprado.github.io/mager/reference/gr_exportar_resultados.md)
+[`gr_exportar_resultados()`](https://alexsandroprado.site/mager/reference/gr_exportar_resultados.md)
 e na planilha de
-[`cvm_exportar_layout()`](https://alexsandroprado.github.io/mager/reference/cvm_exportar_layout.md).
+[`cvm_exportar_layout()`](https://alexsandroprado.site/mager/reference/cvm_exportar_layout.md).
 Recomenda-se, assim, (i) informar no trabalho a data de download dos
 dados; (ii) guardar a tabela de fontes e uma cópia da pasta dos arquivos
-([`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md));
+([`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md));
 e (iii) durante o projeto, impedir a atualização automática dos arquivos
 com `options(MAGER.max_idade_dias = Inf)`. Quem for replicar o estudo
 pode verificar, com
-[`cvm_conferir_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_conferir_fontes.md),
+[`cvm_conferir_fontes()`](https://alexsandroprado.site/mager/reference/cvm_conferir_fontes.md),
 se dispõe exatamente das mesmas versões dos arquivos:
 
 ``` r

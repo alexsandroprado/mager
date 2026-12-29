@@ -3,7 +3,7 @@
 Apaga da pasta de cache as DFPs dos anos indicados (todas, por padrão)
 e, se pedido, o cadastro de companhias, junto com as anotações
 correspondentes no registro de downloads (ver
-[`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)).
+[`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)).
 Quando a pasta fica vazia, ela também é removida. Os arquivos são
 baixados de novo quando forem necessários.
 
@@ -32,7 +32,7 @@ cvm_limpar_cache(
 - pasta:
 
   Pasta dos arquivos. Padrão:
-  [`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md).
+  [`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md).
 
 - perguntar:
 
@@ -46,7 +46,7 @@ Vetor com os caminhos dos arquivos removidos, de forma invisível.
 ## Detalhes
 
 Antes de limpar, guarde a tabela de
-[`cvm_fontes()`](https://alexsandroprado.github.io/mager/reference/cvm_fontes.md)
+[`cvm_fontes()`](https://alexsandroprado.site/mager/reference/cvm_fontes.md)
 dos resultados que precisarão ser reproduzidos: com os arquivos
 apagados, a versão usada só poderá ser conferida contra uma cópia
 guardada à parte.

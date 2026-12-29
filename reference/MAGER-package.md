@@ -8,60 +8,59 @@ da CVM ou com dados de outras fontes inseridos por um layout de
 planilha. O pacote tem três grupos de funções.
 
 **Dados da CVM** (prefixo `cvm_`):
-[`cvm_baixar_dfp()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_dfp.md),
-[`cvm_baixar_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_baixar_cadastro.md),
-[`cvm_ler_cadastro()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_cadastro.md),
-[`cvm_ler_demonstracao()`](https://alexsandroprado.github.io/mager/reference/cvm_ler_demonstracao.md),
-[`cvm_extrair_codigo()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_codigo.md),
-[`cvm_extrair_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_extrair_conta.md),
-[`cvm_auditar_conta()`](https://alexsandroprado.github.io/mager/reference/cvm_auditar_conta.md),
-[`cvm_painel()`](https://alexsandroprado.github.io/mager/reference/cvm_painel.md),
-[`cvm_painel_financeiras()`](https://alexsandroprado.github.io/mager/reference/cvm_painel_financeiras.md)
+[`cvm_baixar_dfp()`](https://alexsandroprado.site/mager/reference/cvm_baixar_dfp.md),
+[`cvm_baixar_cadastro()`](https://alexsandroprado.site/mager/reference/cvm_baixar_cadastro.md),
+[`cvm_ler_cadastro()`](https://alexsandroprado.site/mager/reference/cvm_ler_cadastro.md),
+[`cvm_ler_demonstracao()`](https://alexsandroprado.site/mager/reference/cvm_ler_demonstracao.md),
+[`cvm_extrair_codigo()`](https://alexsandroprado.site/mager/reference/cvm_extrair_codigo.md),
+[`cvm_extrair_conta()`](https://alexsandroprado.site/mager/reference/cvm_extrair_conta.md),
+[`cvm_auditar_conta()`](https://alexsandroprado.site/mager/reference/cvm_auditar_conta.md),
+[`cvm_painel()`](https://alexsandroprado.site/mager/reference/cvm_painel.md),
+[`cvm_painel_financeiras()`](https://alexsandroprado.site/mager/reference/cvm_painel_financeiras.md)
 e
-[`cvm_exportar_layout()`](https://alexsandroprado.github.io/mager/reference/cvm_exportar_layout.md).
+[`cvm_exportar_layout()`](https://alexsandroprado.site/mager/reference/cvm_exportar_layout.md).
 
 **Modelos** (prefixo `gr_`):
-[`gr_preparar()`](https://alexsandroprado.github.io/mager/reference/gr_preparar.md),
-[`gr_jones()`](https://alexsandroprado.github.io/mager/reference/gr_jones.md),
-[`gr_jones_modificado()`](https://alexsandroprado.github.io/mager/reference/gr_jones_modificado.md),
-[`gr_kothari()`](https://alexsandroprado.github.io/mager/reference/gr_kothari.md),
-[`gr_kang_siva()`](https://alexsandroprado.github.io/mager/reference/gr_kang_siva.md),
-[`gr_dechow_dichev()`](https://alexsandroprado.github.io/mager/reference/gr_dechow_dichev.md),
-[`gr_qualidade_accruals()`](https://alexsandroprado.github.io/mager/reference/gr_qualidade_accruals.md),
-[`gr_mcnichols()`](https://alexsandroprado.github.io/mager/reference/gr_mcnichols.md),
-[`gr_roychowdhury()`](https://alexsandroprado.github.io/mager/reference/gr_roychowdhury.md),
-[`gr_paulo()`](https://alexsandroprado.github.io/mager/reference/gr_paulo.md),
-[`gr_estimar_todos()`](https://alexsandroprado.github.io/mager/reference/gr_estimar_todos.md),
-[`gr_testar_modelos()`](https://alexsandroprado.github.io/mager/reference/gr_testar_modelos.md)
+[`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md),
+[`gr_jones()`](https://alexsandroprado.site/mager/reference/gr_jones.md),
+[`gr_jones_modificado()`](https://alexsandroprado.site/mager/reference/gr_jones_modificado.md),
+[`gr_kothari()`](https://alexsandroprado.site/mager/reference/gr_kothari.md),
+[`gr_kang_siva()`](https://alexsandroprado.site/mager/reference/gr_kang_siva.md),
+[`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md),
+[`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md),
+[`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md),
+[`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md),
+[`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md),
+[`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md),
+[`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md)
 (testes de especificação e de poder),
-[`gr_preparar_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_preparar_dllp.md),
-[`gr_dllp()`](https://alexsandroprado.github.io/mager/reference/gr_dllp.md)
-e
-[`gr_tabela()`](https://alexsandroprado.github.io/mager/reference/gr_tabela.md).
+[`gr_preparar_dllp()`](https://alexsandroprado.site/mager/reference/gr_preparar_dllp.md),
+[`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md) e
+[`gr_tabela()`](https://alexsandroprado.site/mager/reference/gr_tabela.md).
 
 **Layout de planilha**:
-[`gr_layout_modelo()`](https://alexsandroprado.github.io/mager/reference/gr_layout_modelo.md)
+[`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md)
 gera a planilha a ser preenchida,
-[`gr_layout_ler()`](https://alexsandroprado.github.io/mager/reference/gr_layout_ler.md)
+[`gr_layout_ler()`](https://alexsandroprado.site/mager/reference/gr_layout_ler.md)
 lê e valida a planilha preenchida,
-[`gr_layout_estimar()`](https://alexsandroprado.github.io/mager/reference/gr_layout_estimar.md)
+[`gr_layout_estimar()`](https://alexsandroprado.site/mager/reference/gr_layout_estimar.md)
 estima todos os modelos a partir dela e
-[`gr_exportar_resultados()`](https://alexsandroprado.github.io/mager/reference/gr_exportar_resultados.md)
+[`gr_exportar_resultados()`](https://alexsandroprado.site/mager/reference/gr_exportar_resultados.md)
 grava os resultados em Excel.
 
 **Outros**:
-[`gr_dados_exemplo()`](https://alexsandroprado.github.io/mager/reference/gr_dados_exemplo.md)
+[`gr_dados_exemplo()`](https://alexsandroprado.site/mager/reference/gr_dados_exemplo.md)
 gera dados simulados para testes e exemplos,
-[`gr_salvar_duckdb()`](https://alexsandroprado.github.io/mager/reference/gr_salvar_duckdb.md)
+[`gr_salvar_duckdb()`](https://alexsandroprado.site/mager/reference/gr_salvar_duckdb.md)
 grava painéis e resultados num banco DuckDB e
-[`cvm_pasta_cache()`](https://alexsandroprado.github.io/mager/reference/cvm_pasta_cache.md)
+[`cvm_pasta_cache()`](https://alexsandroprado.site/mager/reference/cvm_pasta_cache.md)
 indica a pasta dos arquivos baixados.
 
 **Metodologia**: a vinheta
-[`vignette("metodologia", package = "MAGER")`](https://alexsandroprado.github.io/mager/articles/metodologia.md)
+[`vignette("metodologia", package = "MAGER")`](https://alexsandroprado.site/mager/articles/metodologia.md)
 descreve todos os procedimentos, com equações, critérios de amostra,
 resultados de referência e referências (ABNT).
-[`gr_metodologia()`](https://alexsandroprado.github.io/mager/reference/gr_metodologia.md)
+[`gr_metodologia()`](https://alexsandroprado.site/mager/reference/gr_metodologia.md)
 abre a vinheta ou gera uma versão editável em Word.
 
 ## Gerenciamento de resultados
