@@ -1,4 +1,4 @@
-url: https://alexsandroprado.github.io/mager/
+url: https://alexsandroprado.site/mager/
 lang: pt
 
 template:
@@ -11,6 +11,10 @@ navbar:
   structure:
     left: [intro, reference, articles, news]
     right: [search, github]
+  components:
+    news:
+      text: Novidades
+      href: news/index.html
 
 home:
   title: "MAGER: Mensuração e Análise do Gerenciamento de Resultados"

@@ -12,7 +12,7 @@
 Em fase experimental: funções e argumentos ainda podem mudar entre versões.
 
 Site do pacote, com a ajuda de todas as funções e a metodologia:
-<https://alexsandroprado.github.io/mager/>.
+<https://alexsandroprado.site/mager/>.
 Problemas e sugestões podem ser registrados nas
 [issues](https://github.com/alexsandroprado/mager/issues) do repositório.
 

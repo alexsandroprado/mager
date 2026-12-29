@@ -24,7 +24,7 @@ Description: Mensuração e análise do gerenciamento de resultados com dados
     para estimá-los com dados de outras fontes e o registro das versões dos
     arquivos da CVM usados, para a reprodutibilidade das pesquisas.
 License: MIT + file LICENSE
-URL: https://alexsandroprado.github.io/mager/, https://github.com/alexsandroprado/mager
+URL: https://alexsandroprado.site/mager/, https://github.com/alexsandroprado/mager
 BugReports: https://github.com/alexsandroprado/mager/issues
 Encoding: UTF-8
 Language: pt-BR
