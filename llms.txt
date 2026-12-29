@@ -1,7 +1,7 @@
 # MAGER
 
-**Mensuração e Análise do Gerenciamento de Resultados** com dados
-abertos da CVM.
+MAGER é a sigla de **M**ensuração e **A**nálise do **Ge**renciamento de
+**R**esultados, com dados abertos da CVM.
 
 Em fase experimental: funções e argumentos ainda podem mudar entre
 versões.
