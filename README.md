@@ -7,7 +7,8 @@
 [![Licença: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/alexsandroprado/mager/blob/main/LICENSE.md)
 <!-- badges: end -->
 
-**Mensuração e Análise do Gerenciamento de Resultados** com dados abertos da CVM.
+MAGER é a sigla de **M**ensuração e **A**nálise do **Ge**renciamento de
+**R**esultados, com dados abertos da CVM.
 
 Em fase experimental: funções e argumentos ainda podem mudar entre versões.
 
