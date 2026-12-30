@@ -25,12 +25,18 @@ e
 [`gr_jones()`](https://alexsandroprado.site/mager/reference/gr_jones.md),
 [`gr_jones_modificado()`](https://alexsandroprado.site/mager/reference/gr_jones_modificado.md),
 [`gr_kothari()`](https://alexsandroprado.site/mager/reference/gr_kothari.md),
+[`gr_pareamento_desempenho()`](https://alexsandroprado.site/mager/reference/gr_pareamento_desempenho.md),
 [`gr_kang_siva()`](https://alexsandroprado.site/mager/reference/gr_kang_siva.md),
+[`gr_kasznik()`](https://alexsandroprado.site/mager/reference/gr_kasznik.md),
+[`gr_pae()`](https://alexsandroprado.site/mager/reference/gr_pae.md),
+[`gr_ball_shivakumar()`](https://alexsandroprado.site/mager/reference/gr_ball_shivakumar.md),
+[`gr_dechow_reversao()`](https://alexsandroprado.site/mager/reference/gr_dechow_reversao.md),
 [`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md),
 [`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md),
 [`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md),
 [`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md),
 [`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md),
+[`gr_suavizacao()`](https://alexsandroprado.site/mager/reference/gr_suavizacao.md),
 [`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md),
 [`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md)
 (testes de especificação e de poder),
@@ -41,6 +47,9 @@ e
 **Análise dos resultados**:
 [`gr_descontinuidade()`](https://alexsandroprado.site/mager/reference/gr_descontinuidade.md)
 testa o salto da distribuição dos lucros em torno de zero,
+[`gr_teste_reversao()`](https://alexsandroprado.site/mager/reference/gr_teste_reversao.md)
+testa o gerenciamento em anos de interesse pela reversão dos accruals
+(Dechow et al., 2012),
 [`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md)
 resume, correlaciona e compara as medidas entre grupos e
 [`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
@@ -111,8 +120,3 @@ Useful links:
 
 **Maintainer**: Alexsandro Prado <alexsandro.prado@ufersa.edu.br>
 ([ORCID](https://orcid.org/0000-0002-7072-3621)) \[copyright holder\]
-
-Authors:
-
-- Alexsandro Prado <alexsandro.prado@ufersa.edu.br>
-  ([ORCID](https://orcid.org/0000-0002-7072-3621)) \[copyright holder\]

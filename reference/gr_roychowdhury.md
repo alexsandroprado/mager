@@ -37,8 +37,8 @@ gr_roychowdhury(dados, grupos = c("setor", "ano"), n_min = 10)
 
 ## Valor
 
-Tibble com `firma`, `ano`, `setor`, `ab_prod`, `ab_desp`, `ab_cfo` e
-`rem`.
+Tibble com `firma`, `ano`, `setor`, `ab_prod`, `ab_desp`, `ab_cfo`,
+`rem`, `rem_cfo_desp` e `rem_padronizado`.
 
 ## Detalhes
 
@@ -48,12 +48,24 @@ antecipam vendas (fluxo de caixa operacional anormalmente baixo),
 produção acima do necessário para diluir os custos fixos (custos de
 produção anormalmente altos) e corte de despesas discricionárias
 (despesas anormalmente baixas). Os resíduos são `ab_prod`, `ab_desp` e
-`ab_cfo`. A medida agregada `rem` segue Paulo e Mota (2019): `ab_prod`
-menos `ab_desp`, de modo que valores maiores indicam decisões
-operacionais que aumentam o resultado. O fluxo de caixa anormal fica de
-fora da medida agregada porque os efeitos sobre ele têm sinais opostos
-(descontos e superprodução reduzem o caixa, o corte de despesas o
-aumenta).
+`ab_cfo`. Há três medidas agregadas, todas com valores maiores para
+decisões operacionais que aumentam o resultado:
+
+- `rem`: `ab_prod` menos `ab_desp`, como em Zang (2012) e Paulo e Mota
+  (2019). O fluxo de caixa anormal fica de fora porque os efeitos sobre
+  ele têm sinais opostos (descontos e superprodução reduzem o caixa, o
+  corte de despesas o aumenta);
+
+- `rem_cfo_desp`: menos a soma de `ab_cfo` e `ab_desp`, combinação usada
+  em estudos que seguem Cohen e Zarowin (2010). Por não somar produção e
+  caixa, evita contar duas vezes a superprodução, que eleva os custos e
+  reduz o caixa;
+
+- `rem_padronizado`: soma dos três componentes padronizados (média zero
+  e desvio-padrão um nas firmas-ano com os três), com `ab_cfo` e
+  `ab_desp` multiplicados por -1, como em Cohen, Dey e Lys (2008) e
+  Cohen e Zarowin (2010). Está em desvios-padrão, e não em proporção do
+  ativo, e depende da amostra usada na padronização.
 
 Roychowdhury (2006) estima as regressões por setor e ano, com pelo menos
 15 observações; as despesas discricionárias incluem, além das despesas
@@ -62,6 +74,14 @@ propaganda, que a DFP não separa.
 
 ## Referências
 
+Cohen, D. A., Dey, A., & Lys, T. Z. (2008). Real and accrual-based
+earnings management in the pre- and post-Sarbanes-Oxley periods. *The
+Accounting Review*, 83(3), 757-787.
+
+Cohen, D. A., & Zarowin, P. (2010). Accrual-based and real earnings
+management activities around seasoned equity offerings. *Journal of
+Accounting and Economics*, 50(1), 2-19.
+
 Paulo, E., & Mota, R. H. G. (2019). Ciclos econômicos e estratégias de
 gerenciamento de resultados contábeis: um estudo nas companhias abertas
 brasileiras. *Revista Contabilidade & Finanças*, 30(80), 216-233.
@@ -69,18 +89,22 @@ brasileiras. *Revista Contabilidade & Finanças*, 30(80), 216-233.
 Roychowdhury, S. (2006). Earnings management through real activities
 manipulation. *Journal of Accounting and Economics*, 42(3), 335-370.
 
+Zang, A. Y. (2012). Evidence on the trade-off between real activities
+manipulation and accrual-based earnings management. *The Accounting
+Review*, 87(2), 675-703.
+
 ## Exemplos
 
 ``` r
 prep <- gr_preparar(gr_dados_exemplo())
 head(gr_roychowdhury(prep))
-#> # A tibble: 6 × 7
-#>   firma   ano setor   ab_prod  ab_desp    ab_cfo   rem
-#>   <int> <int> <chr>     <dbl>    <dbl>     <dbl> <dbl>
-#> 1     1  2015 Setor A      NA  0.00641 -0.0554      NA
-#> 2     5  2015 Setor A      NA  0.0156  -0.00291     NA
-#> 3     9  2015 Setor A      NA  0.0406  -0.000620    NA
-#> 4    13  2015 Setor A      NA -0.0398   0.0113      NA
-#> 5    17  2015 Setor A      NA  0.0327  -0.0360      NA
-#> 6    21  2015 Setor A      NA -0.0224   0.0287      NA
+#> # A tibble: 6 × 9
+#>   firma   ano setor ab_prod  ab_desp   ab_cfo   rem rem_cfo_desp rem_padronizado
+#>   <int> <int> <chr>   <dbl>    <dbl>    <dbl> <dbl>        <dbl>           <dbl>
+#> 1     1  2015 Seto…      NA  0.00641 -5.54e-2    NA      0.0490               NA
+#> 2     5  2015 Seto…      NA  0.0156  -2.91e-3    NA     -0.0126               NA
+#> 3     9  2015 Seto…      NA  0.0406  -6.20e-4    NA     -0.0400               NA
+#> 4    13  2015 Seto…      NA -0.0398   1.13e-2    NA      0.0285               NA
+#> 5    17  2015 Seto…      NA  0.0327  -3.60e-2    NA      0.00334              NA
+#> 6    21  2015 Seto…      NA -0.0224   2.87e-2    NA     -0.00636              NA
 ```

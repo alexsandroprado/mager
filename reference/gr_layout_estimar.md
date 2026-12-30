@@ -111,16 +111,19 @@ res
 #> Observações preparadas: 1200 | firmas: 120 | anos: 2015-2024 
 #> 
 #> Observações com accrual discricionário estimado:
-#>     da_jones da_jones_mod   da_kothari     da_ks_iv da_mcnichols     da_paulo 
-#>         1200         1200         1200         1080         1080         1080 
-#>   residuo_dd 
-#>         1080 
+#>           da_jones       da_jones_mod         da_pareado         da_kothari 
+#>               1200               1200               1200               1200 
+#>           da_ks_iv         da_kasznik             da_pae da_ball_shivakumar 
+#>               1080               1200               1200               1200 
+#>            da_dhks       da_mcnichols           da_paulo         residuo_dd 
+#>               1080               1080               1080               1080 
 #> 
 #> Kang-Sivaramakrishnan: 36 de 36 grupos aceitos no teste de instrumentos fracos (ver $diagnostico_ks).
 #> 
 #> Atividades reais anormais (Roychowdhury): 1080 firmas-ano com ab_prod e ab_desp
 #> 
 #> Firmas com qualidade dos accruals (Dechow-Dichev): 120 
+#> Firmas com medidas de suavização (Leuz et al., 2003): 120 
 #> Use gr_tabela() para a tabela dos modelos e $da para os accruals.
 #> 
 #> Resultado de gr_dllp()

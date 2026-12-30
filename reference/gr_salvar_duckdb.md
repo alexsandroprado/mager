@@ -3,8 +3,8 @@
 Grava tabelas num arquivo DuckDB, para consultar depois com SQL ou dplyr
 sem refazer o download e a estimação. Aceita data frames e objetos de
 [`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md)
-(gravados como `<nome>_dados`, `<nome>_da`, `<nome>_aq` e
-`<nome>_diagnostico_ks`), de
+(gravados como `<nome>_dados`, `<nome>_da`, `<nome>_aq`,
+`<nome>_suavizacao` e `<nome>_diagnostico_ks`), de
 [`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md)
 (`<nome>_dados`), de
 [`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md)
@@ -46,6 +46,6 @@ if (requireNamespace("duckdb", quietly = TRUE) && requireNamespace("DBI", quietl
   gr_salvar_duckdb(tempfile(fileext = ".duckdb"), painel = d, resultado = res)
 }
 #> Kang-Sivaramakrishnan: 0 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor >= 10 e Cragg-Donald >= 7.03).
-#> Tabelas gravadas em /tmp/RtmpZtjESd/file196b7f5ee585.duckdb: painel, resultado_dados, resultado_da, resultado_aq, resultado_diagnostico_ks
+#> Tabelas gravadas em /tmp/RtmpCZrktl/file189c7396ec3a.duckdb: painel, resultado_dados, resultado_da, resultado_aq, resultado_suavizacao, resultado_diagnostico_ks
 # }
 ```

@@ -96,8 +96,8 @@ vendidos mais a variação dos estoques (circulantes e de longo prazo) e
 </dl></div>
     <div class="section level2">
     <h2 id="valor">Valor<a class="anchor" aria-label="anchor" href="#valor"></a></h2>
-    <p>Tibble com <code>firma</code>, <code>ano</code>, <code>setor</code>, <code>ab_prod</code>, <code>ab_desp</code>, <code>ab_cfo</code>
-e <code>rem</code>.</p>
+    <p>Tibble com <code>firma</code>, <code>ano</code>, <code>setor</code>, <code>ab_prod</code>, <code>ab_desp</code>, <code>ab_cfo</code>,
+<code>rem</code>, <code>rem_cfo_desp</code> e <code>rem_padronizado</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="detalhes">Detalhes<a class="anchor" aria-label="anchor" href="#detalhes"></a></h2>
@@ -106,39 +106,57 @@ decisões operacionais: descontos e condições de crédito que antecipam
 vendas (fluxo de caixa operacional anormalmente baixo), produção acima do
 necessário para diluir os custos fixos (custos de produção anormalmente
 altos) e corte de despesas discricionárias (despesas anormalmente baixas).
-Os resíduos são <code>ab_prod</code>, <code>ab_desp</code> e <code>ab_cfo</code>. A medida agregada <code>rem</code>
-segue Paulo e Mota (2019): <code>ab_prod</code> menos <code>ab_desp</code>, de modo que valores
-maiores indicam decisões operacionais que aumentam o resultado. O fluxo de
-caixa anormal fica de fora da medida agregada porque os efeitos sobre ele
-têm sinais opostos (descontos e superprodução reduzem o caixa, o corte de
-despesas o aumenta).</p>
-<p>Roychowdhury (2006) estima as regressões por setor e ano, com pelo menos
+Os resíduos são <code>ab_prod</code>, <code>ab_desp</code> e <code>ab_cfo</code>. Há três medidas
+agregadas, todas com valores maiores para decisões operacionais que
+aumentam o resultado:</p><ul><li><p><code>rem</code>: <code>ab_prod</code> menos <code>ab_desp</code>, como em Zang (2012) e Paulo e Mota
+(2019). O fluxo de caixa anormal fica de fora porque os efeitos sobre
+ele têm sinais opostos (descontos e superprodução reduzem o caixa, o
+corte de despesas o aumenta);</p></li>
+<li><p><code>rem_cfo_desp</code>: menos a soma de <code>ab_cfo</code> e <code>ab_desp</code>, combinação usada
+em estudos que seguem Cohen e Zarowin (2010). Por não somar produção e
+caixa, evita contar duas vezes a superprodução, que eleva os custos e
+reduz o caixa;</p></li>
+<li><p><code>rem_padronizado</code>: soma dos três componentes padronizados (média zero e
+desvio-padrão um nas firmas-ano com os três), com <code>ab_cfo</code> e <code>ab_desp</code>
+multiplicados por -1, como em Cohen, Dey e Lys (2008) e Cohen e Zarowin
+(2010). Está em desvios-padrão, e não em proporção do ativo, e depende da
+amostra usada na padronização.</p></li>
+</ul><p>Roychowdhury (2006) estima as regressões por setor e ano, com pelo menos
 15 observações; as despesas discricionárias incluem, além das despesas de
 vendas, gerais e administrativas, pesquisa e desenvolvimento e
 propaganda, que a DFP não separa.</p>
     </div>
     <div class="section level2">
     <h2 id="refer-ncias">Referências<a class="anchor" aria-label="anchor" href="#refer-ncias"></a></h2>
-    <p>Paulo, E., &amp; Mota, R. H. G. (2019). Ciclos econômicos e estratégias de
+    <p>Cohen, D. A., Dey, A., &amp; Lys, T. Z. (2008). Real and accrual-based
+earnings management in the pre- and post-Sarbanes-Oxley periods. <em>The
+Accounting Review</em>, 83(3), 757-787.</p>
+<p>Cohen, D. A., &amp; Zarowin, P. (2010). Accrual-based and real earnings
+management activities around seasoned equity offerings. <em>Journal of
+Accounting and Economics</em>, 50(1), 2-19.</p>
+<p>Paulo, E., &amp; Mota, R. H. G. (2019). Ciclos econômicos e estratégias de
 gerenciamento de resultados contábeis: um estudo nas companhias abertas
 brasileiras. <em>Revista Contabilidade &amp; Finanças</em>, 30(80), 216-233.</p>
 <p>Roychowdhury, S. (2006). Earnings management through real activities
 manipulation. <em>Journal of Accounting and Economics</em>, 42(3), 335-370.</p>
+<p>Zang, A. Y. (2012). Evidence on the trade-off between real activities
+manipulation and accrual-based earnings management. <em>The Accounting
+Review</em>, 87(2), 675-703.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Exemplos<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">prep</span> <span class="op">&lt;-</span> <span class="fu"><a href="gr_preparar.html">gr_preparar</a></span><span class="op">(</span><span class="fu"><a href="gr_dados_exemplo.html">gr_dados_exemplo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">gr_roychowdhury</span><span class="op">(</span><span class="va">prep</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 7</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   firma   ano setor   ab_prod  ab_desp    ab_cfo   rem</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1  <span style="text-decoration: underline;">2</span>015 Setor A      <span style="color: #BB0000;">NA</span>  0.006<span style="text-decoration: underline;">41</span> -<span style="color: #BB0000;">0.055</span><span style="color: #BB0000; text-decoration: underline;">4</span>      <span style="color: #BB0000;">NA</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>     5  <span style="text-decoration: underline;">2</span>015 Setor A      <span style="color: #BB0000;">NA</span>  0.015<span style="text-decoration: underline;">6</span>  -<span style="color: #BB0000;">0.002</span><span style="color: #BB0000; text-decoration: underline;">91</span>     <span style="color: #BB0000;">NA</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>     9  <span style="text-decoration: underline;">2</span>015 Setor A      <span style="color: #BB0000;">NA</span>  0.040<span style="text-decoration: underline;">6</span>  -<span style="color: #BB0000;">0.000</span><span style="color: #BB0000; text-decoration: underline;">620</span>    <span style="color: #BB0000;">NA</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>    13  <span style="text-decoration: underline;">2</span>015 Setor A      <span style="color: #BB0000;">NA</span> -<span style="color: #BB0000;">0.039</span><span style="color: #BB0000; text-decoration: underline;">8</span>   0.011<span style="text-decoration: underline;">3</span>      <span style="color: #BB0000;">NA</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>    17  <span style="text-decoration: underline;">2</span>015 Setor A      <span style="color: #BB0000;">NA</span>  0.032<span style="text-decoration: underline;">7</span>  -<span style="color: #BB0000;">0.036</span><span style="color: #BB0000; text-decoration: underline;">0</span>      <span style="color: #BB0000;">NA</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>    21  <span style="text-decoration: underline;">2</span>015 Setor A      <span style="color: #BB0000;">NA</span> -<span style="color: #BB0000;">0.022</span><span style="color: #BB0000; text-decoration: underline;">4</span>   0.028<span style="text-decoration: underline;">7</span>      <span style="color: #BB0000;">NA</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 9</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   firma   ano setor ab_prod  ab_desp   ab_cfo   rem rem_cfo_desp rem_padronizado</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1  <span style="text-decoration: underline;">2</span>015 Seto…      <span style="color: #BB0000;">NA</span>  0.006<span style="text-decoration: underline;">41</span> -<span style="color: #BB0000;">5.54</span><span style="color: #949494;">e</span><span style="color: #BB0000;">-2</span>    <span style="color: #BB0000;">NA</span>      0.049<span style="text-decoration: underline;">0</span>               <span style="color: #BB0000;">NA</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>     5  <span style="text-decoration: underline;">2</span>015 Seto…      <span style="color: #BB0000;">NA</span>  0.015<span style="text-decoration: underline;">6</span>  -<span style="color: #BB0000;">2.91</span><span style="color: #949494;">e</span><span style="color: #BB0000;">-3</span>    <span style="color: #BB0000;">NA</span>     -<span style="color: #BB0000;">0.012</span><span style="color: #BB0000; text-decoration: underline;">6</span>               <span style="color: #BB0000;">NA</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>     9  <span style="text-decoration: underline;">2</span>015 Seto…      <span style="color: #BB0000;">NA</span>  0.040<span style="text-decoration: underline;">6</span>  -<span style="color: #BB0000;">6.20</span><span style="color: #949494;">e</span><span style="color: #BB0000;">-4</span>    <span style="color: #BB0000;">NA</span>     -<span style="color: #BB0000;">0.040</span><span style="color: #BB0000; text-decoration: underline;">0</span>               <span style="color: #BB0000;">NA</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>    13  <span style="text-decoration: underline;">2</span>015 Seto…      <span style="color: #BB0000;">NA</span> -<span style="color: #BB0000;">0.039</span><span style="color: #BB0000; text-decoration: underline;">8</span>   1.13<span style="color: #949494;">e</span><span style="color: #BB0000;">-2</span>    <span style="color: #BB0000;">NA</span>      0.028<span style="text-decoration: underline;">5</span>               <span style="color: #BB0000;">NA</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>    17  <span style="text-decoration: underline;">2</span>015 Seto…      <span style="color: #BB0000;">NA</span>  0.032<span style="text-decoration: underline;">7</span>  -<span style="color: #BB0000;">3.60</span><span style="color: #949494;">e</span><span style="color: #BB0000;">-2</span>    <span style="color: #BB0000;">NA</span>      0.003<span style="text-decoration: underline;">34</span>              <span style="color: #BB0000;">NA</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>    21  <span style="text-decoration: underline;">2</span>015 Seto…      <span style="color: #BB0000;">NA</span> -<span style="color: #BB0000;">0.022</span><span style="color: #BB0000; text-decoration: underline;">4</span>   2.87<span style="color: #949494;">e</span><span style="color: #BB0000;">-2</span>    <span style="color: #BB0000;">NA</span>     -<span style="color: #BB0000;">0.006</span><span style="color: #BB0000; text-decoration: underline;">36</span>              <span style="color: #BB0000;">NA</span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Índice"><h2>Nesta página</h2>

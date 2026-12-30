@@ -21,8 +21,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="MAGER: Mensuração e Análise do Gerenciamento de Resultados">
-<meta name="description" content="Mensuração e análise do gerenciamento de resultados com dados abertos da Comissão de Valores Mobiliários (CVM), que regula o mercado de capitais brasileiro. Baixa e organiza as Demonstrações Financeiras Padronizadas (DFP) do Portal de Dados Abertos da CVM e estima os principais modelos de accruals discricionários da literatura: Jones (1991) &lt;doi:10.2307/2491047&gt; e sua versão modificada, Kothari, Leone e Wasley (2005) &lt;doi:10.1016/j.jacceco.2004.11.002&gt;, Kang e Sivaramakrishnan (1995) &lt;doi:10.2307/2491492&gt;, por variáveis instrumentais, Dechow e Dichev (2002) &lt;doi:10.2308/accr.2002.77.s-1.35&gt;, McNichols (2002) &lt;doi:10.2308/accr.2002.77.s-1.61&gt; e o modelo proposto por Paulo para o mercado brasileiro, além das atividades reais anormais de Roychowdhury (2006) &lt;doi:10.1016/j.jacceco.2006.01.002&gt; e da provisão discricionária para créditos de liquidação duvidosa de instituições financeiras de Beatty, Ke e Petroni (2002) &lt;doi:10.2308/accr.2002.77.3.547&gt;. Testa a descontinuidade na distribuição dos lucros, como em Burgstahler e Dichev (1997) &lt;doi:10.1016/S0165-4101(97)00017-7&gt;, e traz estatísticas descritivas, comparações entre grupos e gráficos das medidas. Inclui testes de especificação e de poder dos modelos, um layout de planilha para estimá-los com dados de outras fontes e o registro das versões dos arquivos da CVM usados, para a reprodutibilidade das pesquisas.">
-<meta property="og:description" content="Mensuração e análise do gerenciamento de resultados com dados abertos da Comissão de Valores Mobiliários (CVM), que regula o mercado de capitais brasileiro. Baixa e organiza as Demonstrações Financeiras Padronizadas (DFP) do Portal de Dados Abertos da CVM e estima os principais modelos de accruals discricionários da literatura: Jones (1991) &lt;doi:10.2307/2491047&gt; e sua versão modificada, Kothari, Leone e Wasley (2005) &lt;doi:10.1016/j.jacceco.2004.11.002&gt;, Kang e Sivaramakrishnan (1995) &lt;doi:10.2307/2491492&gt;, por variáveis instrumentais, Dechow e Dichev (2002) &lt;doi:10.2308/accr.2002.77.s-1.35&gt;, McNichols (2002) &lt;doi:10.2308/accr.2002.77.s-1.61&gt; e o modelo proposto por Paulo para o mercado brasileiro, além das atividades reais anormais de Roychowdhury (2006) &lt;doi:10.1016/j.jacceco.2006.01.002&gt; e da provisão discricionária para créditos de liquidação duvidosa de instituições financeiras de Beatty, Ke e Petroni (2002) &lt;doi:10.2308/accr.2002.77.3.547&gt;. Testa a descontinuidade na distribuição dos lucros, como em Burgstahler e Dichev (1997) &lt;doi:10.1016/S0165-4101(97)00017-7&gt;, e traz estatísticas descritivas, comparações entre grupos e gráficos das medidas. Inclui testes de especificação e de poder dos modelos, um layout de planilha para estimá-los com dados de outras fontes e o registro das versões dos arquivos da CVM usados, para a reprodutibilidade das pesquisas.">
+<meta name="description" content="Mensuração e análise do gerenciamento de resultados com dados abertos da Comissão de Valores Mobiliários (CVM), que regula o mercado de capitais brasileiro. Baixa e organiza as Demonstrações Financeiras Padronizadas (DFP) do Portal de Dados Abertos da CVM e estima os principais modelos de accruals discricionários da literatura: Jones (1991) &lt;doi:10.2307/2491047&gt; e sua versão modificada, Kothari, Leone e Wasley (2005) &lt;doi:10.1016/j.jacceco.2004.11.002&gt;, com o ROA como regressor ou com pareamento pelo desempenho, Kang e Sivaramakrishnan (1995) &lt;doi:10.2307/2491492&gt;, por variáveis instrumentais, Kasznik (1999) &lt;doi:10.2307/2491396&gt;, Pae (2005) &lt;doi:10.1007/s11156-005-5324-7&gt;, Ball e Shivakumar (2006) &lt;doi:10.1111/j.1475-679X.2006.00198.x&gt;, Dechow, Hutton, Kim e Sloan (2012) &lt;doi:10.1111/j.1475-679X.2012.00449.x&gt;, Dechow e Dichev (2002) &lt;doi:10.2308/accr.2002.77.s-1.35&gt;, McNichols (2002) &lt;doi:10.2308/accr.2002.77.s-1.61&gt; e o modelo proposto por Paulo para o mercado brasileiro, além das atividades reais anormais de Roychowdhury (2006) &lt;doi:10.1016/j.jacceco.2006.01.002&gt;, com as medidas agregadas de Cohen, Dey e Lys (2008) &lt;doi:10.2308/accr.2008.83.3.757&gt;, Cohen e Zarowin (2010) &lt;doi:10.1016/j.jacceco.2010.01.002&gt; e Zang (2012) &lt;doi:10.2308/accr-10196&gt;, das medidas de suavização de Leuz, Nanda e Wysocki (2003) &lt;doi:10.1016/S0304-405X(03)00121-1&gt; e da provisão discricionária para créditos de liquidação duvidosa de instituições financeiras de Beatty, Ke e Petroni (2002) &lt;doi:10.2308/accr.2002.77.3.547&gt;. Testa a descontinuidade na distribuição dos lucros, como em Burgstahler e Dichev (1997) &lt;doi:10.1016/S0165-4101(97)00017-7&gt;, e a reversão dos accruals em anos de interesse, como em Dechow, Hutton, Kim e Sloan (2012), e traz estatísticas descritivas, comparações entre grupos e gráficos das medidas. Inclui testes de especificação e de poder dos modelos, um layout de planilha para estimá-los com dados de outras fontes e o registro das versões dos arquivos da CVM usados, para a reprodutibilidade das pesquisas.">
+<meta property="og:description" content="Mensuração e análise do gerenciamento de resultados com dados abertos da Comissão de Valores Mobiliários (CVM), que regula o mercado de capitais brasileiro. Baixa e organiza as Demonstrações Financeiras Padronizadas (DFP) do Portal de Dados Abertos da CVM e estima os principais modelos de accruals discricionários da literatura: Jones (1991) &lt;doi:10.2307/2491047&gt; e sua versão modificada, Kothari, Leone e Wasley (2005) &lt;doi:10.1016/j.jacceco.2004.11.002&gt;, com o ROA como regressor ou com pareamento pelo desempenho, Kang e Sivaramakrishnan (1995) &lt;doi:10.2307/2491492&gt;, por variáveis instrumentais, Kasznik (1999) &lt;doi:10.2307/2491396&gt;, Pae (2005) &lt;doi:10.1007/s11156-005-5324-7&gt;, Ball e Shivakumar (2006) &lt;doi:10.1111/j.1475-679X.2006.00198.x&gt;, Dechow, Hutton, Kim e Sloan (2012) &lt;doi:10.1111/j.1475-679X.2012.00449.x&gt;, Dechow e Dichev (2002) &lt;doi:10.2308/accr.2002.77.s-1.35&gt;, McNichols (2002) &lt;doi:10.2308/accr.2002.77.s-1.61&gt; e o modelo proposto por Paulo para o mercado brasileiro, além das atividades reais anormais de Roychowdhury (2006) &lt;doi:10.1016/j.jacceco.2006.01.002&gt;, com as medidas agregadas de Cohen, Dey e Lys (2008) &lt;doi:10.2308/accr.2008.83.3.757&gt;, Cohen e Zarowin (2010) &lt;doi:10.1016/j.jacceco.2010.01.002&gt; e Zang (2012) &lt;doi:10.2308/accr-10196&gt;, das medidas de suavização de Leuz, Nanda e Wysocki (2003) &lt;doi:10.1016/S0304-405X(03)00121-1&gt; e da provisão discricionária para créditos de liquidação duvidosa de instituições financeiras de Beatty, Ke e Petroni (2002) &lt;doi:10.2308/accr.2002.77.3.547&gt;. Testa a descontinuidade na distribuição dos lucros, como em Burgstahler e Dichev (1997) &lt;doi:10.1016/S0165-4101(97)00017-7&gt;, e a reversão dos accruals em anos de interesse, como em Dechow, Hutton, Kim e Sloan (2012), e traz estatísticas descritivas, comparações entre grupos e gráficos das medidas. Inclui testes de especificação e de poder dos modelos, um layout de planilha para estimá-los com dados de outras fontes e o registro das versões dos arquivos da CVM usados, para a reprodutibilidade das pesquisas.">
 <meta property="og:image" content="https://alexsandroprado.site/mager/logo.png">
 </head>
 <body>
@@ -102,9 +102,36 @@
 <td>Kothari, Leone e Wasley (2005)</td>
 </tr>
 <tr>
+<td>Pareamento pelo desempenho</td>
+<td><code><a href="reference/gr_pareamento_desempenho.html">gr_pareamento_desempenho()</a></code></td>
+<td>Kothari, Leone e Wasley (2005)</td>
+</tr>
+<tr>
 <td>Variáveis instrumentais</td>
 <td><code><a href="reference/gr_kang_siva.html">gr_kang_siva()</a></code></td>
 <td>Kang e Sivaramakrishnan (1995)</td>
+</tr>
+<tr>
+<td>Jones Modificado com variação do CFO</td>
+<td><code><a href="reference/gr_kasznik.html">gr_kasznik()</a></code></td>
+<td>Kasznik (1999)</td>
+</tr>
+<tr>
+<td>Jones com CFO e accruals defasados</td>
+<td><code><a href="reference/gr_pae.html">gr_pae()</a></code></td>
+<td>Pae (2005)</td>
+</tr>
+<tr>
+<td>Reconhecimento assimétrico de perdas</td>
+<td><code><a href="reference/gr_ball_shivakumar.html">gr_ball_shivakumar()</a></code></td>
+<td>Ball e Shivakumar (2006)</td>
+</tr>
+<tr>
+<td>Reversão dos accruals</td>
+<td>
+<code><a href="reference/gr_dechow_reversao.html">gr_dechow_reversao()</a></code>, <code><a href="reference/gr_teste_reversao.html">gr_teste_reversao()</a></code>
+</td>
+<td>Dechow, Hutton, Kim e Sloan (2012)</td>
 </tr>
 <tr>
 <td>Qualidade dos accruals</td>
@@ -119,14 +146,19 @@
 <td>McNichols (2002)</td>
 </tr>
 <tr>
-<td>Atividades reais anormais</td>
+<td>Atividades reais anormais e medidas agregadas</td>
 <td><code><a href="reference/gr_roychowdhury.html">gr_roychowdhury()</a></code></td>
-<td>Roychowdhury (2006)</td>
+<td>Roychowdhury (2006); Cohen, Dey e Lys (2008); Cohen e Zarowin (2010); Zang (2012)</td>
 </tr>
 <tr>
 <td>Accruals com controle das atividades reais</td>
 <td><code><a href="reference/gr_paulo.html">gr_paulo()</a></code></td>
 <td>Paulo (2007)</td>
+</tr>
+<tr>
+<td>Suavização e discricionariedade</td>
+<td><code><a href="reference/gr_suavizacao.html">gr_suavizacao()</a></code></td>
+<td>Leuz, Nanda e Wysocki (2003)</td>
 </tr>
 <tr>
 <td>PCLD discricionária (bancos)</td>
@@ -159,20 +191,22 @@
 <span><span class="co"># Estudo de 2015 a 2024: 2014 serve só como t-1 e 2025 fornece o CFO de t+1</span></span>
 <span><span class="co"># do McNichols e do Dechow-Dichev (os demais modelos também são estimados</span></span>
 <span><span class="co"># para 2025; filtre os anos do estudo). As exceções são o Kang e</span></span>
-<span><span class="co"># Sivaramakrishnan, o Paulo e os custos de produção de Roychowdhury, que</span></span>
-<span><span class="co"># exigem t-2: eles começam em 2016 (para cobrir 2015, comece o painel em</span></span>
-<span><span class="co"># 2013).</span></span>
+<span><span class="co"># Sivaramakrishnan, o Paulo, o Dechow et al. (2012) e os custos de produção</span></span>
+<span><span class="co"># de Roychowdhury, que exigem t-2: eles começam em 2016 (para cobrir 2015,</span></span>
+<span><span class="co"># comece o painel em 2013).</span></span>
 <span><span class="va">painel</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cvm_painel.html">cvm_painel</a></span><span class="op">(</span><span class="fl">2014</span><span class="op">:</span><span class="fl">2025</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gr_estimar_todos.html">gr_estimar_todos</a></span><span class="op">(</span><span class="va">painel</span><span class="op">)</span>   <span class="co"># todos os modelos de accruals</span></span>
 <span><span class="va">res</span>                               <span class="co"># resumo da cobertura</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">da</span>                            <span class="co"># accruals discricionários e atividades reais anormais</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">aq</span>                            <span class="co"># qualidade dos accruals por firma</span></span>
+<span><span class="va">res</span><span class="op">$</span><span class="va">suavizacao</span>                    <span class="co"># suavização (Leuz et al., 2003) por firma</span></span>
 <span><span class="fu"><a href="reference/gr_qualidade_accruals.html">gr_qualidade_accruals</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">da</span>, janela <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>  <span class="co"># por firma-ano, em janelas de 5 anos</span></span>
 <span><span class="fu"><a href="reference/gr_tabela.html">gr_tabela</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>                    <span class="co"># tabela com erros-padrão agrupados por firma</span></span>
 <span><span class="fu"><a href="reference/gr_tabela.html">gr_tabela</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"tabela.docx"</span><span class="op">)</span>     <span class="co"># ou em Word, HTML, LaTeX...</span></span>
+<span><span class="fu"><a href="reference/gr_tabela.html">gr_tabela</a></span><span class="op">(</span><span class="va">res</span>, modelos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Kasznik (1999)"</span>, <span class="st">"Pae (2005)"</span><span class="op">)</span><span class="op">)</span>  <span class="co"># só alguns modelos</span></span>
 <span></span>
-<span><span class="co"># Testes de especificação e de poder dos modelos (cerca de 35 minutos)</span></span>
+<span><span class="co"># Testes de especificação e de poder dos modelos (pouco mais de uma hora)</span></span>
 <span><span class="va">tst</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gr_testar_modelos.html">gr_testar_modelos</a></span><span class="op">(</span><span class="va">painel</span>, semente <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">tst</span></span>
 <span><span class="fu"><a href="reference/gr_exportar_resultados.html">gr_exportar_resultados</a></span><span class="op">(</span><span class="va">tst</span>, <span class="st">"testes_modelos.xlsx"</span><span class="op">)</span></span>
@@ -193,6 +227,14 @@
 <span><span class="va">d</span></span>
 <span><span class="fu"><a href="reference/gr_descontinuidade.html">gr_descontinuidade</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"dlucro_esc"</span><span class="op">)</span>        <span class="co"># quedas do lucro, em vez de prejuízos</span></span>
 <span></span>
+<span><span class="co"># Há accruals inflados que revertem nos anos seguintes? (Dechow et al., 2012)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">dados</span></span>
+<span><span class="va">p</span><span class="op">$</span><span class="va">evento</span> <span class="op">&lt;-</span> <span class="va">p</span><span class="op">$</span><span class="va">roa</span> <span class="op">&gt;=</span> <span class="fl">0</span> <span class="op">&amp;</span> <span class="va">p</span><span class="op">$</span><span class="va">roa</span> <span class="op">&lt;=</span> <span class="fl">0.01</span>       <span class="co"># firmas-ano de interesse</span></span>
+<span><span class="fu"><a href="reference/gr_teste_reversao.html">gr_teste_reversao</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"evento"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Suavização por setor, como Leuz, Nanda e Wysocki (2003) fazem por país</span></span>
+<span><span class="fu"><a href="reference/gr_suavizacao.html">gr_suavizacao</a></span><span class="op">(</span><span class="va">res</span>, nivel <span class="op">=</span> <span class="st">"grupo"</span>, grupos <span class="op">=</span> <span class="st">"setor"</span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># Descritivas, correlações e comparações</span></span>
 <span><span class="fu"><a href="reference/gr_descritiva.html">gr_descritiva</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/gr_descritiva.html">gr_descritiva</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"da_kothari"</span>, por <span class="op">=</span> <span class="st">"setor"</span><span class="op">)</span></span>
@@ -204,7 +246,7 @@
 <span><span class="fu"><a href="reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"da_kothari"</span>, firma <span class="op">=</span> <span class="fl">9512</span><span class="op">)</span>            <span class="co"># uma firma e o seu setor</span></span>
 <span><span class="fu"><a href="reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"aq_dd"</span>, firma <span class="op">=</span> <span class="fl">9512</span><span class="op">)</span>                 <span class="co"># qualidade dos accruals</span></span>
 <span></span>
-<span><span class="co"># Qual modelo usar? Especificação e poder (o teste completo leva cerca de 35 min)</span></span>
+<span><span class="co"># Qual modelo usar? Especificação e poder (o teste completo leva pouco mais de 1 h)</span></span>
 <span><span class="va">tst</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gr_testar_modelos.html">gr_testar_modelos</a></span><span class="op">(</span><span class="va">painel</span>, semente <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">tst</span><span class="op">)</span>                                        <span class="co"># curva de poder</span></span>
 <span><span class="fu"><a href="reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">tst</span>, <span class="st">"especificacao"</span><span class="op">)</span>                       <span class="co"># rejeições sem manipulação</span></span></code></pre></div>

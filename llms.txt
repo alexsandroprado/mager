@@ -26,11 +26,17 @@ dados da CVM antes da estimação.
 | Jones | [`gr_jones()`](https://alexsandroprado.site/mager/reference/gr_jones.md) | Jones (1991) |
 | Jones Modificado | [`gr_jones_modificado()`](https://alexsandroprado.site/mager/reference/gr_jones_modificado.md) | Dechow, Sloan e Sweeney (1995) |
 | Desempenho (ROA) | [`gr_kothari()`](https://alexsandroprado.site/mager/reference/gr_kothari.md) | Kothari, Leone e Wasley (2005) |
+| Pareamento pelo desempenho | [`gr_pareamento_desempenho()`](https://alexsandroprado.site/mager/reference/gr_pareamento_desempenho.md) | Kothari, Leone e Wasley (2005) |
 | Variáveis instrumentais | [`gr_kang_siva()`](https://alexsandroprado.site/mager/reference/gr_kang_siva.md) | Kang e Sivaramakrishnan (1995) |
+| Jones Modificado com variação do CFO | [`gr_kasznik()`](https://alexsandroprado.site/mager/reference/gr_kasznik.md) | Kasznik (1999) |
+| Jones com CFO e accruals defasados | [`gr_pae()`](https://alexsandroprado.site/mager/reference/gr_pae.md) | Pae (2005) |
+| Reconhecimento assimétrico de perdas | [`gr_ball_shivakumar()`](https://alexsandroprado.site/mager/reference/gr_ball_shivakumar.md) | Ball e Shivakumar (2006) |
+| Reversão dos accruals | [`gr_dechow_reversao()`](https://alexsandroprado.site/mager/reference/gr_dechow_reversao.md), [`gr_teste_reversao()`](https://alexsandroprado.site/mager/reference/gr_teste_reversao.md) | Dechow, Hutton, Kim e Sloan (2012) |
 | Qualidade dos accruals | [`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md), [`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md) | Dechow e Dichev (2002) |
 | DD com regressores de Jones | [`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md) | McNichols (2002) |
-| Atividades reais anormais | [`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md) | Roychowdhury (2006) |
+| Atividades reais anormais e medidas agregadas | [`gr_roychowdhury()`](https://alexsandroprado.site/mager/reference/gr_roychowdhury.md) | Roychowdhury (2006); Cohen, Dey e Lys (2008); Cohen e Zarowin (2010); Zang (2012) |
 | Accruals com controle das atividades reais | [`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md) | Paulo (2007) |
+| Suavização e discricionariedade | [`gr_suavizacao()`](https://alexsandroprado.site/mager/reference/gr_suavizacao.md) | Leuz, Nanda e Wysocki (2003) |
 | PCLD discricionária (bancos) | [`gr_dllp()`](https://alexsandroprado.site/mager/reference/gr_dllp.md) | Beatty, Ke e Petroni (2002) |
 
 ## Instalação
@@ -71,20 +77,22 @@ library(MAGER)
 # Estudo de 2015 a 2024: 2014 serve só como t-1 e 2025 fornece o CFO de t+1
 # do McNichols e do Dechow-Dichev (os demais modelos também são estimados
 # para 2025; filtre os anos do estudo). As exceções são o Kang e
-# Sivaramakrishnan, o Paulo e os custos de produção de Roychowdhury, que
-# exigem t-2: eles começam em 2016 (para cobrir 2015, comece o painel em
-# 2013).
+# Sivaramakrishnan, o Paulo, o Dechow et al. (2012) e os custos de produção
+# de Roychowdhury, que exigem t-2: eles começam em 2016 (para cobrir 2015,
+# comece o painel em 2013).
 painel <- cvm_painel(2014:2025)
 
 res <- gr_estimar_todos(painel)   # todos os modelos de accruals
 res                               # resumo da cobertura
 res$da                            # accruals discricionários e atividades reais anormais
 res$aq                            # qualidade dos accruals por firma
+res$suavizacao                    # suavização (Leuz et al., 2003) por firma
 gr_qualidade_accruals(res$da, janela = 5)  # por firma-ano, em janelas de 5 anos
 gr_tabela(res)                    # tabela com erros-padrão agrupados por firma
 gr_tabela(res, "tabela.docx")     # ou em Word, HTML, LaTeX...
+gr_tabela(res, modelos = c("Kasznik (1999)", "Pae (2005)"))  # só alguns modelos
 
-# Testes de especificação e de poder dos modelos (cerca de 35 minutos)
+# Testes de especificação e de poder dos modelos (pouco mais de uma hora)
 tst <- gr_testar_modelos(painel, semente = 2026)
 tst
 gr_exportar_resultados(tst, "testes_modelos.xlsx")
@@ -123,6 +131,14 @@ d <- gr_descontinuidade(res)                 # Burgstahler e Dichev (1997)
 d
 gr_descontinuidade(res, "dlucro_esc")        # quedas do lucro, em vez de prejuízos
 
+# Há accruals inflados que revertem nos anos seguintes? (Dechow et al., 2012)
+p <- res$dados
+p$evento <- p$roa >= 0 & p$roa <= 0.01       # firmas-ano de interesse
+gr_teste_reversao(p, "evento")
+
+# Suavização por setor, como Leuz, Nanda e Wysocki (2003) fazem por país
+gr_suavizacao(res, nivel = "grupo", grupos = "setor")
+
 # Descritivas, correlações e comparações
 gr_descritiva(res)
 gr_descritiva(res, "da_kothari", por = "setor")
@@ -134,7 +150,7 @@ gr_grafico(res, "da_kothari", por = "setor")           # comparação dos setore
 gr_grafico(res, "da_kothari", firma = 9512)            # uma firma e o seu setor
 gr_grafico(res, "aq_dd", firma = 9512)                 # qualidade dos accruals
 
-# Qual modelo usar? Especificação e poder (o teste completo leva cerca de 35 min)
+# Qual modelo usar? Especificação e poder (o teste completo leva pouco mais de 1 h)
 tst <- gr_testar_modelos(painel, semente = 2026)
 gr_grafico(tst)                                        # curva de poder
 gr_grafico(tst, "especificacao")                       # rejeições sem manipulação
@@ -376,22 +392,48 @@ Download das DFPs e montagem dos painéis firma-ano.
 
 ## Accruals discricionários
 
+Modelos da família Jones, controle do desempenho e variáveis
+instrumentais.
+
 - [`gr_jones()`](https://alexsandroprado.site/mager/reference/gr_jones.md)
   : Modelo de Jones (1991)
 - [`gr_jones_modificado()`](https://alexsandroprado.site/mager/reference/gr_jones_modificado.md)
   : Modelo de Jones Modificado (Dechow, Sloan e Sweeney, 1995)
 - [`gr_kothari()`](https://alexsandroprado.site/mager/reference/gr_kothari.md)
   : Modelo de Kothari, Leone e Wasley (2005)
+- [`gr_pareamento_desempenho()`](https://alexsandroprado.site/mager/reference/gr_pareamento_desempenho.md)
+  : Accruals discricionários pareados pelo desempenho (Kothari, Leone e
+  Wasley, 2005)
 - [`gr_kang_siva()`](https://alexsandroprado.site/mager/reference/gr_kang_siva.md)
   : Modelo de Kang e Sivaramakrishnan (1995) por variáveis instrumentais
+- [`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md)
+  : Modelo de Paulo (2007)
+
+## Fluxo de caixa e reversão dos accruals
+
+Modelos que controlam o fluxo de caixa operacional, a assimetria no
+reconhecimento de perdas e a reversão dos accruals.
+
+- [`gr_kasznik()`](https://alexsandroprado.site/mager/reference/gr_kasznik.md)
+  : Modelo de Kasznik (1999)
+- [`gr_pae()`](https://alexsandroprado.site/mager/reference/gr_pae.md) :
+  Modelo de Pae (2005)
+- [`gr_ball_shivakumar()`](https://alexsandroprado.site/mager/reference/gr_ball_shivakumar.md)
+  : Modelo de Ball e Shivakumar (2006)
+- [`gr_dechow_reversao()`](https://alexsandroprado.site/mager/reference/gr_dechow_reversao.md)
+  : Modelo de Dechow, Hutton, Kim e Sloan (2012)
+
+## Qualidade dos accruals e suavização
+
 - [`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md)
   : Modelo de Dechow e Dichev (2002)
 - [`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md)
   : Modelo de McNichols (2002)
 - [`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md)
   : Qualidade dos accruals (Dechow e Dichev, 2002)
-- [`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md)
-  : Modelo de Paulo (2007)
+- [`gr_suavizacao()`](https://alexsandroprado.site/mager/reference/gr_suavizacao.md)
+  : Medidas de suavização e de discricionariedade de Leuz, Nanda e
+  Wysocki (2003)
 
 ## Atividades reais e instituições financeiras
 
@@ -418,11 +460,13 @@ Download das DFPs e montagem dos painéis firma-ano.
 
 ## Análise dos resultados
 
-Descontinuidade em torno de zero, estatísticas descritivas, comparações
-e gráficos.
+Descontinuidade em torno de zero, teste de reversão dos accruals,
+estatísticas descritivas, comparações e gráficos.
 
 - [`gr_descontinuidade()`](https://alexsandroprado.site/mager/reference/gr_descontinuidade.md)
   : Descontinuidade na distribuição dos lucros
+- [`gr_teste_reversao()`](https://alexsandroprado.site/mager/reference/gr_teste_reversao.md)
+  : Teste de reversão dos accruals (Dechow, Hutton, Kim e Sloan, 2012)
 - [`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md)
   : Estatísticas descritivas, correlações e comparação de grupos
 - [`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)

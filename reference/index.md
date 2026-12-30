@@ -48,22 +48,48 @@ Download das DFPs e montagem dos painéis firma-ano.
 
 ## Accruals discricionários
 
+Modelos da família Jones, controle do desempenho e variáveis
+instrumentais.
+
 - [`gr_jones()`](https://alexsandroprado.site/mager/reference/gr_jones.md)
   : Modelo de Jones (1991)
 - [`gr_jones_modificado()`](https://alexsandroprado.site/mager/reference/gr_jones_modificado.md)
   : Modelo de Jones Modificado (Dechow, Sloan e Sweeney, 1995)
 - [`gr_kothari()`](https://alexsandroprado.site/mager/reference/gr_kothari.md)
   : Modelo de Kothari, Leone e Wasley (2005)
+- [`gr_pareamento_desempenho()`](https://alexsandroprado.site/mager/reference/gr_pareamento_desempenho.md)
+  : Accruals discricionários pareados pelo desempenho (Kothari, Leone e
+  Wasley, 2005)
 - [`gr_kang_siva()`](https://alexsandroprado.site/mager/reference/gr_kang_siva.md)
   : Modelo de Kang e Sivaramakrishnan (1995) por variáveis instrumentais
+- [`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md)
+  : Modelo de Paulo (2007)
+
+## Fluxo de caixa e reversão dos accruals
+
+Modelos que controlam o fluxo de caixa operacional, a assimetria no
+reconhecimento de perdas e a reversão dos accruals.
+
+- [`gr_kasznik()`](https://alexsandroprado.site/mager/reference/gr_kasznik.md)
+  : Modelo de Kasznik (1999)
+- [`gr_pae()`](https://alexsandroprado.site/mager/reference/gr_pae.md) :
+  Modelo de Pae (2005)
+- [`gr_ball_shivakumar()`](https://alexsandroprado.site/mager/reference/gr_ball_shivakumar.md)
+  : Modelo de Ball e Shivakumar (2006)
+- [`gr_dechow_reversao()`](https://alexsandroprado.site/mager/reference/gr_dechow_reversao.md)
+  : Modelo de Dechow, Hutton, Kim e Sloan (2012)
+
+## Qualidade dos accruals e suavização
+
 - [`gr_dechow_dichev()`](https://alexsandroprado.site/mager/reference/gr_dechow_dichev.md)
   : Modelo de Dechow e Dichev (2002)
 - [`gr_mcnichols()`](https://alexsandroprado.site/mager/reference/gr_mcnichols.md)
   : Modelo de McNichols (2002)
 - [`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md)
   : Qualidade dos accruals (Dechow e Dichev, 2002)
-- [`gr_paulo()`](https://alexsandroprado.site/mager/reference/gr_paulo.md)
-  : Modelo de Paulo (2007)
+- [`gr_suavizacao()`](https://alexsandroprado.site/mager/reference/gr_suavizacao.md)
+  : Medidas de suavização e de discricionariedade de Leuz, Nanda e
+  Wysocki (2003)
 
 ## Atividades reais e instituições financeiras
 
@@ -90,11 +116,13 @@ Download das DFPs e montagem dos painéis firma-ano.
 
 ## Análise dos resultados
 
-Descontinuidade em torno de zero, estatísticas descritivas, comparações
-e gráficos.
+Descontinuidade em torno de zero, teste de reversão dos accruals,
+estatísticas descritivas, comparações e gráficos.
 
 - [`gr_descontinuidade()`](https://alexsandroprado.site/mager/reference/gr_descontinuidade.md)
   : Descontinuidade na distribuição dos lucros
+- [`gr_teste_reversao()`](https://alexsandroprado.site/mager/reference/gr_teste_reversao.md)
+  : Teste de reversão dos accruals (Dechow, Hutton, Kim e Sloan, 2012)
 - [`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md)
   : Estatísticas descritivas, correlações e comparação de grupos
 - [`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)

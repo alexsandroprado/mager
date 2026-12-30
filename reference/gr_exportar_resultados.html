@@ -7,23 +7,25 @@
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Grava os resultados em Excel — gr_exportar_resultados"><meta name="description" content="Grava, em abas separadas, os accruals discricionários e as atividades
 reais anormais por firma-ano (aba accruals_discricionarios), a
-qualidade dos accruals por firma, os coeficientes dos modelos agrupados
+qualidade dos accruals e as medidas de suavização por firma (abas
+qualidade_accruals e suavizacao), os coeficientes dos modelos agrupados
 (com erros-padrão agrupados por firma), o diagnóstico de instrumentos
 fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 instrumentos_ks) e, se houver, a provisão discricionária dos bancos.
 Com um objeto de gr_testar_modelos(), grava as abas especificacao e
-poder; com um de gr_descontinuidade() ou gr_descritiva(), uma aba
-para cada tabela. Quando os dados vieram da CVM, a aba fontes_cvm lista os
+poder; com um de gr_descontinuidade(), gr_descritiva() ou
+gr_teste_reversao(), uma aba para cada tabela. Quando os dados vieram da CVM, a aba fontes_cvm lista os
 arquivos usados e o identificador (MD5) da versão de cada um (ver
 cvm_fontes())."><meta property="og:description" content="Grava, em abas separadas, os accruals discricionários e as atividades
 reais anormais por firma-ano (aba accruals_discricionarios), a
-qualidade dos accruals por firma, os coeficientes dos modelos agrupados
+qualidade dos accruals e as medidas de suavização por firma (abas
+qualidade_accruals e suavizacao), os coeficientes dos modelos agrupados
 (com erros-padrão agrupados por firma), o diagnóstico de instrumentos
 fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 instrumentos_ks) e, se houver, a provisão discricionária dos bancos.
 Com um objeto de gr_testar_modelos(), grava as abas especificacao e
-poder; com um de gr_descontinuidade() ou gr_descritiva(), uma aba
-para cada tabela. Quando os dados vieram da CVM, a aba fontes_cvm lista os
+poder; com um de gr_descontinuidade(), gr_descritiva() ou
+gr_teste_reversao(), uma aba para cada tabela. Quando os dados vieram da CVM, a aba fontes_cvm lista os
 arquivos usados e o identificador (MD5) da versão de cada um (ver
 cvm_fontes())."><meta property="og:image" content="https://alexsandroprado.site/mager/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Avance para o conteúdo</a>
@@ -65,13 +67,14 @@ cvm_fontes())."><meta property="og:image" content="https://alexsandroprado.site/
     <div class="ref-description section level2">
     <p>Grava, em abas separadas, os accruals discricionários e as atividades
 reais anormais por firma-ano (aba <code>accruals_discricionarios</code>), a
-qualidade dos accruals por firma, os coeficientes dos modelos agrupados
+qualidade dos accruals e as medidas de suavização por firma (abas
+<code>qualidade_accruals</code> e <code>suavizacao</code>), os coeficientes dos modelos agrupados
 (com erros-padrão agrupados por firma), o diagnóstico de instrumentos
 fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 <code>instrumentos_ks</code>) e, se houver, a provisão discricionária dos bancos.
 Com um objeto de <code><a href="gr_testar_modelos.html">gr_testar_modelos()</a></code>, grava as abas <code>especificacao</code> e
-<code>poder</code>; com um de <code><a href="gr_descontinuidade.html">gr_descontinuidade()</a></code> ou <code><a href="gr_descritiva.html">gr_descritiva()</a></code>, uma aba
-para cada tabela. Quando os dados vieram da CVM, a aba <code>fontes_cvm</code> lista os
+<code>poder</code>; com um de <code><a href="gr_descontinuidade.html">gr_descontinuidade()</a></code>, <code><a href="gr_descritiva.html">gr_descritiva()</a></code> ou
+<code><a href="gr_teste_reversao.html">gr_teste_reversao()</a></code>, uma aba para cada tabela. Quando os dados vieram da CVM, a aba <code>fontes_cvm</code> lista os
 arquivos usados e o identificador (MD5) da versão de cada um (ver
 <code><a href="cvm_fontes.html">cvm_fontes()</a></code>).</p>
     </div>
@@ -87,8 +90,8 @@ arquivos usados e o identificador (MD5) da versão de cada um (ver
 
 <dl><dt id="arg-resultado">resultado<a class="anchor" aria-label="anchor" href="#arg-resultado"></a></dt>
 <dd><p>Objeto de <code><a href="gr_estimar_todos.html">gr_estimar_todos()</a></code>, <code><a href="gr_dllp.html">gr_dllp()</a></code>,
-<code><a href="gr_layout_estimar.html">gr_layout_estimar()</a></code>, <code><a href="gr_testar_modelos.html">gr_testar_modelos()</a></code>, <code><a href="gr_descontinuidade.html">gr_descontinuidade()</a></code> ou
-<code><a href="gr_descritiva.html">gr_descritiva()</a></code>.</p></dd>
+<code><a href="gr_layout_estimar.html">gr_layout_estimar()</a></code>, <code><a href="gr_testar_modelos.html">gr_testar_modelos()</a></code>, <code><a href="gr_descontinuidade.html">gr_descontinuidade()</a></code>,
+<code><a href="gr_descritiva.html">gr_descritiva()</a></code> ou <code><a href="gr_teste_reversao.html">gr_teste_reversao()</a></code>.</p></dd>
 
 
 <dt id="arg-arquivo">arquivo<a class="anchor" aria-label="anchor" href="#arg-arquivo"></a></dt>
@@ -105,7 +108,7 @@ arquivos usados e o identificador (MD5) da versão de cada um (ver
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="gr_estimar_todos.html">gr_estimar_todos</a></span><span class="op">(</span><span class="fu"><a href="gr_dados_exemplo.html">gr_dados_exemplo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Kang-Sivaramakrishnan: 0 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor &gt;= 10 e Cragg-Donald &gt;= 7.03).</span>
 <span class="r-in"><span><span class="fu">gr_exportar_resultados</span><span class="op">(</span><span class="va">res</span>, <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".xlsx"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Resultados gravados em /tmp/RtmpZtjESd/file196b7327e1b8.xlsx</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Resultados gravados em /tmp/RtmpCZrktl/file189c23d640f3.xlsx</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Índice"><h2>Nesta página</h2>

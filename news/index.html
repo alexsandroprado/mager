@@ -57,10 +57,18 @@
 <div class="section level3">
 <h3 id="modelos-0-1-0">Modelos<a class="anchor" aria-label="anchor" href="#modelos-0-1-0"></a></h3>
 <ul><li>Accruals discricionários: Jones, Jones Modificado, Kothari, Leone e Wasley, Kang e Sivaramakrishnan, Dechow e Dichev, McNichols e Paulo (2007); atividades reais anormais de Roychowdhury (2006); provisão discricionária de instituições financeiras (<code><a href="../reference/gr_dllp.html">gr_dllp()</a></code>).</li>
+<li>Modelos que controlam o fluxo de caixa operacional: <code><a href="../reference/gr_kasznik.html">gr_kasznik()</a></code> (Kasznik, 1999), <code><a href="../reference/gr_pae.html">gr_pae()</a></code> (Pae, 2005) e <code><a href="../reference/gr_ball_shivakumar.html">gr_ball_shivakumar()</a></code> (Ball e Shivakumar, 2006, com o reconhecimento assimétrico de perdas).</li>
+<li>Reversão dos accruals (Dechow, Hutton, Kim e Sloan, 2012): <code><a href="../reference/gr_dechow_reversao.html">gr_dechow_reversao()</a></code>, o Jones Modificado com os accruals de t-1, e <code><a href="../reference/gr_teste_reversao.html">gr_teste_reversao()</a></code>, o teste com as indicadoras do ano de interesse e dos anos de reversão.</li>
 <li>
-<code><a href="../reference/gr_estimar_todos.html">gr_estimar_todos()</a></code> estima todos os modelos, e <code><a href="../reference/gr_tabela.html">gr_tabela()</a></code> gera a tabela de coeficientes, com erros-padrão agrupados por firma e correção para amostras pequenas (HC1).</li>
+<code><a href="../reference/gr_pareamento_desempenho.html">gr_pareamento_desempenho()</a></code>: accruals discricionários pareados pela firma do mesmo setor-ano com o ROA mais próximo (Kothari, Leone e Wasley, 2005).</li>
 <li>
-<code><a href="../reference/gr_testar_modelos.html">gr_testar_modelos()</a></code>: testes de especificação e de poder dos modelos (Dechow, Sloan e Sweeney, 1995; Kothari, Leone e Wasley, 2005).</li>
+<code><a href="../reference/gr_roychowdhury.html">gr_roychowdhury()</a></code> traz, além de <code>rem</code>, as medidas agregadas <code>rem_cfo_desp</code> (Cohen e Zarowin, 2010) e <code>rem_padronizado</code>, a soma dos três componentes padronizados (Cohen, Dey e Lys, 2008).</li>
+<li>
+<code><a href="../reference/gr_suavizacao.html">gr_suavizacao()</a></code>: medidas de suavização e de discricionariedade de Leuz, Nanda e Wysocki (2003), por firma (também em janelas móveis) ou por grupo, com a medida agregada.</li>
+<li>
+<code><a href="../reference/gr_estimar_todos.html">gr_estimar_todos()</a></code> estima todos os modelos (inclusive o Jones Modificado pareado e as medidas de suavização), e <code><a href="../reference/gr_tabela.html">gr_tabela()</a></code> gera a tabela de coeficientes, com erros-padrão agrupados por firma e correção para amostras pequenas (HC1); com <code>modelos</code>, a tabela mostra só os modelos escolhidos.</li>
+<li>
+<code><a href="../reference/gr_testar_modelos.html">gr_testar_modelos()</a></code>: testes de especificação e de poder dos modelos (Dechow, Sloan e Sweeney, 1995; Kothari, Leone e Wasley, 2005), inclusive dos novos modelos e da medida pareada.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="dados-de-outras-fontes-e-exportação-0-1-0">Dados de outras fontes e exportação<a class="anchor" aria-label="anchor" href="#dados-de-outras-fontes-e-exporta%C3%A7%C3%A3o-0-1-0"></a></h3>

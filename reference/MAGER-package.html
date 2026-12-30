@@ -58,13 +58,16 @@ pacote tem quatro grupos de funções.</p>
 <code><a href="cvm_extrair_conta.html">cvm_extrair_conta()</a></code>, <code><a href="cvm_auditar_conta.html">cvm_auditar_conta()</a></code>, <code><a href="cvm_painel.html">cvm_painel()</a></code>,
 <code><a href="cvm_painel_financeiras.html">cvm_painel_financeiras()</a></code> e <code><a href="cvm_exportar_layout.html">cvm_exportar_layout()</a></code>.</p>
 <p><strong>Modelos</strong> (prefixo <code>gr_</code>): <code><a href="gr_preparar.html">gr_preparar()</a></code>, <code><a href="gr_jones.html">gr_jones()</a></code>,
-<code><a href="gr_jones_modificado.html">gr_jones_modificado()</a></code>, <code><a href="gr_kothari.html">gr_kothari()</a></code>, <code><a href="gr_kang_siva.html">gr_kang_siva()</a></code>,
-<code><a href="gr_dechow_dichev.html">gr_dechow_dichev()</a></code>, <code><a href="gr_qualidade_accruals.html">gr_qualidade_accruals()</a></code>, <code><a href="gr_mcnichols.html">gr_mcnichols()</a></code>,
-<code><a href="gr_roychowdhury.html">gr_roychowdhury()</a></code>, <code><a href="gr_paulo.html">gr_paulo()</a></code>, <code><a href="gr_estimar_todos.html">gr_estimar_todos()</a></code>,
-<code><a href="gr_testar_modelos.html">gr_testar_modelos()</a></code> (testes de especificação e de poder),
-<code><a href="gr_preparar_dllp.html">gr_preparar_dllp()</a></code>, <code><a href="gr_dllp.html">gr_dllp()</a></code> e <code><a href="gr_tabela.html">gr_tabela()</a></code>.</p>
+<code><a href="gr_jones_modificado.html">gr_jones_modificado()</a></code>, <code><a href="gr_kothari.html">gr_kothari()</a></code>, <code><a href="gr_pareamento_desempenho.html">gr_pareamento_desempenho()</a></code>,
+<code><a href="gr_kang_siva.html">gr_kang_siva()</a></code>, <code><a href="gr_kasznik.html">gr_kasznik()</a></code>, <code><a href="gr_pae.html">gr_pae()</a></code>, <code><a href="gr_ball_shivakumar.html">gr_ball_shivakumar()</a></code>,
+<code><a href="gr_dechow_reversao.html">gr_dechow_reversao()</a></code>, <code><a href="gr_dechow_dichev.html">gr_dechow_dichev()</a></code>, <code><a href="gr_qualidade_accruals.html">gr_qualidade_accruals()</a></code>,
+<code><a href="gr_mcnichols.html">gr_mcnichols()</a></code>, <code><a href="gr_roychowdhury.html">gr_roychowdhury()</a></code>, <code><a href="gr_paulo.html">gr_paulo()</a></code>, <code><a href="gr_suavizacao.html">gr_suavizacao()</a></code>,
+<code><a href="gr_estimar_todos.html">gr_estimar_todos()</a></code>, <code><a href="gr_testar_modelos.html">gr_testar_modelos()</a></code> (testes de especificação e de
+poder), <code><a href="gr_preparar_dllp.html">gr_preparar_dllp()</a></code>, <code><a href="gr_dllp.html">gr_dllp()</a></code> e <code><a href="gr_tabela.html">gr_tabela()</a></code>.</p>
 <p><strong>Análise dos resultados</strong>: <code><a href="gr_descontinuidade.html">gr_descontinuidade()</a></code> testa o salto da
-distribuição dos lucros em torno de zero, <code><a href="gr_descritiva.html">gr_descritiva()</a></code> resume,
+distribuição dos lucros em torno de zero, <code><a href="gr_teste_reversao.html">gr_teste_reversao()</a></code> testa o
+gerenciamento em anos de interesse pela reversão dos accruals (Dechow et
+al., 2012), <code><a href="gr_descritiva.html">gr_descritiva()</a></code> resume,
 correlaciona e compara as medidas entre grupos e <code><a href="gr_grafico.html">gr_grafico()</a></code> faz os
 gráficos, inclusive os da qualidade dos accruals e dos testes de
 especificação e de poder, com notas de interpretação.</p>
@@ -115,8 +118,7 @@ gerenciamento de resultados</em>. Tese (Doutorado), FEA/USP.</p>
     <div class="section level2">
     <h2 id="autor">Autor<a class="anchor" aria-label="anchor" href="#autor"></a></h2>
     <p><strong>Maintainer</strong>: Alexsandro Prado <a href="mailto:alexsandro.prado@ufersa.edu.br">alexsandro.prado@ufersa.edu.br</a> (<a href="https://orcid.org/0000-0002-7072-3621" class="external-link">ORCID</a>) [copyright holder]</p>
-<p>Authors:</p><ul><li><p>Alexsandro Prado <a href="mailto:alexsandro.prado@ufersa.edu.br">alexsandro.prado@ufersa.edu.br</a> (<a href="https://orcid.org/0000-0002-7072-3621" class="external-link">ORCID</a>) [copyright holder]</p></li>
-</ul></div>
+    </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Índice"><h2>Nesta página</h2>
     </nav></aside></div>

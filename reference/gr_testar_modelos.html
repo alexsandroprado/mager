@@ -90,7 +90,10 @@ se <code>preparar = FALSE</code>, o resultado de <code><a href="gr_preparar.html
 
 <dt id="arg-modelos">modelos<a class="anchor" aria-label="anchor" href="#arg-modelos"></a></dt>
 <dd><p>Modelos a comparar: <code>"jones"</code>, <code>"jones_modificado"</code>,
-<code>"kothari"</code> (ROA de t), <code>"kothari_t1"</code> (ROA de t-1) e <code>"paulo"</code>.</p></dd>
+<code>"jones_mod_pareado"</code> (Jones Modificado pareado pelo ROA de t, ver
+<code><a href="gr_pareamento_desempenho.html">gr_pareamento_desempenho()</a></code>), <code>"kothari"</code> (ROA de t), <code>"kothari_t1"</code>
+(ROA de t-1), <code>"kasznik"</code>, <code>"pae"</code>, <code>"ball_shivakumar"</code>,
+<code>"dechow_2012"</code> (ver <code><a href="gr_dechow_reversao.html">gr_dechow_reversao()</a></code>) e <code>"paulo"</code>.</p></dd>
 
 
 <dt id="arg-n-amostra">n_amostra<a class="anchor" aria-label="anchor" href="#arg-n-amostra"></a></dt>
@@ -178,21 +181,25 @@ detectada. A parcela <code>vendas_prazo</code> da manipulação é tratada como 
 prazo e somada à variação da receita e das contas a receber (e à receita,
 no modelo de Paulo), como em Kothari, Leone e Wasley (2005). Como a
 manipulação também aumenta o lucro, o ROA de t (e o seu quadrado) recebe
-o mesmo acréscimo.</p></li>
+o mesmo acréscimo; o fluxo de caixa operacional não muda, pois a
+manipulação é feita por accruals. No Jones Modificado pareado, o par é
+escolhido depois da manipulação, pelo ROA já alterado.</p></li>
 </ul><p>Todos os modelos são comparados na mesma base: as firmas-ano com accrual
 discricionário em todos os modelos escolhidos. Ficam de fora o modelo de
 Kang e Sivaramakrishnan, que cobre parte pequena da amostra, e o de
 McNichols, cuja variável dependente são os accruals de capital de giro.</p>
 <p>Cada repetição do teste de poder reestima os modelos: com os dados da CVM
-de 2014 a 2025, cerca de 2 segundos por repetição, ou 35 minutos com 250
-repetições e quatro níveis. Para uma avaliação rápida, use <code>n_rep</code> menor.
+de 2014 a 2025 e todos os modelos, cerca de 4 segundos por repetição, ou
+pouco mais de uma hora com 250 repetições e quatro níveis. Para uma avaliação rápida, use <code>n_rep</code> menor.
 Com <code>semente</code>, os resultados são reprodutíveis, e cada nível de
 manipulação usa uma semente própria, derivada de <code>semente</code> e do nível:
 acrescentar ou retirar níveis não altera os resultados dos demais, e os
 níveis podem ser rodados em sessões separadas.</p>
-<p>Limitações: a manipulação não é revertida no ano seguinte, e as amostras
-de CFO extremo tendem a rejeitar a hipótese nula em todos os modelos,
-porque os accruals totais são o lucro menos o CFO.</p>
+<p>Limitações: a manipulação não é revertida no ano seguinte. Como os
+accruals totais são o lucro menos o CFO, as amostras de CFO extremo tendem
+a rejeitar a hipótese nula nos modelos que não controlam o CFO, e as de
+ROA extremo, nos que não controlam o desempenho (ver a seção de
+resultados de referência da vinheta).</p>
     </div>
     <div class="section level2">
     <h2 id="refer-ncias">Referências<a class="anchor" aria-label="anchor" href="#refer-ncias"></a></h2>

@@ -5,15 +5,19 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Estima todos os modelos de accruals discricionários — gr_estimar_todos"><meta name="description" content="Prepara os dados (opcional) e estima Jones, Jones Modificado, Kothari, Kang
-e Sivaramakrishnan (IV), Dechow e Dichev, McNichols, as atividades reais
-anormais de Roychowdhury e o modelo de Paulo. Também estima versões
-agrupadas (pooled) de cinco modelos, com efeitos fixos de setor e ano,
-para reportar os coeficientes numa única tabela com gr_tabela()."><meta property="og:description" content="Prepara os dados (opcional) e estima Jones, Jones Modificado, Kothari, Kang
-e Sivaramakrishnan (IV), Dechow e Dichev, McNichols, as atividades reais
-anormais de Roychowdhury e o modelo de Paulo. Também estima versões
-agrupadas (pooled) de cinco modelos, com efeitos fixos de setor e ano,
-para reportar os coeficientes numa única tabela com gr_tabela()."><meta property="og:image" content="https://alexsandroprado.site/mager/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Estima todos os modelos de accruals discricionários — gr_estimar_todos"><meta name="description" content="Prepara os dados (opcional) e estima Jones, Jones Modificado (também
+pareado pelo desempenho), Kothari, Kang e Sivaramakrishnan (IV), Kasznik,
+Pae, Ball e Shivakumar, Dechow et al. (2012), Dechow e Dichev, McNichols,
+as atividades reais anormais de Roychowdhury, o modelo de Paulo e as
+medidas de suavização de Leuz, Nanda e Wysocki (2003). Também estima
+versões agrupadas (pooled) de nove modelos, com efeitos fixos de setor e
+ano, para reportar os coeficientes com gr_tabela()."><meta property="og:description" content="Prepara os dados (opcional) e estima Jones, Jones Modificado (também
+pareado pelo desempenho), Kothari, Kang e Sivaramakrishnan (IV), Kasznik,
+Pae, Ball e Shivakumar, Dechow et al. (2012), Dechow e Dichev, McNichols,
+as atividades reais anormais de Roychowdhury, o modelo de Paulo e as
+medidas de suavização de Leuz, Nanda e Wysocki (2003). Também estima
+versões agrupadas (pooled) de nove modelos, com efeitos fixos de setor e
+ano, para reportar os coeficientes com gr_tabela()."><meta property="og:image" content="https://alexsandroprado.site/mager/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Avance para o conteúdo</a>
 
 
@@ -51,11 +55,13 @@ para reportar os coeficientes numa única tabela com gr_tabela()."><meta propert
     </div>
 
     <div class="ref-description section level2">
-    <p>Prepara os dados (opcional) e estima Jones, Jones Modificado, Kothari, Kang
-e Sivaramakrishnan (IV), Dechow e Dichev, McNichols, as atividades reais
-anormais de Roychowdhury e o modelo de Paulo. Também estima versões
-agrupadas (pooled) de cinco modelos, com efeitos fixos de setor e ano,
-para reportar os coeficientes numa única tabela com <code><a href="gr_tabela.html">gr_tabela()</a></code>.</p>
+    <p>Prepara os dados (opcional) e estima Jones, Jones Modificado (também
+pareado pelo desempenho), Kothari, Kang e Sivaramakrishnan (IV), Kasznik,
+Pae, Ball e Shivakumar, Dechow et al. (2012), Dechow e Dichev, McNichols,
+as atividades reais anormais de Roychowdhury, o modelo de Paulo e as
+medidas de suavização de Leuz, Nanda e Wysocki (2003). Também estima
+versões agrupadas (pooled) de nove modelos, com efeitos fixos de setor e
+ano, para reportar os coeficientes com <code><a href="gr_tabela.html">gr_tabela()</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -71,6 +77,7 @@ para reportar os coeficientes numa única tabela com <code><a href="gr_tabela.ht
 <span>  criterio_iv <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ambos"</span>, <span class="st">"cragg_donald"</span>, <span class="st">"f_individual"</span><span class="op">)</span>,</span>
 <span>  n_min_anos_aq <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  n_min_paulo <span class="op">=</span> <span class="fl">30</span>,</span>
+<span>  n_min_anos_suavizacao <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -129,6 +136,11 @@ accruals.</p></dd>
 <dd><p>Mínimo de observações por setor no modelo de Paulo.</p></dd>
 
 
+<dt id="arg-n-min-anos-suavizacao">n_min_anos_suavizacao<a class="anchor" aria-label="anchor" href="#arg-n-min-anos-suavizacao"></a></dt>
+<dd><p>Mínimo de anos por firma para as medidas de
+suavização.</p></dd>
+
+
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Se <code>TRUE</code>, informa quantos grupos foram descartados.</p></dd>
 
@@ -137,11 +149,15 @@ accruals.</p></dd>
     <h2 id="valor">Valor<a class="anchor" aria-label="anchor" href="#valor"></a></h2>
     <p>Objeto da classe <code>gr_resultado</code>, uma lista com:</p><ul><li><p><code>dados</code>: painel preparado;</p></li>
 <li><p><code>da</code>: accruals discricionários por firma-ano (<code>da_jones</code>,
-<code>da_jones_mod</code>, <code>da_kothari</code>, <code>da_ks_iv</code>, <code>da_mcnichols</code>, <code>da_paulo</code>),
-resíduo de Dechow-Dichev (<code>residuo_dd</code>) e atividades reais anormais
-(<code>ab_prod</code>, <code>ab_desp</code>, <code>ab_cfo</code> e <code>rem</code>; ver <code><a href="gr_roychowdhury.html">gr_roychowdhury()</a></code>);</p></li>
+<code>da_jones_mod</code>, <code>da_pareado</code>, <code>da_kothari</code>, <code>da_ks_iv</code>, <code>da_kasznik</code>,
+<code>da_pae</code>, <code>da_ball_shivakumar</code>, <code>da_dhks</code>, <code>da_mcnichols</code>,
+<code>da_paulo</code>), resíduo de Dechow-Dichev (<code>residuo_dd</code>) e atividades
+reais anormais (<code>ab_prod</code>, <code>ab_desp</code>, <code>ab_cfo</code>, <code>rem</code>,
+<code>rem_cfo_desp</code> e <code>rem_padronizado</code>; ver <code><a href="gr_roychowdhury.html">gr_roychowdhury()</a></code>);</p></li>
 <li><p><code>aq</code>: qualidade dos accruals por firma (para a medida por firma-ano em
 janela móvel, use <code>gr_qualidade_accruals(res$da, janela = 5)</code>);</p></li>
+<li><p><code>suavizacao</code>: medidas de Leuz, Nanda e Wysocki (2003) por firma (ver
+<code><a href="gr_suavizacao.html">gr_suavizacao()</a></code>);</p></li>
 <li><p><code>modelos</code> e <code>vcov</code>: modelos agrupados e matrizes de covariância
 agrupadas por firma, usados por <code><a href="gr_tabela.html">gr_tabela()</a></code>;</p></li>
 <li><p><code>diagnostico_ks</code>: diagnóstico de instrumentos fracos de cada grupo do
@@ -151,10 +167,12 @@ Sanderson-Windmeijer e se o grupo foi aceito).</p></li>
     <div class="section level2">
     <h2 id="detalhes">Detalhes<a class="anchor" aria-label="anchor" href="#detalhes"></a></h2>
     <p>Os accruals discricionários usados na análise vêm das regressões por grupo
-(setor-ano nos modelos da família Jones e de Roychowdhury; setor nos de
-Dechow-Dichev, McNichols e Paulo, cujos regressores de Roychowdhury também
-são estimados por setor, como em Mota, 2018). As versões agrupadas servem
-só para relatório e diagnóstico.</p>
+(setor-ano nos modelos da família Jones, nos que controlam o fluxo de caixa
+e nos de Roychowdhury; setor nos de Dechow-Dichev, McNichols e Paulo, cujos
+regressores de Roychowdhury também são estimados por setor, como em Mota,
+2018). O Jones Modificado pareado subtrai o accrual da firma do mesmo
+setor-ano com o ROA de t mais próximo (<code><a href="gr_pareamento_desempenho.html">gr_pareamento_desempenho()</a></code>). As
+versões agrupadas servem só para relatório e diagnóstico.</p>
     </div>
     <div class="section level2">
     <h2 id="veja-tamb-m">Veja também<a class="anchor" aria-label="anchor" href="#veja-tamb-m"></a></h2>
@@ -171,29 +189,34 @@ análise dos resultados; <code><a href="gr_tabela.html">gr_tabela()</a></code> p
 <span class="r-out co"><span class="r-pr">#&gt;</span> Observações preparadas: 1200 | firmas: 120 | anos: 2015-2024 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Observações com accrual discricionário estimado:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     da_jones da_jones_mod   da_kothari     da_ks_iv da_mcnichols     da_paulo </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         1200         1200         1200         1080         1080         1080 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   residuo_dd </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         1080 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           da_jones       da_jones_mod         da_pareado         da_kothari </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               1200               1200               1200               1200 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           da_ks_iv         da_kasznik             da_pae da_ball_shivakumar </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               1080               1200               1200               1200 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            da_dhks       da_mcnichols           da_paulo         residuo_dd </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               1080               1080               1080               1080 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Kang-Sivaramakrishnan: 36 de 36 grupos aceitos no teste de instrumentos fracos (ver $diagnostico_ks).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Atividades reais anormais (Roychowdhury): 1080 firmas-ano com ab_prod e ab_desp</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Firmas com qualidade dos accruals (Dechow-Dichev): 120 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Firmas com medidas de suavização (Leuz et al., 2003): 120 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Use gr_tabela() para a tabela dos modelos e $da para os accruals.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">da</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 14</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   firma   ano setor    da_jones da_jones_mod da_kothari da_ks_iv da_mcnichols</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1  <span style="text-decoration: underline;">2</span>015 Setor A -<span style="color: #BB0000;">0.014</span><span style="color: #BB0000; text-decoration: underline;">4</span>      -<span style="color: #BB0000;">0.012</span><span style="color: #BB0000; text-decoration: underline;">3</span>     0.005<span style="text-decoration: underline;">07</span>  <span style="color: #BB0000;">NA</span>            0.014<span style="text-decoration: underline;">1</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>     1  <span style="text-decoration: underline;">2</span>016 Setor A  0.006<span style="text-decoration: underline;">61</span>      0.009<span style="text-decoration: underline;">88</span>    0.033<span style="text-decoration: underline;">0</span>    0.020<span style="text-decoration: underline;">9</span>      -<span style="color: #BB0000;">0.002</span><span style="color: #BB0000; text-decoration: underline;">10</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>     1  <span style="text-decoration: underline;">2</span>017 Setor A -<span style="color: #BB0000;">0.033</span><span style="color: #BB0000; text-decoration: underline;">8</span>      -<span style="color: #BB0000;">0.036</span><span style="color: #BB0000; text-decoration: underline;">2</span>    -<span style="color: #BB0000;">0.036</span><span style="color: #BB0000; text-decoration: underline;">5</span>   -<span style="color: #BB0000;">0.046</span><span style="color: #BB0000; text-decoration: underline;">9</span>      -<span style="color: #BB0000;">0.009</span><span style="color: #BB0000; text-decoration: underline;">05</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>     1  <span style="text-decoration: underline;">2</span>018 Setor A  0.015<span style="text-decoration: underline;">3</span>       0.014<span style="text-decoration: underline;">8</span>     0.019<span style="text-decoration: underline;">6</span>   -<span style="color: #BB0000;">0.004</span><span style="color: #BB0000; text-decoration: underline;">89</span>     -<span style="color: #BB0000;">0.002</span><span style="color: #BB0000; text-decoration: underline;">27</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>     1  <span style="text-decoration: underline;">2</span>019 Setor A -<span style="color: #BB0000;">0.000</span><span style="color: #BB0000; text-decoration: underline;">240</span>    -<span style="color: #BB0000;">0.000</span><span style="color: #BB0000; text-decoration: underline;">803</span>   0.000<span style="text-decoration: underline;">939</span> -<span style="color: #BB0000;">0.015</span><span style="color: #BB0000; text-decoration: underline;">1</span>       0.016<span style="text-decoration: underline;">0</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>     1  <span style="text-decoration: underline;">2</span>020 Setor A -<span style="color: #BB0000;">0.020</span><span style="color: #BB0000; text-decoration: underline;">6</span>      -<span style="color: #BB0000;">0.027</span><span style="color: #BB0000; text-decoration: underline;">1</span>    -<span style="color: #BB0000;">0.004</span><span style="color: #BB0000; text-decoration: underline;">15</span>  -<span style="color: #BB0000;">0.041</span><span style="color: #BB0000; text-decoration: underline;">0</span>      -<span style="color: #BB0000;">0.025</span><span style="color: #BB0000; text-decoration: underline;">2</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: da_paulo &lt;dbl&gt;, residuo_dd &lt;dbl&gt;, ab_prod &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ab_desp &lt;dbl&gt;, ab_cfo &lt;dbl&gt;, rem &lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 21</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   firma   ano setor    da_jones da_jones_mod da_pareado da_kothari da_ks_iv</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1  <span style="text-decoration: underline;">2</span>015 Setor A -<span style="color: #BB0000;">0.014</span><span style="color: #BB0000; text-decoration: underline;">4</span>      -<span style="color: #BB0000;">0.012</span><span style="color: #BB0000; text-decoration: underline;">3</span>      0.010<span style="text-decoration: underline;">6</span>    0.005<span style="text-decoration: underline;">07</span>  <span style="color: #BB0000;">NA</span>      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>     1  <span style="text-decoration: underline;">2</span>016 Setor A  0.006<span style="text-decoration: underline;">61</span>      0.009<span style="text-decoration: underline;">88</span>     0.016<span style="text-decoration: underline;">2</span>    0.033<span style="text-decoration: underline;">0</span>    0.020<span style="text-decoration: underline;">9</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>     1  <span style="text-decoration: underline;">2</span>017 Setor A -<span style="color: #BB0000;">0.033</span><span style="color: #BB0000; text-decoration: underline;">8</span>      -<span style="color: #BB0000;">0.036</span><span style="color: #BB0000; text-decoration: underline;">2</span>     -<span style="color: #BB0000;">0.045</span><span style="color: #BB0000; text-decoration: underline;">5</span>   -<span style="color: #BB0000;">0.036</span><span style="color: #BB0000; text-decoration: underline;">5</span>   -<span style="color: #BB0000;">0.046</span><span style="color: #BB0000; text-decoration: underline;">9</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>     1  <span style="text-decoration: underline;">2</span>018 Setor A  0.015<span style="text-decoration: underline;">3</span>       0.014<span style="text-decoration: underline;">8</span>      0.094<span style="text-decoration: underline;">5</span>    0.019<span style="text-decoration: underline;">6</span>   -<span style="color: #BB0000;">0.004</span><span style="color: #BB0000; text-decoration: underline;">89</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>     1  <span style="text-decoration: underline;">2</span>019 Setor A -<span style="color: #BB0000;">0.000</span><span style="color: #BB0000; text-decoration: underline;">240</span>    -<span style="color: #BB0000;">0.000</span><span style="color: #BB0000; text-decoration: underline;">803</span>    0.009<span style="text-decoration: underline;">50</span>   0.000<span style="text-decoration: underline;">939</span> -<span style="color: #BB0000;">0.015</span><span style="color: #BB0000; text-decoration: underline;">1</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span>     1  <span style="text-decoration: underline;">2</span>020 Setor A -<span style="color: #BB0000;">0.020</span><span style="color: #BB0000; text-decoration: underline;">6</span>      -<span style="color: #BB0000;">0.027</span><span style="color: #BB0000; text-decoration: underline;">1</span>     -<span style="color: #BB0000;">0.015</span><span style="color: #BB0000; text-decoration: underline;">1</span>   -<span style="color: #BB0000;">0.004</span><span style="color: #BB0000; text-decoration: underline;">15</span>  -<span style="color: #BB0000;">0.041</span><span style="color: #BB0000; text-decoration: underline;">0</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 13 more variables: da_kasznik &lt;dbl&gt;, da_pae &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   da_ball_shivakumar &lt;dbl&gt;, da_dhks &lt;dbl&gt;, da_mcnichols &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   da_paulo &lt;dbl&gt;, residuo_dd &lt;dbl&gt;, ab_prod &lt;dbl&gt;, ab_desp &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ab_cfo &lt;dbl&gt;, rem &lt;dbl&gt;, rem_cfo_desp &lt;dbl&gt;, rem_padronizado &lt;dbl&gt;</span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Índice"><h2>Nesta página</h2>
