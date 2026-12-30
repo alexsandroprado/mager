@@ -166,6 +166,14 @@ Não há na literatura um valor dos accruals discricionários a partir do
 qual se conclua que houve gerenciamento. Por isso, as notas comparam com
 o setor, o período ou a média, e não classificam as firmas.
 
+## Veja também
+
+[`gr_descontinuidade()`](https://alexsandroprado.site/mager/reference/gr_descontinuidade.md),
+[`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md),
+[`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md)
+e
+[`gr_qualidade_accruals()`](https://alexsandroprado.site/mager/reference/gr_qualidade_accruals.md).
+
 ## Exemplos
 
 ``` r

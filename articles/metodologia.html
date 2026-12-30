@@ -102,14 +102,15 @@ operacionais sobre os <em>accruals</em> (seção 6.8).</p>
 no pacote MAGER (Mensuração e Análise do Gerenciamento de Resultados),
 desde a coleta das Demonstrações Financeiras Padronizadas (DFP) no
 Portal de Dados Abertos da Comissão de Valores Mobiliários (CVM) até a
-estimação dos modelos e a inferência estatística. O objetivo é
-documentar, de forma reprodutível, cada decisão adotada no tratamento
-dos dados e na especificação dos modelos, de modo que o texto possa
-servir de base para a seção de procedimentos metodológicos de trabalhos
-que utilizem o pacote. Nesse sentido, recomenda-se que o pesquisador
-informe os parâmetros efetivamente empregados (período, critérios de
-amostra e número mínimo de observações), sobretudo quando diferirem dos
-valores-padrão aqui descritos.</p>
+estimação dos modelos, a inferência estatística e a análise das medidas
+obtidas (seção 10). O objetivo é documentar, de forma reprodutível, cada
+decisão adotada no tratamento dos dados e na especificação dos modelos,
+de modo que o texto possa servir de base para a seção de procedimentos
+metodológicos de trabalhos que utilizem o pacote. Nesse sentido,
+recomenda-se que o pesquisador informe os parâmetros efetivamente
+empregados (período, critérios de amostra e número mínimo de
+observações), sobretudo quando diferirem dos valores-padrão aqui
+descritos.</p>
 </div>
 <div class="section level2">
 <h2 id="fonte-e-coleta-dos-dados">2 FONTE E COLETA DOS DADOS<a class="anchor" aria-label="anchor" href="#fonte-e-coleta-dos-dados"></a>
@@ -1439,7 +1440,10 @@ Modificado), pois o acréscimo ao lucro decorrente da manipulação eleva o
 ROA de t, e parte dela passa a ser tratada como normal. Em suma,
 observa-se um <em>trade-off</em> entre especificação e poder, semelhante
 ao documentado por Kothari, Leone e Wasley (2005), razão pela qual se
-recomenda reportar resultados com mais de um modelo.</p>
+recomenda reportar resultados com mais de um modelo. As duas tabelas
+podem ser visualizadas em gráficos com
+<code>gr_grafico(tst, "especificacao")</code> e
+<code>gr_grafico(tst)</code>, respectivamente.</p>
 </div>
 <div class="section level2">
 <h2 id="comparação-com-resultados-publicados">9 COMPARAÇÃO COM RESULTADOS PUBLICADOS<a class="anchor" aria-label="anchor" href="#compara%C3%A7%C3%A3o-com-resultados-publicados"></a>
@@ -2038,7 +2042,9 @@ um modelo como teste de robustez.</p>
 <span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gr_descritiva.html">gr_descritiva</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>                       <span class="co"># descritivas e correlações</span></span>
 <span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"da_kothari"</span>, por <span class="op">=</span> <span class="st">"setor"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">tst</span><span class="op">)</span>                          <span class="co"># poder dos modelos</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"aq_dd"</span>, por <span class="op">=</span> <span class="st">"setor"</span><span class="op">)</span>  <span class="co"># qualidade dos accruals</span></span>
+<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">tst</span><span class="op">)</span>                          <span class="co"># poder dos modelos</span></span>
+<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">tst</span>, <span class="st">"especificacao"</span><span class="op">)</span>         <span class="co"># rejeições sem manipulação</span></span></code></pre></div>
 <p>Como a CVM continua atualizando os arquivos depois de publicados, com
 entregas tardias e reapresentações (as DFPs dos últimos cinco anos são
 regravadas toda semana), a mesma chamada, feita em datas diferentes,
@@ -2099,7 +2105,48 @@ executado sem acesso à internet:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>     1  <span style="text-decoration: underline;">2</span>019 Setor A -<span style="color: #BB0000;">0.000</span><span style="color: #BB0000; text-decoration: underline;">240</span>    -<span style="color: #BB0000;">0.000</span><span style="color: #BB0000; text-decoration: underline;">803</span>   0.000<span style="text-decoration: underline;">939</span> -<span style="color: #BB0000;">0.015</span><span style="color: #BB0000; text-decoration: underline;">1</span>       0.016<span style="text-decoration: underline;">0</span> </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>     1  <span style="text-decoration: underline;">2</span>020 Setor A -<span style="color: #BB0000;">0.020</span><span style="color: #BB0000; text-decoration: underline;">6</span>      -<span style="color: #BB0000;">0.027</span><span style="color: #BB0000; text-decoration: underline;">1</span>    -<span style="color: #BB0000;">0.004</span><span style="color: #BB0000; text-decoration: underline;">15</span>  -<span style="color: #BB0000;">0.041</span><span style="color: #BB0000; text-decoration: underline;">0</span>      -<span style="color: #BB0000;">0.025</span><span style="color: #BB0000; text-decoration: underline;">2</span> </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 6 more variables: da_paulo &lt;dbl&gt;, residuo_dd &lt;dbl&gt;, ab_prod &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   ab_desp &lt;dbl&gt;, ab_cfo &lt;dbl&gt;, rem &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;">#   ab_desp &lt;dbl&gt;, ab_cfo &lt;dbl&gt;, rem &lt;dbl&gt;</span></span></span>
+<span><span class="fu"><a href="../reference/gr_descontinuidade.html">gr_descontinuidade</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Teste de descontinuidade (Burgstahler e Dichev, 1997)</span></span>
+<span><span class="co">#&gt; Variável: roa | corte: 0 | largura dos intervalos: 0,01</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;        intervalo observado esperado     z     p</span></span>
+<span><span class="co">#&gt;  abaixo do corte        21     26,5 -0,95 0,170</span></span>
+<span><span class="co">#&gt;   acima do corte        33     33,5 -0,07 0,529</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Firmas-ano: 1.200 </span></span>
+<span><span class="co">#&gt; Indício esperado: z negativo abaixo e positivo acima do corte (p-valores unicaudais).</span></span>
+<span><span class="co">#&gt; Outras larguras em $sensibilidade; histograma com gr_grafico().</span></span>
+<span><span class="fu"><a href="../reference/gr_descritiva.html">gr_descritiva</a></span><span class="op">(</span><span class="va">res</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"da_jones"</span>, <span class="st">"da_kothari"</span>, <span class="st">"rem"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Estatísticas descritivas</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;    variavel    n media    dp    min     q1 mediana    q3   max media_abs</span></span>
+<span><span class="co">#&gt;    da_jones 1200 0,000 0,026 -0,085 -0,018   0,001 0,017 0,071     0,021</span></span>
+<span><span class="co">#&gt;  da_kothari 1200 0,000 0,023 -0,066 -0,015   0,000 0,015 0,064     0,018</span></span>
+<span><span class="co">#&gt;         rem 1080 0,000 0,070 -0,225 -0,046  -0,001 0,042 0,222     0,055</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Correlações (Pearson abaixo da diagonal; Spearman acima):</span></span>
+<span><span class="co">#&gt;            da_jones da_kothari  rem</span></span>
+<span><span class="co">#&gt; da_jones          1       0,87 0,04</span></span>
+<span><span class="co">#&gt; da_kothari     0,87          1 0,02</span></span>
+<span><span class="co">#&gt; rem            0,01       0,02    1</span></span></code></pre></div>
+<p>As Figuras 1 e 2 ilustram os gráficos do pacote com esses dados
+simulados, sem interpretação econômica:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="fu"><a href="../reference/gr_descontinuidade.html">gr_descontinuidade</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<img src="metodologia_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="Figura 1 - Descontinuidade na distribuição dos lucros (dados simulados)" width="100%"><p class="caption">
+Figura 1 - Descontinuidade na distribuição dos lucros (dados simulados)
+</p>
+</div>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"da_kothari"</span>, firma <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<img src="metodologia_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="Figura 2 - Accruals discricionários de uma firma e do seu setor (dados simulados)" width="100%"><p class="caption">
+Figura 2 - Accruals discricionários de uma firma e do seu setor (dados
+simulados)
+</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="referências">REFERÊNCIAS<a class="anchor" aria-label="anchor" href="#refer%C3%AAncias"></a>

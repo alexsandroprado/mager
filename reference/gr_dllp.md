@@ -92,6 +92,13 @@ Kanagaretnam, K., Lobo, G. J., & Mathieu, R. (2003). Managerial
 incentives for income smoothing through bank loan loss provisions.
 *Review of Quantitative Finance and Accounting*, 20(1), 63-80.
 
+## Veja também
+
+[`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md)
+e
+[`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+para a análise da provisão discricionária.
+
 ## Exemplos
 
 ``` r

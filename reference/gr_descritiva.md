@@ -64,6 +64,13 @@ firma, porque a mesma companhia aparece em vários anos. A diferença não
 controla outras características das firmas: serve para descrever, e não
 para inferir o efeito do grupo.
 
+## Veja também
+
+[`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+para os gráficos;
+[`gr_exportar_resultados()`](https://alexsandroprado.site/mager/reference/gr_exportar_resultados.md)
+para gravar as tabelas em Excel.
+
 ## Exemplos
 
 ``` r

@@ -120,6 +120,13 @@ Durtschi, C., & Easton, P. (2005). Earnings management? The shapes of
 the frequency distributions of earnings metrics are not evidence ipso
 facto. *Journal of Accounting Research*, 43(4), 557-592.
 
+## Veja também
+
+[`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+para o histograma;
+[`gr_exportar_resultados()`](https://alexsandroprado.site/mager/reference/gr_exportar_resultados.md)
+para gravar as tabelas em Excel.
+
 ## Exemplos
 
 ``` r

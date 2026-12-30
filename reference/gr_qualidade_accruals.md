@@ -61,6 +61,12 @@ Francis, J., LaFond, R., Olsson, P., & Schipper, K. (2005). The market
 pricing of accruals quality. *Journal of Accounting and Economics*,
 39(2), 295-327.
 
+## Veja também
+
+[`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+com `"aq_dd"`, para comparar firmas e setores a partir do resultado de
+[`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md).
+
 ## Exemplos
 
 ``` r

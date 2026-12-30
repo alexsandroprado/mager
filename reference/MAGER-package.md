@@ -44,7 +44,8 @@ testa o salto da distribuição dos lucros em torno de zero,
 [`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md)
 resume, correlaciona e compara as medidas entre grupos e
 [`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
-faz os gráficos.
+faz os gráficos, inclusive os da qualidade dos accruals e dos testes de
+especificação e de poder, com notas de interpretação.
 
 **Layout de planilha**:
 [`gr_layout_modelo()`](https://alexsandroprado.site/mager/reference/gr_layout_modelo.md)

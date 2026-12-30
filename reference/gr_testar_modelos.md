@@ -157,6 +157,12 @@ Kothari, S. P., Leone, A. J., & Wasley, C. E. (2005). Performance
 matched discretionary accrual measures. *Journal of Accounting and
 Economics*, 39(1), 163-197.
 
+## Veja também
+
+[`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+para a curva de poder e, com `tipo = "especificacao"`, o quadro das
+taxas de rejeição.
+
 ## Exemplos
 
 ``` r

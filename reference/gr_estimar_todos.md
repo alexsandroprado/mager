@@ -114,6 +114,16 @@ nos de Dechow-Dichev, McNichols e Paulo, cujos regressores de
 Roychowdhury também são estimados por setor, como em Mota, 2018). As
 versões agrupadas servem só para relatório e diagnóstico.
 
+## Veja também
+
+[`gr_descritiva()`](https://alexsandroprado.site/mager/reference/gr_descritiva.md),
+[`gr_descontinuidade()`](https://alexsandroprado.site/mager/reference/gr_descontinuidade.md)
+e
+[`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md)
+para a análise dos resultados;
+[`gr_tabela()`](https://alexsandroprado.site/mager/reference/gr_tabela.md)
+para a tabela dos coeficientes.
+
 ## Exemplos
 
 ``` r

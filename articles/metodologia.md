@@ -23,14 +23,15 @@ Este documento descreve os procedimentos metodológicos implementados no
 pacote MAGER (Mensuração e Análise do Gerenciamento de Resultados),
 desde a coleta das Demonstrações Financeiras Padronizadas (DFP) no
 Portal de Dados Abertos da Comissão de Valores Mobiliários (CVM) até a
-estimação dos modelos e a inferência estatística. O objetivo é
-documentar, de forma reprodutível, cada decisão adotada no tratamento
-dos dados e na especificação dos modelos, de modo que o texto possa
-servir de base para a seção de procedimentos metodológicos de trabalhos
-que utilizem o pacote. Nesse sentido, recomenda-se que o pesquisador
-informe os parâmetros efetivamente empregados (período, critérios de
-amostra e número mínimo de observações), sobretudo quando diferirem dos
-valores-padrão aqui descritos.
+estimação dos modelos, a inferência estatística e a análise das medidas
+obtidas (seção 10). O objetivo é documentar, de forma reprodutível, cada
+decisão adotada no tratamento dos dados e na especificação dos modelos,
+de modo que o texto possa servir de base para a seção de procedimentos
+metodológicos de trabalhos que utilizem o pacote. Nesse sentido,
+recomenda-se que o pesquisador informe os parâmetros efetivamente
+empregados (período, critérios de amostra e número mínimo de
+observações), sobretudo quando diferirem dos valores-padrão aqui
+descritos.
 
 ## 2 FONTE E COLETA DOS DADOS
 
@@ -951,7 +952,9 @@ acréscimo ao lucro decorrente da manipulação eleva o ROA de t, e parte
 dela passa a ser tratada como normal. Em suma, observa-se um *trade-off*
 entre especificação e poder, semelhante ao documentado por Kothari,
 Leone e Wasley (2005), razão pela qual se recomenda reportar resultados
-com mais de um modelo.
+com mais de um modelo. As duas tabelas podem ser visualizadas em
+gráficos com `gr_grafico(tst, "especificacao")` e `gr_grafico(tst)`,
+respectivamente.
 
 ## 9 COMPARAÇÃO COM RESULTADOS PUBLICADOS
 
@@ -1311,7 +1314,9 @@ d <- gr_descontinuidade(res)             # salto em torno de zero (seção 10)
 gr_grafico(d)
 gr_descritiva(res)                       # descritivas e correlações
 gr_grafico(res, "da_kothari", por = "setor")
+gr_grafico(res, "aq_dd", por = "setor")  # qualidade dos accruals
 gr_grafico(tst)                          # poder dos modelos
+gr_grafico(tst, "especificacao")         # rejeições sem manipulação
 ```
 
 Como a CVM continua atualizando os arquivos depois de publicados, com
@@ -1389,7 +1394,55 @@ head(res$da)
 #> 6     1  2020 Setor A -0.0206      -0.0271    -0.00415  -0.0410      -0.0252 
 #> # ℹ 6 more variables: da_paulo <dbl>, residuo_dd <dbl>, ab_prod <dbl>,
 #> #   ab_desp <dbl>, ab_cfo <dbl>, rem <dbl>
+gr_descontinuidade(res)
+#> Teste de descontinuidade (Burgstahler e Dichev, 1997)
+#> Variável: roa | corte: 0 | largura dos intervalos: 0,01
+#> 
+#>        intervalo observado esperado     z     p
+#>  abaixo do corte        21     26,5 -0,95 0,170
+#>   acima do corte        33     33,5 -0,07 0,529
+#> 
+#> Firmas-ano: 1.200 
+#> Indício esperado: z negativo abaixo e positivo acima do corte (p-valores unicaudais).
+#> Outras larguras em $sensibilidade; histograma com gr_grafico().
+gr_descritiva(res, c("da_jones", "da_kothari", "rem"))
+#> Estatísticas descritivas
+#> 
+#>    variavel    n media    dp    min     q1 mediana    q3   max media_abs
+#>    da_jones 1200 0,000 0,026 -0,085 -0,018   0,001 0,017 0,071     0,021
+#>  da_kothari 1200 0,000 0,023 -0,066 -0,015   0,000 0,015 0,064     0,018
+#>         rem 1080 0,000 0,070 -0,225 -0,046  -0,001 0,042 0,222     0,055
+#> 
+#> Correlações (Pearson abaixo da diagonal; Spearman acima):
+#>            da_jones da_kothari  rem
+#> da_jones          1       0,87 0,04
+#> da_kothari     0,87          1 0,02
+#> rem            0,01       0,02    1
 ```
+
+As Figuras 1 e 2 ilustram os gráficos do pacote com esses dados
+simulados, sem interpretação econômica:
+
+``` r
+
+gr_grafico(gr_descontinuidade(res))
+```
+
+![Figura 1 - Descontinuidade na distribuição dos lucros (dados
+simulados)](metodologia_files/figure-html/unnamed-chunk-6-1.png)
+
+Figura 1 - Descontinuidade na distribuição dos lucros (dados simulados)
+
+``` r
+
+gr_grafico(res, "da_kothari", firma = 1)
+```
+
+![Figura 2 - Accruals discricionários de uma firma e do seu setor (dados
+simulados)](metodologia_files/figure-html/unnamed-chunk-7-1.png)
+
+Figura 2 - Accruals discricionários de uma firma e do seu setor (dados
+simulados)
 
 ## REFERÊNCIAS
 
