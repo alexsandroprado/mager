@@ -7,17 +7,21 @@ formula_ef <- function(base, dados, efeitos = c("setor", "ano")) {
 
 #' Estima todos os modelos de accruals discricionários
 #'
-#' Prepara os dados (opcional) e estima Jones, Jones Modificado, Kothari, Kang
-#' e Sivaramakrishnan (IV), Dechow e Dichev, McNichols, as atividades reais
-#' anormais de Roychowdhury e o modelo de Paulo. Também estima versões
-#' agrupadas (pooled) de cinco modelos, com efeitos fixos de setor e ano,
-#' para reportar os coeficientes numa única tabela com [gr_tabela()].
+#' Prepara os dados (opcional) e estima Jones, Jones Modificado (também
+#' pareado pelo desempenho), Kothari, Kang e Sivaramakrishnan (IV), Kasznik,
+#' Pae, Ball e Shivakumar, Dechow et al. (2012), Dechow e Dichev, McNichols,
+#' as atividades reais anormais de Roychowdhury, o modelo de Paulo e as
+#' medidas de suavização de Leuz, Nanda e Wysocki (2003). Também estima
+#' versões agrupadas (pooled) de nove modelos, com efeitos fixos de setor e
+#' ano, para reportar os coeficientes com [gr_tabela()].
 #'
 #' Os accruals discricionários usados na análise vêm das regressões por grupo
-#' (setor-ano nos modelos da família Jones e de Roychowdhury; setor nos de
-#' Dechow-Dichev, McNichols e Paulo, cujos regressores de Roychowdhury também
-#' são estimados por setor, como em Mota, 2018). As versões agrupadas servem
-#' só para relatório e diagnóstico.
+#' (setor-ano nos modelos da família Jones, nos que controlam o fluxo de caixa
+#' e nos de Roychowdhury; setor nos de Dechow-Dichev, McNichols e Paulo, cujos
+#' regressores de Roychowdhury também são estimados por setor, como em Mota,
+#' 2018). O Jones Modificado pareado subtrai o accrual da firma do mesmo
+#' setor-ano com o ROA de t mais próximo ([gr_pareamento_desempenho()]). As
+#' versões agrupadas servem só para relatório e diagnóstico.
 #'
 #' @param dados Painel firma-ano (formato de [cvm_painel()] ou do layout) ou,
 #'   com `preparar = FALSE`, o resultado de [gr_preparar()].
@@ -30,14 +34,20 @@ formula_ef <- function(base, dados, efeitos = c("setor", "ano")) {
 #'   modelos, exceto o de Paulo; vale também para as regressões de
 #'   Roychowdhury por setor que fornecem os regressores do modelo de Paulo.
 #' @param n_min_paulo Mínimo de observações por setor no modelo de Paulo.
+#' @param n_min_anos_suavizacao Mínimo de anos por firma para as medidas de
+#'   suavização.
 #' @return Objeto da classe `gr_resultado`, uma lista com:
 #'   * `dados`: painel preparado;
 #'   * `da`: accruals discricionários por firma-ano (`da_jones`,
-#'     `da_jones_mod`, `da_kothari`, `da_ks_iv`, `da_mcnichols`, `da_paulo`),
-#'     resíduo de Dechow-Dichev (`residuo_dd`) e atividades reais anormais
-#'     (`ab_prod`, `ab_desp`, `ab_cfo` e `rem`; ver [gr_roychowdhury()]);
+#'     `da_jones_mod`, `da_pareado`, `da_kothari`, `da_ks_iv`, `da_kasznik`,
+#'     `da_pae`, `da_ball_shivakumar`, `da_dhks`, `da_mcnichols`,
+#'     `da_paulo`), resíduo de Dechow-Dichev (`residuo_dd`) e atividades
+#'     reais anormais (`ab_prod`, `ab_desp`, `ab_cfo`, `rem`,
+#'     `rem_cfo_desp` e `rem_padronizado`; ver [gr_roychowdhury()]);
 #'   * `aq`: qualidade dos accruals por firma (para a medida por firma-ano em
 #'     janela móvel, use `gr_qualidade_accruals(res$da, janela = 5)`);
+#'   * `suavizacao`: medidas de Leuz, Nanda e Wysocki (2003) por firma (ver
+#'     [gr_suavizacao()]);
 #'   * `modelos` e `vcov`: modelos agrupados e matrizes de covariância
 #'     agrupadas por firma, usados por [gr_tabela()];
 #'   * `diagnostico_ks`: diagnóstico de instrumentos fracos de cada grupo do
@@ -53,7 +63,8 @@ formula_ef <- function(base, dados, efeitos = c("setor", "ano")) {
 gr_estimar_todos <- function(dados, preparar = TRUE, exigir_receita_positiva = TRUE,
                              winsorizar = 0.01, n_min = 10, f_min = 10, cd_min = 7.03,
                              criterio_iv = c("ambos", "cragg_donald", "f_individual"),
-                             n_min_anos_aq = 3, n_min_paulo = 30, verbose = TRUE) {
+                             n_min_anos_aq = 3, n_min_paulo = 30, n_min_anos_suavizacao = 5,
+                             verbose = TRUE) {
   criterio_iv <- match.arg(criterio_iv)
   fontes <- cvm_fontes(dados)
   prep <- if (preparar) {
@@ -70,6 +81,29 @@ gr_estimar_todos <- function(dados, preparar = TRUE, exigir_receita_positiva = T
                      winsorizar = winsorizar, verbose = verbose)
   dd <- gr_dechow_dichev(prep, n_min = n_min)
   mc <- gr_mcnichols(prep, n_min = n_min)
+  pd <- gr_pareamento_desempenho(jm, prep)
+  # Dados preparados por uma versão anterior do pacote podem não ter as
+  # variáveis dos modelos com fluxo de caixa: esses modelos ficam de fora.
+  vars_fluxo <- c("cfo_esc", "drec_dcr_esc", "dcfo_esc", "cfo_tm1_esc", "ta_tm1_esc",
+                  "d_cfo_neg", "cfo_x_dneg", "ta_t1_esc", "dta_esc")
+  tem_fluxo <- all(vars_fluxo %in% names(prep))
+  if (tem_fluxo) {
+    kz <- gr_kasznik(prep, n_min = n_min)
+    pa <- gr_pae(prep, n_min = n_min)
+    bs <- gr_ball_shivakumar(prep, n_min = n_min)
+    dh <- gr_dechow_reversao(prep, n_min = n_min)
+    sv <- gr_suavizacao(prep, n_min_anos = n_min_anos_suavizacao)
+  } else {
+    message("Os dados n\u00E3o t\u00EAm as vari\u00E1veis dos modelos com fluxo de caixa (prepare-os ",
+            "com a vers\u00E3o atual de gr_preparar()); Kasznik, Pae, Ball e Shivakumar, ",
+            "Dechow et al. (2012) e a suaviza\u00E7\u00E3o ficam sem estimativa.")
+    vazio <- prep %>% select(firma, ano)
+    kz <- mutate(vazio, da_kasznik = NA_real_)
+    pa <- mutate(vazio, da_pae = NA_real_)
+    bs <- mutate(vazio, da_ball_shivakumar = NA_real_)
+    dh <- mutate(vazio, da_dhks = NA_real_)
+    sv <- NULL
+  }
   # Dados preparados por uma versão anterior do pacote podem não ter as
   # variáveis de Roychowdhury e Paulo: esses modelos ficam de fora.
   vars_ry <- c("prod_esc", "desp_esc", "cfo_esc", "inv_at1", "rec_esc", "drec_esc",
@@ -86,7 +120,8 @@ gr_estimar_todos <- function(dados, preparar = TRUE, exigir_receita_positiva = T
     message("Os dados n\u00E3o t\u00EAm as vari\u00E1veis de Roychowdhury e Paulo ",
             "(prepare-os com a vers\u00E3o atual de gr_preparar()); esses modelos ficam sem estimativa.")
     ry <- prep %>% select(firma, ano) %>%
-      mutate(ab_prod = NA_real_, ab_desp = NA_real_, ab_cfo = NA_real_, rem = NA_real_)
+      mutate(ab_prod = NA_real_, ab_desp = NA_real_, ab_cfo = NA_real_, rem = NA_real_,
+             rem_cfo_desp = NA_real_, rem_padronizado = NA_real_)
     ry_paulo <- ry
     pl <- prep %>% select(firma, ano) %>% mutate(da_paulo = NA_real_)
   }
@@ -94,12 +129,18 @@ gr_estimar_todos <- function(dados, preparar = TRUE, exigir_receita_positiva = T
   chave <- c("firma", "ano")
   da <- j %>%
     left_join(select(jm, firma, ano, da_jones_mod), by = chave) %>%
+    left_join(select(pd, firma, ano, da_pareado), by = chave) %>%
     left_join(select(k, firma, ano, da_kothari), by = chave) %>%
     left_join(select(ks, firma, ano, da_ks_iv), by = chave) %>%
+    left_join(select(kz, firma, ano, da_kasznik), by = chave) %>%
+    left_join(select(pa, firma, ano, da_pae), by = chave) %>%
+    left_join(select(bs, firma, ano, da_ball_shivakumar), by = chave) %>%
+    left_join(select(dh, firma, ano, da_dhks), by = chave) %>%
     left_join(select(mc, firma, ano, da_mcnichols), by = chave) %>%
     left_join(select(pl, firma, ano, da_paulo), by = chave) %>%
     left_join(select(dd, firma, ano, residuo_dd), by = chave) %>%
-    left_join(select(ry, firma, ano, ab_prod, ab_desp, ab_cfo, rem), by = chave) %>%
+    left_join(select(ry, firma, ano, ab_prod, ab_desp, ab_cfo, rem, rem_cfo_desp, rem_padronizado),
+              by = chave) %>%
     arrange(firma, ano)
 
   # Modelos agrupados (pooled) para a tabela
@@ -126,6 +167,16 @@ gr_estimar_todos <- function(dados, preparar = TRUE, exigir_receita_positiva = T
                                          "|", deparse(ins[[2]], width.cutoff = 500L))),
                  data = painel_ks)
     }),
+    "Kasznik (1999)" = if (tem_fluxo) ajustar(function() stats::lm(
+      formula_ef("ta_esc ~ inv_at1 + drec_dcr_esc + ppe_esc + dcfo_esc", prep), data = prep)),
+    "Pae (2005)" = if (tem_fluxo) ajustar(function() stats::lm(
+      formula_ef("ta_esc ~ inv_at1 + drec_esc + ppe_esc + cfo_esc + cfo_tm1_esc + ta_tm1_esc", prep),
+      data = prep)),
+    "Ball e Shivakumar (2006)" = if (tem_fluxo) ajustar(function() stats::lm(
+      formula_ef("ta_esc ~ inv_at1 + drec_esc + ppe_esc + cfo_esc + d_cfo_neg + cfo_x_dneg", prep),
+      data = prep)),
+    "Dechow et al. (2012)" = if (tem_fluxo) ajustar(function() stats::lm(
+      formula_ef("ta_esc ~ inv_at1 + drec_dcr_esc + ppe_esc + ta_t1_esc", prep), data = prep)),
     "McNichols (2002)" = if (nrow(painel_dd) > 0) ajustar(function() stats::lm(
       formula_ef("wca_dd ~ cfo_tm1_dd + cfo_t_dd + cfo_tp1_dd + drec_dd + ppe_dd", painel_dd),
       data = painel_dd)),
@@ -133,12 +184,12 @@ gr_estimar_todos <- function(dados, preparar = TRUE, exigir_receita_positiva = T
       formula_ef(paste("ta_esc ~", paste(vars_paulo, collapse = " + ")), painel_paulo),
       data = painel_paulo))
   )
-  dados_mod <- list(prep, prep, painel_ks, painel_dd, painel_paulo)
+  dados_mod <- list(prep, prep, painel_ks, prep, prep, prep, prep, painel_dd, painel_paulo)
   manter <- !vapply(modelos, is.null, logical(1))
   vc <- Map(vcov_cluster_firma, modelos[manter], dados_mod[manter])
 
   structure(list(dados = prep, da = da, aq = gr_qualidade_accruals(dd, n_min_anos_aq),
-                 modelos = modelos[manter], vcov = vc,
+                 suavizacao = sv, modelos = modelos[manter], vcov = vc,
                  diagnostico_ks = attr(ks, "diagnostico"), fontes_cvm = fontes),
             class = "gr_resultado")
 }
@@ -148,7 +199,8 @@ print.gr_resultado <- function(x, ...) {
   cat("Resultado de gr_estimar_todos()\n")
   cat("Observa\u00E7\u00F5es preparadas:", nrow(x$dados), "| firmas:", dplyr::n_distinct(x$dados$firma),
       "| anos:", paste(range(x$dados$ano), collapse = "-"), "\n\n")
-  cols <- intersect(c("da_jones", "da_jones_mod", "da_kothari", "da_ks_iv", "da_mcnichols",
+  cols <- intersect(c("da_jones", "da_jones_mod", "da_pareado", "da_kothari", "da_ks_iv",
+                      "da_kasznik", "da_pae", "da_ball_shivakumar", "da_dhks", "da_mcnichols",
                       "da_paulo", "residuo_dd"), names(x$da))
   cob <- vapply(cols, function(v) sum(!is.na(x$da[[v]])), numeric(1))
   cat("Observa\u00E7\u00F5es com accrual discricion\u00E1rio estimado:\n")
@@ -163,6 +215,9 @@ print.gr_resultado <- function(x, ...) {
         "firmas-ano com ab_prod e ab_desp\n")
   }
   cat("\nFirmas com qualidade dos accruals (Dechow-Dichev):", nrow(x$aq), "\n")
+  if (!is.null(x$suavizacao)) {
+    cat("Firmas com medidas de suaviza\u00E7\u00E3o (Leuz et al., 2003):", nrow(x$suavizacao), "\n")
+  }
   cat("Use gr_tabela() para a tabela dos modelos e $da para os accruals.\n")
   resumo_fontes(x$fontes_cvm)
   invisible(x)
@@ -283,10 +338,17 @@ mapa_coef <- c(
   "(Intercept)"         = "Intercepto",
   "inv_at1"             = "1 / Ativo(t-1) (ativo em milh\u00F5es)",
   "drec_esc"            = "\u0394Receita / Ativo(t-1)",
+  "drec_dcr_esc"        = "(\u0394Receita - \u0394Contas a Receber) / Ativo(t-1)",
   "rec_esc"             = "Receita / Ativo(t-1)",
   "ppe_esc"             = "Imobilizado / Ativo(t-1)",
   "int_esc"             = "Intang\u00EDvel / Ativo(t-1)",
   "roa"                 = "ROA",
+  "cfo_esc"             = "CFO / Ativo(t-1)",
+  "dcfo_esc"            = "\u0394CFO / Ativo(t-1)",
+  "d_cfo_neg"           = "D (CFO < 0)",
+  "cfo_x_dneg"          = "CFO / Ativo(t-1) x D (CFO < 0)",
+  "cfo_tm1_esc"         = "CFO(t-1) / Ativo(t-1)",
+  "ta_tm1_esc"          = "Accruals totais(t-1) / Ativo(t-1)",
   "roa2"                = "ROA ao quadrado",
   "dlucro_t1"           = "\u0394Lucro(t-1) / Ativo(t-2)",
   "d_dlucro_t1"         = "D (\u0394Lucro(t-1) < 0)",
@@ -324,12 +386,17 @@ mapa_coef <- c(
 #' @param ... Argumentos adicionais para [modelsummary::modelsummary()]; os
 #'   informados aqui (por exemplo, `stars`, `title` ou `coef_map`)
 #'   substituem os padrões do pacote.
+#' @param modelos Para o resultado de [gr_estimar_todos()], nomes ou
+#'   posições dos modelos agrupados a incluir (por exemplo,
+#'   `c("Jones (1991)", "Kasznik (1999)")`); `NULL` inclui todos. Os nomes
+#'   estão em `names(res$modelos)`.
 #' @return Objeto do modelsummary (ou o caminho do arquivo).
 #' @export
 #' @examples
-#' res <- gr_estimar_todos(gr_dados_exemplo())
+#' res <- gr_estimar_todos(gr_dados_exemplo(n_firmas = 60))
 #' if (requireNamespace("modelsummary", quietly = TRUE)) {
-#'   gr_tabela(res)
+#'   # Só os modelos que controlam o fluxo de caixa; sem `modelos`, todos
+#'   gr_tabela(res, modelos = c("Kasznik (1999)", "Pae (2005)", "Ball e Shivakumar (2006)"))
 #' }
 #' \donttest{
 #' # Em Word (requer o pandoc)
@@ -425,10 +492,22 @@ markdown_tabela <- function(df, titulo, estrelas) {
     nota)
 }
 
+#' @rdname gr_tabela
 #' @export
-gr_tabela.gr_resultado <- function(resultado, arquivo = NULL, ...) {
+gr_tabela.gr_resultado <- function(resultado, arquivo = NULL, ..., modelos = NULL) {
+  mods <- resultado$modelos
+  vc <- resultado$vcov
+  if (!is.null(modelos)) {
+    idx <- if (is.numeric(modelos)) modelos else match(modelos, names(mods))
+    if (anyNA(idx) || any(idx < 1 | idx > length(mods)) || length(idx) == 0) {
+      stop("gr_tabela(): modelos dispon\u00EDveis: ", paste(names(mods), collapse = "; "), ".",
+           call. = FALSE)
+    }
+    mods <- mods[idx]
+    vc <- vc[idx]
+  }
   tabela_modelsummary(
-    resultado$modelos, unname(resultado$vcov),
+    mods, unname(vc),
     paste("Modelos de accruals discricion\u00E1rios (amostra agrupada; efeitos fixos de",
           "setor e ano omitidos; erros-padr\u00E3o agrupados por firma entre par\u00EAnteses)"),
     arquivo, ...)

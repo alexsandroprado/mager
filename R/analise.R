@@ -27,16 +27,23 @@ dados_para_analise <- function(x, colunas, contexto) {
 }
 
 rotulos_medidas <- c(
-  da_jones = "Jones", da_jones_mod = "Jones Modificado", da_kothari = "Kothari et al.",
-  da_ks_iv = "Kang-Sivaramakrishnan", da_mcnichols = "McNichols", da_paulo = "Paulo",
+  da_jones = "Jones", da_jones_mod = "Jones Modificado",
+  da_pareado = "Jones Modificado pareado por ROA", da_kothari = "Kothari et al.",
+  da_ks_iv = "Kang-Sivaramakrishnan", da_kasznik = "Kasznik", da_pae = "Pae",
+  da_ball_shivakumar = "Ball-Shivakumar", da_dhks = "Dechow et al. (2012)",
+  da_mcnichols = "McNichols", da_paulo = "Paulo",
   residuo_dd = "Dechow-Dichev", ab_prod = "Produ\u00E7\u00E3o anormal",
   ab_desp = "Despesas anormais", ab_cfo = "CFO anormal", rem = "REM (atividades reais)",
+  rem_cfo_desp = "REM (caixa e despesas)", rem_padronizado = "REM padronizado",
   aq_dd = "Qualidade dos accruals (Dechow-Dichev)", dllp = "PCLD discricion\u00E1ria", roa = "Lucro l\u00EDquido / Ativo(t-1)",
   dlucro_esc = "\u0394Lucro l\u00EDquido / Ativo(t-1)"
 )
+# Accruals discricionários (todos em proporção do ativo, com sinal).
+medidas_da <- c("da_jones", "da_jones_mod", "da_pareado", "da_kothari", "da_ks_iv", "da_kasznik",
+                "da_pae", "da_ball_shivakumar", "da_dhks", "da_mcnichols", "da_paulo")
 # Título de um gráfico com uma só medida
 titulo_medida <- function(v) {
-  if (v %in% c("da_jones", "da_jones_mod", "da_kothari", "da_ks_iv", "da_mcnichols", "da_paulo")) {
+  if (v %in% medidas_da) {
     return(paste("Accruals discricion\u00E1rios:", rotular(v)))
   }
   if (v == "residuo_dd") return("Erro de estima\u00E7\u00E3o dos accruals: Dechow-Dichev")

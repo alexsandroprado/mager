@@ -4,14 +4,20 @@ test_that("gr_estimar_todos estima todos os modelos", {
   res <- suppressMessages(gr_estimar_todos(dados))
   expect_s3_class(res, "gr_resultado")
   expect_equal(nrow(res$da), nrow(res$dados))
-  for (v in c("da_jones", "da_jones_mod", "da_kothari", "da_ks_iv", "da_mcnichols", "da_paulo",
-              "residuo_dd", "ab_prod", "ab_desp", "ab_cfo", "rem")) {
+  for (v in c("da_jones", "da_jones_mod", "da_pareado", "da_kothari", "da_ks_iv", "da_kasznik",
+              "da_pae", "da_ball_shivakumar", "da_dhks", "da_mcnichols", "da_paulo",
+              "residuo_dd", "ab_prod", "ab_desp", "ab_cfo", "rem", "rem_cfo_desp",
+              "rem_padronizado")) {
     expect_true(v %in% names(res$da))
     expect_gt(sum(!is.na(res$da[[v]])), 0)
   }
   expect_named(res$modelos, c("Jones (1991)", "Kothari et al. (2005)",
-                              "Kang-Sivaramakrishnan (IV)", "McNichols (2002)", "Paulo (2007)"))
+                              "Kang-Sivaramakrishnan (IV)", "Kasznik (1999)", "Pae (2005)",
+                              "Ball e Shivakumar (2006)", "Dechow et al. (2012)",
+                              "McNichols (2002)", "Paulo (2007)"))
+  expect_length(res$vcov, length(res$modelos))
   expect_gt(nrow(res$aq), 0)
+  expect_gt(nrow(res$suavizacao), 0)
 })
 
 test_that("os resíduos ficam na linha certa quando há valores ausentes", {

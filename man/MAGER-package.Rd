@@ -20,14 +20,17 @@ pacote tem quatro grupos de funções.
 \code{\link[=cvm_painel_financeiras]{cvm_painel_financeiras()}} e \code{\link[=cvm_exportar_layout]{cvm_exportar_layout()}}.
 
 \strong{Modelos} (prefixo \code{gr_}): \code{\link[=gr_preparar]{gr_preparar()}}, \code{\link[=gr_jones]{gr_jones()}},
-\code{\link[=gr_jones_modificado]{gr_jones_modificado()}}, \code{\link[=gr_kothari]{gr_kothari()}}, \code{\link[=gr_kang_siva]{gr_kang_siva()}},
-\code{\link[=gr_dechow_dichev]{gr_dechow_dichev()}}, \code{\link[=gr_qualidade_accruals]{gr_qualidade_accruals()}}, \code{\link[=gr_mcnichols]{gr_mcnichols()}},
-\code{\link[=gr_roychowdhury]{gr_roychowdhury()}}, \code{\link[=gr_paulo]{gr_paulo()}}, \code{\link[=gr_estimar_todos]{gr_estimar_todos()}},
-\code{\link[=gr_testar_modelos]{gr_testar_modelos()}} (testes de especificação e de poder),
-\code{\link[=gr_preparar_dllp]{gr_preparar_dllp()}}, \code{\link[=gr_dllp]{gr_dllp()}} e \code{\link[=gr_tabela]{gr_tabela()}}.
+\code{\link[=gr_jones_modificado]{gr_jones_modificado()}}, \code{\link[=gr_kothari]{gr_kothari()}}, \code{\link[=gr_pareamento_desempenho]{gr_pareamento_desempenho()}},
+\code{\link[=gr_kang_siva]{gr_kang_siva()}}, \code{\link[=gr_kasznik]{gr_kasznik()}}, \code{\link[=gr_pae]{gr_pae()}}, \code{\link[=gr_ball_shivakumar]{gr_ball_shivakumar()}},
+\code{\link[=gr_dechow_reversao]{gr_dechow_reversao()}}, \code{\link[=gr_dechow_dichev]{gr_dechow_dichev()}}, \code{\link[=gr_qualidade_accruals]{gr_qualidade_accruals()}},
+\code{\link[=gr_mcnichols]{gr_mcnichols()}}, \code{\link[=gr_roychowdhury]{gr_roychowdhury()}}, \code{\link[=gr_paulo]{gr_paulo()}}, \code{\link[=gr_suavizacao]{gr_suavizacao()}},
+\code{\link[=gr_estimar_todos]{gr_estimar_todos()}}, \code{\link[=gr_testar_modelos]{gr_testar_modelos()}} (testes de especificação e de
+poder), \code{\link[=gr_preparar_dllp]{gr_preparar_dllp()}}, \code{\link[=gr_dllp]{gr_dllp()}} e \code{\link[=gr_tabela]{gr_tabela()}}.
 
 \strong{Análise dos resultados}: \code{\link[=gr_descontinuidade]{gr_descontinuidade()}} testa o salto da
-distribuição dos lucros em torno de zero, \code{\link[=gr_descritiva]{gr_descritiva()}} resume,
+distribuição dos lucros em torno de zero, \code{\link[=gr_teste_reversao]{gr_teste_reversao()}} testa o
+gerenciamento em anos de interesse pela reversão dos accruals (Dechow et
+al., 2012), \code{\link[=gr_descritiva]{gr_descritiva()}} resume,
 correlaciona e compara as medidas entre grupos e \code{\link[=gr_grafico]{gr_grafico()}} faz os
 gráficos, inclusive os da qualidade dos accruals e dos testes de
 especificação e de poder, com notas de interpretação.
@@ -82,11 +85,6 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Alexsandro Prado \email{alexsandro.prado@ufersa.edu.br} (\href{https://orcid.org/0000-0002-7072-3621}{ORCID}) [copyright holder]
-
-Authors:
-\itemize{
-  \item Alexsandro Prado \email{alexsandro.prado@ufersa.edu.br} (\href{https://orcid.org/0000-0002-7072-3621}{ORCID}) [copyright holder]
-}
 
 }
 \keyword{internal}

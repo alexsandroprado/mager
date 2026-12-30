@@ -6,9 +6,11 @@ abstract: >-
   Pacote R para mensuração e análise do gerenciamento de resultados com dados
   abertos da Comissão de Valores Mobiliários (CVM). Baixa e organiza as
   Demonstrações Financeiras Padronizadas (DFP) e estima os modelos de Jones,
-  Jones Modificado, Kothari, Leone e Wasley, Kang e Sivaramakrishnan, Dechow e
-  Dichev, McNichols, Paulo (2007), as atividades reais anormais de
-  Roychowdhury (2006) e a provisão discricionária de instituições financeiras,
+  Jones Modificado, Kothari, Leone e Wasley (com o ROA ou por pareamento),
+  Kang e Sivaramakrishnan, Kasznik, Pae, Ball e Shivakumar, Dechow, Hutton,
+  Kim e Sloan, Dechow e Dichev, McNichols, Paulo (2007), as atividades reais
+  anormais de Roychowdhury (2006), as medidas de suavização de Leuz, Nanda e
+  Wysocki (2003) e a provisão discricionária de instituições financeiras,
   com testes de especificação e de poder e layout de planilha para dados de
   outras fontes.
 authors:

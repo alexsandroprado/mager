@@ -26,11 +26,28 @@ Primeira versão.
   Kang e Sivaramakrishnan, Dechow e Dichev, McNichols e Paulo (2007);
   atividades reais anormais de Roychowdhury (2006); provisão discricionária
   de instituições financeiras (`gr_dllp()`).
-* `gr_estimar_todos()` estima todos os modelos, e `gr_tabela()` gera a tabela
-  de coeficientes, com erros-padrão agrupados por firma e correção para
-  amostras pequenas (HC1).
+* Modelos que controlam o fluxo de caixa operacional: `gr_kasznik()`
+  (Kasznik, 1999), `gr_pae()` (Pae, 2005) e `gr_ball_shivakumar()` (Ball e
+  Shivakumar, 2006, com o reconhecimento assimétrico de perdas).
+* Reversão dos accruals (Dechow, Hutton, Kim e Sloan, 2012):
+  `gr_dechow_reversao()`, o Jones Modificado com os accruals de t-1, e
+  `gr_teste_reversao()`, o teste com as indicadoras do ano de interesse e dos
+  anos de reversão.
+* `gr_pareamento_desempenho()`: accruals discricionários pareados pela firma
+  do mesmo setor-ano com o ROA mais próximo (Kothari, Leone e Wasley, 2005).
+* `gr_roychowdhury()` traz, além de `rem`, as medidas agregadas
+  `rem_cfo_desp` (Cohen e Zarowin, 2010) e `rem_padronizado`, a soma dos três
+  componentes padronizados (Cohen, Dey e Lys, 2008).
+* `gr_suavizacao()`: medidas de suavização e de discricionariedade de Leuz,
+  Nanda e Wysocki (2003), por firma (também em janelas móveis) ou por grupo,
+  com a medida agregada.
+* `gr_estimar_todos()` estima todos os modelos (inclusive o Jones Modificado
+  pareado e as medidas de suavização), e `gr_tabela()` gera a tabela de
+  coeficientes, com erros-padrão agrupados por firma e correção para amostras
+  pequenas (HC1); com `modelos`, a tabela mostra só os modelos escolhidos.
 * `gr_testar_modelos()`: testes de especificação e de poder dos modelos
-  (Dechow, Sloan e Sweeney, 1995; Kothari, Leone e Wasley, 2005).
+  (Dechow, Sloan e Sweeney, 1995; Kothari, Leone e Wasley, 2005), inclusive
+  dos novos modelos e da medida pareada.
 
 ## Dados de outras fontes e exportação
 

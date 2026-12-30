@@ -2,9 +2,12 @@
 % Please edit documentation in R/estimar_todos.R
 \name{gr_tabela}
 \alias{gr_tabela}
+\alias{gr_tabela.gr_resultado}
 \title{Tabela dos modelos com erros-padrão agrupados por firma}
 \usage{
 gr_tabela(resultado, arquivo = NULL, ...)
+
+\method{gr_tabela}{gr_resultado}(resultado, arquivo = NULL, ..., modelos = NULL)
 }
 \arguments{
 \item{resultado}{Objeto de \code{\link[=gr_estimar_todos]{gr_estimar_todos()}} ou \code{\link[=gr_dllp]{gr_dllp()}}.}
@@ -15,6 +18,11 @@ gr_tabela(resultado, arquivo = NULL, ...)
 \item{...}{Argumentos adicionais para \code{\link[modelsummary:modelsummary]{modelsummary::modelsummary()}}; os
 informados aqui (por exemplo, \code{stars}, \code{title} ou \code{coef_map})
 substituem os padrões do pacote.}
+
+\item{modelos}{Para o resultado de \code{\link[=gr_estimar_todos]{gr_estimar_todos()}}, nomes ou
+posições dos modelos agrupados a incluir (por exemplo,
+\code{c("Jones (1991)", "Kasznik (1999)")}); \code{NULL} inclui todos. Os nomes
+estão em \code{names(res$modelos)}.}
 }
 \value{
 Objeto do modelsummary (ou o caminho do arquivo).
@@ -33,9 +41,10 @@ pelo pandoc, que acompanha o RStudio e o Positron; não é preciso o pacote
 R \code{pandoc}.
 }
 \examples{
-res <- gr_estimar_todos(gr_dados_exemplo())
+res <- gr_estimar_todos(gr_dados_exemplo(n_firmas = 60))
 if (requireNamespace("modelsummary", quietly = TRUE)) {
-  gr_tabela(res)
+  # Só os modelos que controlam o fluxo de caixa; sem `modelos`, todos
+  gr_tabela(res, modelos = c("Kasznik (1999)", "Pae (2005)", "Ball e Shivakumar (2006)"))
 }
 \donttest{
 # Em Word (requer o pandoc)

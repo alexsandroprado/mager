@@ -3,7 +3,7 @@
 #' Grava tabelas num arquivo DuckDB, para consultar depois com SQL ou dplyr
 #' sem refazer o download e a estimação. Aceita data frames e objetos de
 #' [gr_estimar_todos()] (gravados como `<nome>_dados`, `<nome>_da`,
-#' `<nome>_aq` e `<nome>_diagnostico_ks`), de [gr_dllp()] (`<nome>_dados`),
+#' `<nome>_aq`, `<nome>_suavizacao` e `<nome>_diagnostico_ks`), de [gr_dllp()] (`<nome>_dados`),
 #' de [gr_testar_modelos()] (`<nome>_especificacao` e `<nome>_poder`) ou de
 #' [gr_layout_estimar()] (as mesmas tabelas com `<nome>_empresas_` e
 #' `<nome>_bancos_dados`).
@@ -34,6 +34,7 @@ gr_salvar_duckdb <- function(arquivo, ...) {
   tabelas_resultado <- function(r, prefixo) {
     out <- list(r$dados, r$da, r$aq)
     names(out) <- paste0(prefixo, c("_dados", "_da", "_aq"))
+    if (!is.null(r$suavizacao)) out[[paste0(prefixo, "_suavizacao")]] <- r$suavizacao
     if (!is.null(r$diagnostico_ks) && nrow(r$diagnostico_ks) > 0) {
       out[[paste0(prefixo, "_diagnostico_ks")]] <- r$diagnostico_ks
     }

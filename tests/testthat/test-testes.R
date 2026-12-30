@@ -6,7 +6,8 @@ test_that("gr_testar_modelos devolve especificação e poder com a estrutura esp
   expect_s3_class(tst, "gr_testes")
   expect_named(tst$especificacao, c("amostra", "modelo", "n_disponivel", "rejeicao_positivo",
                                     "rejeicao_negativo"))
-  expect_equal(nrow(tst$especificacao), 9 * 5)
+  expect_equal(nrow(tst$especificacao), 9 * 10)
+  expect_equal(unique(tst$especificacao$modelo), unname(MAGER:::rotulos_testes))
   expect_true(all(tst$especificacao$amostra[1] == "Aleatória"))
   expect_true(all(tst$especificacao$rejeicao_positivo >= 0 & tst$especificacao$rejeicao_positivo <= 1))
   expect_equal(sort(unique(tst$poder$nivel)), c(-0.02, 0.10))
@@ -16,6 +17,12 @@ test_that("gr_testar_modelos devolve especificação e poder com a estrutura esp
   arq <- tempfile(fileext = ".xlsx")
   suppressMessages(gr_exportar_resultados(tst, arq))
   expect_equal(readxl::excel_sheets(arq), c("especificacao", "poder"))
+  # Os gráficos têm cor e forma para os dez modelos
+  skip_if_not_installed("ggplot2")
+  for (g in list(gr_grafico(tst), gr_grafico(tst, "especificacao"))) {
+    b <- ggplot2::ggplot_build(g)
+    expect_false(anyNA(b$data[[length(b$data)]]$colour))
+  }
 })
 
 test_that("a semente torna os resultados reprodutíveis e independentes dos outros níveis", {

@@ -47,15 +47,27 @@ reference:
   - gr_preparar_dllp
   - gr_dados_exemplo
 - title: Accruals discricionários
+  desc: Modelos da família Jones, controle do desempenho e variáveis instrumentais.
   contents:
   - gr_jones
   - gr_jones_modificado
   - gr_kothari
+  - gr_pareamento_desempenho
   - gr_kang_siva
+  - gr_paulo
+- title: Fluxo de caixa e reversão dos accruals
+  desc: Modelos que controlam o fluxo de caixa operacional, a assimetria no reconhecimento de perdas e a reversão dos accruals.
+  contents:
+  - gr_kasznik
+  - gr_pae
+  - gr_ball_shivakumar
+  - gr_dechow_reversao
+- title: Qualidade dos accruals e suavização
+  contents:
   - gr_dechow_dichev
   - gr_mcnichols
   - gr_qualidade_accruals
-  - gr_paulo
+  - gr_suavizacao
 - title: Atividades reais e instituições financeiras
   contents:
   - gr_roychowdhury
@@ -69,9 +81,10 @@ reference:
   - gr_salvar_duckdb
   - gr_metodologia
 - title: Análise dos resultados
-  desc: Descontinuidade em torno de zero, estatísticas descritivas, comparações e gráficos.
+  desc: Descontinuidade em torno de zero, teste de reversão dos accruals, estatísticas descritivas, comparações e gráficos.
   contents:
   - gr_descontinuidade
+  - gr_teste_reversao
   - gr_descritiva
   - gr_grafico
 - title: Dados de outras fontes

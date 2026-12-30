@@ -79,6 +79,17 @@ preparar_colunas_paulo <- function(dados) {
 #' despesas vazios em todos os anos de uma firma são tratados como zero (a
 #' firma não tem a conta); vazios só em parte dos anos, como ausentes.
 #'
+#' Para os modelos de Kasznik (1999), Pae (2005), Ball e Shivakumar (2006) e
+#' Dechow et al. (2012), divididas pelo ativo total de t-1: variação da
+#' receita menos variação das contas a receber (`drec_dcr_esc`), variação do CFO
+#' (`dcfo_esc`), CFO de t-1 (`cfo_tm1_esc`) e accruals totais de t-1
+#' (`ta_tm1_esc`); `d_cfo_neg` vale 1 quando o CFO de t é negativo, e
+#' `cfo_x_dneg` é o produto de `cfo_esc` por `d_cfo_neg`. No modelo de
+#' Dechow et al. (2012), os accruals de t-1 são divididos pelo ativo de t-2
+#' (`ta_t1_esc`), como no modelo de Paulo. As medidas de suavização de Leuz,
+#' Nanda e Wysocki (2003) usam a variação dos accruals totais sobre o ativo
+#' de t-1 (`dta_esc`).
+#'
 #' Defasagens só são aceitas entre anos consecutivos e, se houver a coluna
 #' `fonte`, entre demonstrações da mesma origem (consolidado ou individual).
 #'
@@ -165,7 +176,10 @@ gr_preparar <- function(dados, exigir_receita_positiva = TRUE, winsorizar = 0.01
       dlucro_t1   = lag_consec((lucro_liquido - lag_consec(lucro_liquido, ano, fonte)) / ativo_total_t1,
                                ano, fonte),
       cfo_t1_esc  = lag_consec(cfo / ativo_total_t1, ano, fonte),
-      ta_t1_esc   = lag_consec(ta / ativo_total_t1, ano, fonte)
+      ta_t1_esc   = lag_consec(ta / ativo_total_t1, ano, fonte),
+      # Kasznik (1999), Pae (2005) e Leuz et al. (2003): valores de t-1
+      # divididos pelo ativo de t-1.
+      ta_tm1      = lag_consec(ta, ano, fonte)
     ) %>%
     ungroup() %>%
     filter(!is.na(ativo_total_t1), ativo_total_t1 > 0, !is.na(ta), !is.na(delta_receita),
@@ -190,17 +204,27 @@ gr_preparar <- function(dados, exigir_receita_positiva = TRUE, winsorizar = 0.01
       int_esc     = intangivel / ativo_total_t1,
       prod_esc    = prod / ativo_total_t1,
       desp_esc    = desp / ativo_total_t1,
-      # A dummy vem do sinal antes da winsorização.
-      d_dlucro_t1 = as.numeric(dlucro_t1 < 0)
+      dcfo_esc    = (cfo - cfo_tm1) / ativo_total_t1,
+      cfo_tm1_esc = cfo_tm1 / ativo_total_t1,
+      ta_tm1_esc  = ta_tm1 / ativo_total_t1,
+      dta_esc     = (ta - ta_tm1) / ativo_total_t1,
+      # As dummies vêm do sinal antes da winsorização.
+      d_dlucro_t1 = as.numeric(dlucro_t1 < 0),
+      d_cfo_neg   = as.numeric(cfo < 0)
     )
   vars_wins <- c("ta_esc", "inv_at1", "drec_esc", "dcr_esc", "ppe_esc", "roa", "roa_t1", "cfo_esc",
                  "wca_dd", "cfo_tm1_dd", "cfo_t_dd", "cfo_tp1_dd", "drec_dd", "ppe_dd",
                  "rec_esc", "rec_t1_esc", "drec_t1_esc", "int_esc", "prod_esc", "desp_esc",
-                 "dlucro_t1", "dlucro_esc", "cfo_t1_esc", "ta_t1_esc")
+                 "dlucro_t1", "dlucro_esc", "cfo_t1_esc", "ta_t1_esc",
+                 "dcfo_esc", "cfo_tm1_esc", "ta_tm1_esc", "dta_esc")
   dados <- dados %>%
     mutate(across(dplyr::all_of(vars_wins), ~ winsorizar(.x, winsorizar)),
            roa2       = roa^2,
-           dlucro_x_d = dlucro_t1 * d_dlucro_t1)
+           dlucro_x_d = dlucro_t1 * d_dlucro_t1,
+           # Diferença dos valores winsorizados, como no ajuste do Jones
+           # Modificado (gr_jones_modificado()).
+           drec_dcr_esc = drec_esc - dcr_esc,
+           cfo_x_dneg   = cfo_esc * d_cfo_neg)
   if (!tem_fonte) dados$fonte <- NULL
   attr(dados, "gr_preparado") <- TRUE
   attr(dados, "fontes_cvm") <- fontes

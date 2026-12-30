@@ -12,16 +12,26 @@ Description: Mensuração e análise do gerenciamento de resultados com dados
     Padronizadas (DFP) do Portal de Dados Abertos da CVM e estima os
     principais modelos de accruals discricionários da literatura: Jones (1991)
     <doi:10.2307/2491047> e sua versão modificada, Kothari, Leone e Wasley
-    (2005) <doi:10.1016/j.jacceco.2004.11.002>, Kang e Sivaramakrishnan
-    (1995) <doi:10.2307/2491492>, por variáveis instrumentais, Dechow e
-    Dichev (2002) <doi:10.2308/accr.2002.77.s-1.35>, McNichols (2002)
-    <doi:10.2308/accr.2002.77.s-1.61> e o modelo proposto por Paulo para o
-    mercado brasileiro, além das atividades reais anormais de Roychowdhury
-    (2006) <doi:10.1016/j.jacceco.2006.01.002> e da provisão discricionária
-    para créditos de liquidação duvidosa de instituições financeiras de
-    Beatty, Ke e Petroni (2002) <doi:10.2308/accr.2002.77.3.547>. Testa a
-    descontinuidade na distribuição dos lucros, como em Burgstahler e Dichev
-    (1997) <doi:10.1016/S0165-4101(97)00017-7>, e traz estatísticas
+    (2005) <doi:10.1016/j.jacceco.2004.11.002>, com o ROA como regressor ou
+    com pareamento pelo desempenho, Kang e Sivaramakrishnan (1995)
+    <doi:10.2307/2491492>, por variáveis instrumentais, Kasznik (1999)
+    <doi:10.2307/2491396>, Pae (2005) <doi:10.1007/s11156-005-5324-7>, Ball
+    e Shivakumar (2006) <doi:10.1111/j.1475-679X.2006.00198.x>, Dechow,
+    Hutton, Kim e Sloan (2012) <doi:10.1111/j.1475-679X.2012.00449.x>,
+    Dechow e Dichev (2002) <doi:10.2308/accr.2002.77.s-1.35>, McNichols
+    (2002) <doi:10.2308/accr.2002.77.s-1.61> e o modelo proposto por Paulo
+    para o mercado brasileiro, além das atividades reais anormais de
+    Roychowdhury (2006) <doi:10.1016/j.jacceco.2006.01.002>, com as medidas
+    agregadas de Cohen, Dey e Lys (2008) <doi:10.2308/accr.2008.83.3.757>,
+    Cohen e Zarowin (2010) <doi:10.1016/j.jacceco.2010.01.002> e Zang (2012)
+    <doi:10.2308/accr-10196>, das medidas de suavização de Leuz, Nanda e
+    Wysocki (2003) <doi:10.1016/S0304-405X(03)00121-1> e da provisão
+    discricionária para créditos de liquidação duvidosa de instituições
+    financeiras de Beatty, Ke e Petroni (2002) <doi:10.2308/accr.2002.77.3.547>.
+    Testa a descontinuidade na distribuição dos lucros, como em Burgstahler e
+    Dichev (1997) <doi:10.1016/S0165-4101(97)00017-7>, e a reversão dos
+    accruals em anos de interesse, como em Dechow, Hutton, Kim e Sloan
+    (2012), e traz estatísticas
     descritivas, comparações entre grupos e gráficos das medidas. Inclui
     testes de especificação e de poder dos modelos, um layout de planilha
     para estimá-los com dados de outras fontes e o registro das versões dos

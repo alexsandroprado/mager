@@ -75,6 +75,13 @@ residuos_alinhados <- function(df, vars, ajustar, n_min, silencioso = TRUE) {
   out
 }
 
+# Só as colunas de que um modelo precisa. Copiar o painel inteiro, com
+# dezenas de colunas, para cada grupo é o que mais pesa na estimação por
+# grupo (e nos testes de poder, que a repetem centenas de vezes).
+colunas_modelo <- function(dados, vars, grupos) {
+  dados[, unique(c(intersect(c("firma", "ano", "setor"), names(dados)), grupos, vars)), drop = FALSE]
+}
+
 # Aplica `fun` a cada grupo e devolve os dados com as colunas de grupo.
 por_grupo <- function(dados, grupos, fun) {
   dados %>%

@@ -17,7 +17,7 @@ test_that("layout preenchido é estimado de ponta a ponta", {
   expect_s3_class(res, "gr_layout_resultado")
   expect_s3_class(res$empresas, "gr_resultado")
   expect_s3_class(res$bancos, "gr_dllp")
-  expect_true(all(c("accruals_discricionarios", "qualidade_accruals", "coeficientes",
+  expect_true(all(c("accruals_discricionarios", "qualidade_accruals", "suavizacao", "coeficientes",
                     "instrumentos_ks", "pcld_discricionaria", "coeficientes_pcld") %in%
                     readxl::excel_sheets(saida)))
   ks <- readxl::read_excel(saida, "instrumentos_ks")
@@ -125,7 +125,8 @@ test_that("DuckDB aceita o resultado do layout", {
   con <- DBI::dbConnect(duckdb::duckdb(), dbdir = db, read_only = TRUE)
   on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
   expect_setequal(DBI::dbListTables(con), c("layout_empresas_dados", "layout_empresas_da",
-                                             "layout_empresas_aq", "layout_empresas_diagnostico_ks",
+                                             "layout_empresas_aq", "layout_empresas_suavizacao",
+                                             "layout_empresas_diagnostico_ks",
                                              "layout_bancos_dados"))
 })
 

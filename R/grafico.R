@@ -103,8 +103,10 @@ exigir_ggplot2 <- function() {
 
 # Seis cores que se distinguem também com daltonismo, sempre na mesma ordem.
 # A forma dos pontos repete a informação.
-cores_grafico <- c("#E06A12", "#2A78D6", "#1BAF7A", "#4A3AA7", "#D55181", "#C98500")
-formas_grafico <- c(16, 17, 15, 18, 25, 4)
+# Dez cores e formas: o gráfico de poder fixa uma por modelo testado.
+cores_grafico <- c("#E06A12", "#2A78D6", "#1BAF7A", "#4A3AA7", "#D55181", "#C98500",
+                   "#0E8A8C", "#8A5A3B", "#5E6E85", "#A3203A")
+formas_grafico <- c(16, 17, 15, 18, 25, 4, 3, 8, 1, 2)
 cinza_grafico <- "#4B4B4D"
 
 rotulo_num <- function(d = NULL) {
@@ -142,7 +144,8 @@ nota_leitura <- function(...) {
 deflator_medida <- function(v) {
   d <- ifelse(v %in% c("da_mcnichols", "residuo_dd"), "do ativo m\u00E9dio",
               ifelse(v == "dllp", "da carteira de cr\u00E9dito de t-1",
-                     ifelse(v %in% names(rotulos_medidas), "do ativo de t-1", NA)))
+                     ifelse(v == "rem_padronizado", "desvios-padr\u00E3o",
+                            ifelse(v %in% names(rotulos_medidas), "do ativo de t-1", NA))))
   d <- unique(d)
   if (length(d) == 1) d else "do deflator de cada medida"
 }
@@ -151,11 +154,13 @@ deflator_medida <- function(v) {
 direcao_medida <- function(v) {
   aumenta <- "Acima de zero, a medida aumenta o lucro; abaixo, reduz."
   switch(v,
-    da_jones = , da_jones_mod = , da_kothari = , da_ks_iv = , da_mcnichols = , da_paulo = aumenta,
+    da_jones = , da_jones_mod = , da_pareado = , da_kothari = , da_ks_iv = , da_kasznik = ,
+    da_pae = , da_ball_shivakumar = , da_dhks = , da_mcnichols = , da_paulo = aumenta,
     ab_prod = "Acima de zero, produ\u00E7\u00E3o acima do normal, que dilui custos fixos e aumenta o lucro.",
     ab_desp = "Abaixo de zero, despesas menores que as normais, o que aumenta o lucro.",
     ab_cfo = "Abaixo de zero, caixa menor que o normal, compat\u00EDvel com descontos ou superprodu\u00E7\u00E3o.",
-    rem = "Acima de zero, decis\u00F5es operacionais que aumentam o lucro; abaixo, que reduzem.",
+    rem = , rem_cfo_desp = , rem_padronizado =
+      "Acima de zero, decis\u00F5es operacionais que aumentam o lucro; abaixo, que reduzem.",
     dllp = "Acima de zero, provis\u00E3o maior que a esperada, que reduz o lucro; abaixo, que aumenta.",
     residuo_dd = "Mede o erro de estima\u00E7\u00E3o dos accruals: importa a dist\u00E2ncia de zero, e n\u00E3o o sinal.",
     NULL)
@@ -166,13 +171,21 @@ sem_limite <- paste("N\u00E3o h\u00E1 valor a partir do qual se conclua que houv
 
 nota_media <- function(variaveis, exemplo, absoluto) {
   if (length(variaveis) > 1) exemplo <- 0.05
-  porc <- paste0(num_br(100 * exemplo, 1), "% ", deflator_medida(variaveis))
+  deflator <- deflator_medida(variaveis)
+  leitura <- if (isTRUE(deflator == "desvios-padr\u00E3o")) {
+    "Leitura: medida em desvios-padr\u00E3o (soma de tr\u00EAs componentes padronizados)"
+  } else {
+    paste0("Leitura: ", num_br(exemplo, 3), " equivale a ", num_br(100 * exemplo, 1), "% ", deflator)
+  }
   nota_leitura(
-    if (absoluto) paste0("Leitura: ", num_br(exemplo, 3), " equivale a ", porc,
-                         ". Quanto maior, maior a magnitude (sem dire\u00E7\u00E3o).")
+    if (absoluto) paste0(leitura, ". Quanto maior, maior a magnitude (sem dire\u00E7\u00E3o).")
     else if (length(variaveis) == 1) direcao_medida(variaveis),
-    if (!absoluto) paste("A m\u00E9dia com sinal \u00E9 zero por constru\u00E7\u00E3o em cada grupo de",
-                         "estima\u00E7\u00E3o (em geral, setor-ano)."),
+    if (!absoluto && all(variaveis == "da_pareado")) {
+      "A m\u00E9dia com sinal da medida pareada n\u00E3o \u00E9 zero por constru\u00E7\u00E3o."
+    } else if (!absoluto) {
+      paste("A m\u00E9dia com sinal \u00E9 zero por constru\u00E7\u00E3o em cada grupo de",
+            "estima\u00E7\u00E3o (em geral, setor-ano).")
+    },
     sem_limite)
 }
 

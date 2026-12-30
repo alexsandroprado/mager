@@ -1,6 +1,8 @@
 rotulos_testes <- c(jones = "Jones", jones_modificado = "Jones Modificado",
+                    jones_mod_pareado = "Jones Mod. pareado",
                     kothari = "Kothari (ROA t)", kothari_t1 = "Kothari (ROA t-1)",
-                    paulo = "Paulo")
+                    kasznik = "Kasznik", pae = "Pae", ball_shivakumar = "Ball-Shivakumar",
+                    dechow_2012 = "Dechow et al. (2012)", paulo = "Paulo")
 
 #' Testes de especificação e de poder dos modelos de accruals
 #'
@@ -23,7 +25,9 @@ rotulos_testes <- c(jones = "Jones", jones_modificado = "Jones Modificado",
 #'   prazo e somada à variação da receita e das contas a receber (e à receita,
 #'   no modelo de Paulo), como em Kothari, Leone e Wasley (2005). Como a
 #'   manipulação também aumenta o lucro, o ROA de t (e o seu quadrado) recebe
-#'   o mesmo acréscimo.
+#'   o mesmo acréscimo; o fluxo de caixa operacional não muda, pois a
+#'   manipulação é feita por accruals. No Jones Modificado pareado, o par é
+#'   escolhido depois da manipulação, pelo ROA já alterado.
 #'
 #' @details
 #' Todos os modelos são comparados na mesma base: as firmas-ano com accrual
@@ -32,21 +36,26 @@ rotulos_testes <- c(jones = "Jones", jones_modificado = "Jones Modificado",
 #' McNichols, cuja variável dependente são os accruals de capital de giro.
 #'
 #' Cada repetição do teste de poder reestima os modelos: com os dados da CVM
-#' de 2014 a 2025, cerca de 2 segundos por repetição, ou 35 minutos com 250
-#' repetições e quatro níveis. Para uma avaliação rápida, use `n_rep` menor.
+#' de 2014 a 2025 e todos os modelos, cerca de 4 segundos por repetição, ou
+#' pouco mais de uma hora com 250 repetições e quatro níveis. Para uma avaliação rápida, use `n_rep` menor.
 #' Com `semente`, os resultados são reprodutíveis, e cada nível de
 #' manipulação usa uma semente própria, derivada de `semente` e do nível:
 #' acrescentar ou retirar níveis não altera os resultados dos demais, e os
 #' níveis podem ser rodados em sessões separadas.
 #'
-#' Limitações: a manipulação não é revertida no ano seguinte, e as amostras
-#' de CFO extremo tendem a rejeitar a hipótese nula em todos os modelos,
-#' porque os accruals totais são o lucro menos o CFO.
+#' Limitações: a manipulação não é revertida no ano seguinte. Como os
+#' accruals totais são o lucro menos o CFO, as amostras de CFO extremo tendem
+#' a rejeitar a hipótese nula nos modelos que não controlam o CFO, e as de
+#' ROA extremo, nos que não controlam o desempenho (ver a seção de
+#' resultados de referência da vinheta).
 #'
 #' @param dados Painel firma-ano (formato de [cvm_painel()] ou do layout) ou,
 #'   se `preparar = FALSE`, o resultado de [gr_preparar()].
 #' @param modelos Modelos a comparar: `"jones"`, `"jones_modificado"`,
-#'   `"kothari"` (ROA de t), `"kothari_t1"` (ROA de t-1) e `"paulo"`.
+#'   `"jones_mod_pareado"` (Jones Modificado pareado pelo ROA de t, ver
+#'   [gr_pareamento_desempenho()]), `"kothari"` (ROA de t), `"kothari_t1"`
+#'   (ROA de t-1), `"kasznik"`, `"pae"`, `"ball_shivakumar"`,
+#'   `"dechow_2012"` (ver [gr_dechow_reversao()]) e `"paulo"`.
 #' @param n_amostra Firmas-ano por amostra.
 #' @param n_rep Número de amostras em cada teste.
 #' @param niveis Manipulação induzida no teste de poder, em proporção do
@@ -191,9 +200,21 @@ estimar_para_testes <- function(p, modelos, n_min, n_min_paulo) {
   if ("jones_modificado" %in% modelos) {
     out <- juntar(out, gr_jones_modificado(p, n_min = n_min), "da_jones_mod", "jones_modificado")
   }
+  if ("jones_mod_pareado" %in% modelos) {
+    pd <- gr_pareamento_desempenho(gr_jones_modificado(p, n_min = n_min), p)
+    out <- juntar(out, pd, "da_pareado", "jones_mod_pareado")
+  }
   if ("kothari" %in% modelos) out <- juntar(out, gr_kothari(p, n_min = n_min), "da_kothari", "kothari")
   if ("kothari_t1" %in% modelos) {
     out <- juntar(out, gr_kothari(p, n_min = n_min, roa = "t-1"), "da_kothari", "kothari_t1")
+  }
+  if ("kasznik" %in% modelos) out <- juntar(out, gr_kasznik(p, n_min = n_min), "da_kasznik", "kasznik")
+  if ("pae" %in% modelos) out <- juntar(out, gr_pae(p, n_min = n_min), "da_pae", "pae")
+  if ("ball_shivakumar" %in% modelos) {
+    out <- juntar(out, gr_ball_shivakumar(p, n_min = n_min), "da_ball_shivakumar", "ball_shivakumar")
+  }
+  if ("dechow_2012" %in% modelos) {
+    out <- juntar(out, gr_dechow_reversao(p, n_min = n_min), "da_dhks", "dechow_2012")
   }
   if ("paulo" %in% modelos) {
     out <- juntar(out, gr_paulo(p, n_min = n_min_paulo, n_min_roychowdhury = n_min),

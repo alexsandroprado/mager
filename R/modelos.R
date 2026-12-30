@@ -55,7 +55,7 @@ gr_jones <- function(dados, grupos = c("setor", "ano"), n_min = 10, intercepto =
   checar_preparado(dados, c(vars, grupos), "gr_jones()")
   form <- if (intercepto) ta_esc ~ inv_at1 + drec_esc + ppe_esc else ta_esc ~ inv_at1 + drec_esc + ppe_esc - 1
   if (nrow(dados) == 0) return(resultado_vazio(dados, "da_jones"))
-  por_grupo(dados, grupos, function(d) {
+  por_grupo(colunas_modelo(dados, vars, grupos), grupos, function(d) {
     d$da_jones <- residuos_alinhados(d, vars, function(x) stats::lm(form, data = x), n_min)
     d
   }) %>% select(firma, ano, setor, da_jones)
@@ -90,7 +90,7 @@ gr_jones_modificado <- function(dados, grupos = c("setor", "ano"), n_min = 10,
   checar_preparado(dados, c(vars, "dcr_esc", grupos), "gr_jones_modificado()")
   form <- if (intercepto) ta_esc ~ inv_at1 + drec_esc + ppe_esc else ta_esc ~ inv_at1 + drec_esc + ppe_esc - 1
   if (nrow(dados) == 0) return(resultado_vazio(dados, "da_jones_mod"))
-  por_grupo(dados, grupos, function(d) {
+  por_grupo(colunas_modelo(dados, c(vars, "dcr_esc"), grupos), grupos, function(d) {
     d$da_jones_mod <- NA_real_
     ok <- rowSums(!is.finite(as.matrix(d[, vars]))) == 0
     if (sum(ok) < n_min) return(d)
@@ -145,7 +145,7 @@ gr_kothari <- function(dados, grupos = c("setor", "ano"), n_min = 10, roa = c("t
   checar_preparado(dados, c(vars, grupos), "gr_kothari()")
   if (nrow(dados) == 0) return(resultado_vazio(dados, "da_kothari"))
   form <- stats::reformulate(c("inv_at1", "drec_esc", "ppe_esc", v_roa), response = "ta_esc")
-  por_grupo(dados, grupos, function(d) {
+  por_grupo(colunas_modelo(dados, vars, grupos), grupos, function(d) {
     d$da_kothari <- residuos_alinhados(d, vars, function(x) stats::lm(form, data = x), n_min)
     d
   }) %>% select(firma, ano, setor, da_kothari)
@@ -406,7 +406,7 @@ gr_dechow_dichev <- function(dados, grupos = "setor", n_min = 10) {
   checar_preparado(dados, c(vars_dd, grupos), "gr_dechow_dichev()")
   dd <- dados %>% filter(dplyr::if_all(dplyr::all_of(vars_dd), is.finite))
   if (nrow(dd) == 0) return(resultado_vazio(dados, "residuo_dd"))
-  por_grupo(dd, grupos, function(d) {
+  por_grupo(colunas_modelo(dd, vars_dd, grupos), grupos, function(d) {
     d$residuo_dd <- residuos_alinhados(
       d, vars_dd, function(x) stats::lm(wca_dd ~ cfo_tm1_dd + cfo_t_dd + cfo_tp1_dd, data = x), n_min)
     d
@@ -513,7 +513,7 @@ gr_mcnichols <- function(dados, grupos = "setor", n_min = 10) {
   checar_preparado(dados, c(vars, grupos), "gr_mcnichols()")
   dd <- dados %>% filter(dplyr::if_all(dplyr::all_of(vars_dd), is.finite))
   if (nrow(dd) == 0) return(resultado_vazio(dados, "da_mcnichols"))
-  por_grupo(dd, grupos, function(d) {
+  por_grupo(colunas_modelo(dd, vars, grupos), grupos, function(d) {
     d$da_mcnichols <- residuos_alinhados(
       d, vars, function(x) stats::lm(wca_dd ~ cfo_tm1_dd + cfo_t_dd + cfo_tp1_dd + drec_dd + ppe_dd,
                                      data = x), n_min)
@@ -540,12 +540,22 @@ gr_mcnichols <- function(dados, grupos = "setor", n_min = 10) {
 #' vendas (fluxo de caixa operacional anormalmente baixo), produção acima do
 #' necessário para diluir os custos fixos (custos de produção anormalmente
 #' altos) e corte de despesas discricionárias (despesas anormalmente baixas).
-#' Os resíduos são `ab_prod`, `ab_desp` e `ab_cfo`. A medida agregada `rem`
-#' segue Paulo e Mota (2019): `ab_prod` menos `ab_desp`, de modo que valores
-#' maiores indicam decisões operacionais que aumentam o resultado. O fluxo de
-#' caixa anormal fica de fora da medida agregada porque os efeitos sobre ele
-#' têm sinais opostos (descontos e superprodução reduzem o caixa, o corte de
-#' despesas o aumenta).
+#' Os resíduos são `ab_prod`, `ab_desp` e `ab_cfo`. Há três medidas
+#' agregadas, todas com valores maiores para decisões operacionais que
+#' aumentam o resultado:
+#' * `rem`: `ab_prod` menos `ab_desp`, como em Zang (2012) e Paulo e Mota
+#'   (2019). O fluxo de caixa anormal fica de fora porque os efeitos sobre
+#'   ele têm sinais opostos (descontos e superprodução reduzem o caixa, o
+#'   corte de despesas o aumenta);
+#' * `rem_cfo_desp`: menos a soma de `ab_cfo` e `ab_desp`, combinação usada
+#'   em estudos que seguem Cohen e Zarowin (2010). Por não somar produção e
+#'   caixa, evita contar duas vezes a superprodução, que eleva os custos e
+#'   reduz o caixa;
+#' * `rem_padronizado`: soma dos três componentes padronizados (média zero e
+#'   desvio-padrão um nas firmas-ano com os três), com `ab_cfo` e `ab_desp`
+#'   multiplicados por -1, como em Cohen, Dey e Lys (2008) e Cohen e Zarowin
+#'   (2010). Está em desvios-padrão, e não em proporção do ativo, e depende da
+#'   amostra usada na padronização.
 #'
 #' Roychowdhury (2006) estima as regressões por setor e ano, com pelo menos
 #' 15 observações; as despesas discricionárias incluem, além das despesas de
@@ -553,15 +563,27 @@ gr_mcnichols <- function(dados, grupos = "setor", n_min = 10) {
 #' propaganda, que a DFP não separa.
 #'
 #' @inheritParams gr_jones
-#' @return Tibble com `firma`, `ano`, `setor`, `ab_prod`, `ab_desp`, `ab_cfo`
-#'   e `rem`.
+#' @return Tibble com `firma`, `ano`, `setor`, `ab_prod`, `ab_desp`, `ab_cfo`,
+#'   `rem`, `rem_cfo_desp` e `rem_padronizado`.
 #' @references
+#' Cohen, D. A., Dey, A., & Lys, T. Z. (2008). Real and accrual-based
+#' earnings management in the pre- and post-Sarbanes-Oxley periods. *The
+#' Accounting Review*, 83(3), 757-787.
+#'
+#' Cohen, D. A., & Zarowin, P. (2010). Accrual-based and real earnings
+#' management activities around seasoned equity offerings. *Journal of
+#' Accounting and Economics*, 50(1), 2-19.
+#'
 #' Paulo, E., & Mota, R. H. G. (2019). Ciclos econômicos e estratégias de
 #' gerenciamento de resultados contábeis: um estudo nas companhias abertas
 #' brasileiras. *Revista Contabilidade & Finanças*, 30(80), 216-233.
 #'
 #' Roychowdhury, S. (2006). Earnings management through real activities
 #' manipulation. *Journal of Accounting and Economics*, 42(3), 335-370.
+#'
+#' Zang, A. Y. (2012). Evidence on the trade-off between real activities
+#' manipulation and accrual-based earnings management. *The Accounting
+#' Review*, 87(2), 675-703.
 #' @export
 #' @examples
 #' prep <- gr_preparar(gr_dados_exemplo())
@@ -571,7 +593,7 @@ gr_roychowdhury <- function(dados, grupos = c("setor", "ano"), n_min = 10) {
   v_desp <- c("desp_esc", "inv_at1", "rec_t1_esc")
   v_cfo  <- c("cfo_esc", "inv_at1", "rec_esc", "drec_esc")
   checar_preparado(dados, unique(c(v_prod, v_desp, v_cfo, grupos)), "gr_roychowdhury()")
-  colunas <- c("ab_prod", "ab_desp", "ab_cfo", "rem")
+  colunas <- c("ab_prod", "ab_desp", "ab_cfo", "rem", "rem_cfo_desp", "rem_padronizado")
   if (nrow(dados) == 0) {
     out <- resultado_vazio(dados, "ab_prod")
     for (v in colunas[-1]) out[[v]] <- double()
@@ -581,14 +603,29 @@ gr_roychowdhury <- function(dados, grupos = c("setor", "ano"), n_min = 10) {
     f <- stats::reformulate(vars[-1], response = vars[1])
     function(x) stats::lm(f, data = x)
   }
-  por_grupo(dados, grupos, function(d) {
+  por_grupo(colunas_modelo(dados, c(v_prod, v_desp, v_cfo), grupos), grupos, function(d) {
     d$ab_prod <- residuos_alinhados(d, v_prod, ajuste(v_prod), n_min)
     d$ab_desp <- residuos_alinhados(d, v_desp, ajuste(v_desp), n_min)
     d$ab_cfo  <- residuos_alinhados(d, v_cfo, ajuste(v_cfo), n_min)
     d
   }) %>%
-    mutate(rem = ab_prod - ab_desp) %>%
+    rem_agregados() %>%
     select(firma, ano, setor, dplyr::all_of(colunas))
+}
+
+# Medidas agregadas de atividades reais a partir de ab_prod, ab_desp e
+# ab_cfo (ver gr_roychowdhury()).
+rem_agregados <- function(d) {
+  ok <- is.finite(d$ab_prod) & is.finite(d$ab_desp) & is.finite(d$ab_cfo)
+  padronizar <- function(x) {
+    out <- rep(NA_real_, length(x))
+    if (sum(ok) >= 2 && stats::sd(x[ok]) > 0) out[ok] <- (x[ok] - mean(x[ok])) / stats::sd(x[ok])
+    out
+  }
+  d$rem <- d$ab_prod - d$ab_desp
+  d$rem_cfo_desp <- -d$ab_cfo - d$ab_desp
+  d$rem_padronizado <- padronizar(-d$ab_cfo) + padronizar(d$ab_prod) + padronizar(-d$ab_desp)
+  d
 }
 
 vars_paulo <- c("rec_esc", "ppe_esc", "int_esc", "roa", "roa2", "dlucro_t1", "d_dlucro_t1",
@@ -681,7 +718,7 @@ gr_paulo <- function(dados, grupos = "setor", n_min = 30, roychowdhury = NULL,
     left_join(roychowdhury %>% select(firma, ano, ab_prod, ab_desp), by = c("firma", "ano"))
   vars <- c("ta_esc", vars_paulo)
   form <- stats::reformulate(vars_paulo, response = "ta_esc")
-  por_grupo(d, grupos, function(x) {
+  por_grupo(colunas_modelo(d, vars, grupos), grupos, function(x) {
     x$da_paulo <- residuos_alinhados(x, vars, function(h) stats::lm(form, data = h), n_min)
     x
   }) %>% select(firma, ano, setor, da_paulo)

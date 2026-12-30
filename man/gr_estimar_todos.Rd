@@ -15,6 +15,7 @@ gr_estimar_todos(
   criterio_iv = c("ambos", "cragg_donald", "f_individual"),
   n_min_anos_aq = 3,
   n_min_paulo = 30,
+  n_min_anos_suavizacao = 5,
   verbose = TRUE
 )
 }
@@ -49,6 +50,9 @@ accruals.}
 
 \item{n_min_paulo}{Mínimo de observações por setor no modelo de Paulo.}
 
+\item{n_min_anos_suavizacao}{Mínimo de anos por firma para as medidas de
+suavização.}
+
 \item{verbose}{Se \code{TRUE}, informa quantos grupos foram descartados.}
 }
 \value{
@@ -56,11 +60,15 @@ Objeto da classe \code{gr_resultado}, uma lista com:
 \itemize{
 \item \code{dados}: painel preparado;
 \item \code{da}: accruals discricionários por firma-ano (\code{da_jones},
-\code{da_jones_mod}, \code{da_kothari}, \code{da_ks_iv}, \code{da_mcnichols}, \code{da_paulo}),
-resíduo de Dechow-Dichev (\code{residuo_dd}) e atividades reais anormais
-(\code{ab_prod}, \code{ab_desp}, \code{ab_cfo} e \code{rem}; ver \code{\link[=gr_roychowdhury]{gr_roychowdhury()}});
+\code{da_jones_mod}, \code{da_pareado}, \code{da_kothari}, \code{da_ks_iv}, \code{da_kasznik},
+\code{da_pae}, \code{da_ball_shivakumar}, \code{da_dhks}, \code{da_mcnichols},
+\code{da_paulo}), resíduo de Dechow-Dichev (\code{residuo_dd}) e atividades
+reais anormais (\code{ab_prod}, \code{ab_desp}, \code{ab_cfo}, \code{rem},
+\code{rem_cfo_desp} e \code{rem_padronizado}; ver \code{\link[=gr_roychowdhury]{gr_roychowdhury()}});
 \item \code{aq}: qualidade dos accruals por firma (para a medida por firma-ano em
 janela móvel, use \code{gr_qualidade_accruals(res$da, janela = 5)});
+\item \code{suavizacao}: medidas de Leuz, Nanda e Wysocki (2003) por firma (ver
+\code{\link[=gr_suavizacao]{gr_suavizacao()}});
 \item \code{modelos} e \code{vcov}: modelos agrupados e matrizes de covariância
 agrupadas por firma, usados por \code{\link[=gr_tabela]{gr_tabela()}};
 \item \code{diagnostico_ks}: diagnóstico de instrumentos fracos de cada grupo do
@@ -69,18 +77,22 @@ Sanderson-Windmeijer e se o grupo foi aceito).
 }
 }
 \description{
-Prepara os dados (opcional) e estima Jones, Jones Modificado, Kothari, Kang
-e Sivaramakrishnan (IV), Dechow e Dichev, McNichols, as atividades reais
-anormais de Roychowdhury e o modelo de Paulo. Também estima versões
-agrupadas (pooled) de cinco modelos, com efeitos fixos de setor e ano,
-para reportar os coeficientes numa única tabela com \code{\link[=gr_tabela]{gr_tabela()}}.
+Prepara os dados (opcional) e estima Jones, Jones Modificado (também
+pareado pelo desempenho), Kothari, Kang e Sivaramakrishnan (IV), Kasznik,
+Pae, Ball e Shivakumar, Dechow et al. (2012), Dechow e Dichev, McNichols,
+as atividades reais anormais de Roychowdhury, o modelo de Paulo e as
+medidas de suavização de Leuz, Nanda e Wysocki (2003). Também estima
+versões agrupadas (pooled) de nove modelos, com efeitos fixos de setor e
+ano, para reportar os coeficientes com \code{\link[=gr_tabela]{gr_tabela()}}.
 }
 \details{
 Os accruals discricionários usados na análise vêm das regressões por grupo
-(setor-ano nos modelos da família Jones e de Roychowdhury; setor nos de
-Dechow-Dichev, McNichols e Paulo, cujos regressores de Roychowdhury também
-são estimados por setor, como em Mota, 2018). As versões agrupadas servem
-só para relatório e diagnóstico.
+(setor-ano nos modelos da família Jones, nos que controlam o fluxo de caixa
+e nos de Roychowdhury; setor nos de Dechow-Dichev, McNichols e Paulo, cujos
+regressores de Roychowdhury também são estimados por setor, como em Mota,
+2018). O Jones Modificado pareado subtrai o accrual da firma do mesmo
+setor-ano com o ROA de t mais próximo (\code{\link[=gr_pareamento_desempenho]{gr_pareamento_desempenho()}}). As
+versões agrupadas servem só para relatório e diagnóstico.
 }
 \examples{
 res <- gr_estimar_todos(gr_dados_exemplo())

@@ -8,8 +8,8 @@ gr_exportar_resultados(resultado, arquivo)
 }
 \arguments{
 \item{resultado}{Objeto de \code{\link[=gr_estimar_todos]{gr_estimar_todos()}}, \code{\link[=gr_dllp]{gr_dllp()}},
-\code{\link[=gr_layout_estimar]{gr_layout_estimar()}}, \code{\link[=gr_testar_modelos]{gr_testar_modelos()}}, \code{\link[=gr_descontinuidade]{gr_descontinuidade()}} ou
-\code{\link[=gr_descritiva]{gr_descritiva()}}.}
+\code{\link[=gr_layout_estimar]{gr_layout_estimar()}}, \code{\link[=gr_testar_modelos]{gr_testar_modelos()}}, \code{\link[=gr_descontinuidade]{gr_descontinuidade()}},
+\code{\link[=gr_descritiva]{gr_descritiva()}} ou \code{\link[=gr_teste_reversao]{gr_teste_reversao()}}.}
 
 \item{arquivo}{Caminho do arquivo \code{.xlsx}.}
 }
@@ -19,13 +19,14 @@ Caminho do arquivo (invisível).
 \description{
 Grava, em abas separadas, os accruals discricionários e as atividades
 reais anormais por firma-ano (aba \code{accruals_discricionarios}), a
-qualidade dos accruals por firma, os coeficientes dos modelos agrupados
+qualidade dos accruals e as medidas de suavização por firma (abas
+\code{qualidade_accruals} e \code{suavizacao}), os coeficientes dos modelos agrupados
 (com erros-padrão agrupados por firma), o diagnóstico de instrumentos
 fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 \code{instrumentos_ks}) e, se houver, a provisão discricionária dos bancos.
 Com um objeto de \code{\link[=gr_testar_modelos]{gr_testar_modelos()}}, grava as abas \code{especificacao} e
-\code{poder}; com um de \code{\link[=gr_descontinuidade]{gr_descontinuidade()}} ou \code{\link[=gr_descritiva]{gr_descritiva()}}, uma aba
-para cada tabela. Quando os dados vieram da CVM, a aba \code{fontes_cvm} lista os
+\code{poder}; com um de \code{\link[=gr_descontinuidade]{gr_descontinuidade()}}, \code{\link[=gr_descritiva]{gr_descritiva()}} ou
+\code{\link[=gr_teste_reversao]{gr_teste_reversao()}}, uma aba para cada tabela. Quando os dados vieram da CVM, a aba \code{fontes_cvm} lista os
 arquivos usados e o identificador (MD5) da versão de cada um (ver
 \code{\link[=cvm_fontes]{cvm_fontes()}}).
 }

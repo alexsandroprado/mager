@@ -79,6 +79,17 @@ dividido pelo ativo de t-1. Custos e despesas entram em valor absoluto
 despesas vazios em todos os anos de uma firma são tratados como zero (a
 firma não tem a conta); vazios só em parte dos anos, como ausentes.
 
+Para os modelos de Kasznik (1999), Pae (2005), Ball e Shivakumar (2006) e
+Dechow et al. (2012), divididas pelo ativo total de t-1: variação da
+receita menos variação das contas a receber (\code{drec_dcr_esc}), variação do CFO
+(\code{dcfo_esc}), CFO de t-1 (\code{cfo_tm1_esc}) e accruals totais de t-1
+(\code{ta_tm1_esc}); \code{d_cfo_neg} vale 1 quando o CFO de t é negativo, e
+\code{cfo_x_dneg} é o produto de \code{cfo_esc} por \code{d_cfo_neg}. No modelo de
+Dechow et al. (2012), os accruals de t-1 são divididos pelo ativo de t-2
+(\code{ta_t1_esc}), como no modelo de Paulo. As medidas de suavização de Leuz,
+Nanda e Wysocki (2003) usam a variação dos accruals totais sobre o ativo
+de t-1 (\code{dta_esc}).
+
 Defasagens só são aceitas entre anos consecutivos e, se houver a coluna
 \code{fonte}, entre demonstrações da mesma origem (consolidado ou individual).
 }

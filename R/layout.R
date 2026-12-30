@@ -387,19 +387,20 @@ tabela_coeficientes <- function(modelos, vcovs) {
 #'
 #' Grava, em abas separadas, os accruals discricionários e as atividades
 #' reais anormais por firma-ano (aba `accruals_discricionarios`), a
-#' qualidade dos accruals por firma, os coeficientes dos modelos agrupados
+#' qualidade dos accruals e as medidas de suavização por firma (abas
+#' `qualidade_accruals` e `suavizacao`), os coeficientes dos modelos agrupados
 #' (com erros-padrão agrupados por firma), o diagnóstico de instrumentos
 #' fracos de cada grupo do modelo de Kang e Sivaramakrishnan (aba
 #' `instrumentos_ks`) e, se houver, a provisão discricionária dos bancos.
 #' Com um objeto de [gr_testar_modelos()], grava as abas `especificacao` e
-#' `poder`; com um de [gr_descontinuidade()] ou [gr_descritiva()], uma aba
-#' para cada tabela. Quando os dados vieram da CVM, a aba `fontes_cvm` lista os
+#' `poder`; com um de [gr_descontinuidade()], [gr_descritiva()] ou
+#' [gr_teste_reversao()], uma aba para cada tabela. Quando os dados vieram da CVM, a aba `fontes_cvm` lista os
 #' arquivos usados e o identificador (MD5) da versão de cada um (ver
 #' [cvm_fontes()]).
 #'
 #' @param resultado Objeto de [gr_estimar_todos()], [gr_dllp()],
-#'   [gr_layout_estimar()], [gr_testar_modelos()], [gr_descontinuidade()] ou
-#'   [gr_descritiva()].
+#'   [gr_layout_estimar()], [gr_testar_modelos()], [gr_descontinuidade()],
+#'   [gr_descritiva()] ou [gr_teste_reversao()].
 #' @param arquivo Caminho do arquivo `.xlsx`.
 #' @return Caminho do arquivo (invisível).
 #' @export
@@ -415,9 +416,9 @@ gr_exportar_resultados <- function(resultado, arquivo) {
     message("Resultados gravados em ", arquivo)
     return(invisible(arquivo))
   }
-  if (inherits(resultado, c("gr_descontinuidade", "gr_descritiva"))) {
+  if (inherits(resultado, c("gr_descontinuidade", "gr_descritiva", "gr_reversao"))) {
     nomes <- if (inherits(resultado, "gr_descontinuidade")) c("teste", "intervalos", "sensibilidade") else
-      c("descritivas", "correlacoes", "diferencas")
+      if (inherits(resultado, "gr_reversao")) "teste" else c("descritivas", "correlacoes", "diferencas")
     abas <- purrr::compact(unclass(resultado)[nomes])
     if (!is.null(fontes) && nrow(fontes) > 0) abas$fontes_cvm <- fontes_para_planilha(fontes)
     writexl::write_xlsx(abas, path = arquivo)
@@ -430,6 +431,7 @@ gr_exportar_resultados <- function(resultado, arquivo) {
   if (!is.null(emp)) {
     abas$accruals_discricionarios <- emp$da
     abas$qualidade_accruals <- emp$aq
+    if (!is.null(emp$suavizacao)) abas$suavizacao <- emp$suavizacao
     abas$coeficientes <- tabela_coeficientes(emp$modelos, emp$vcov)
     if (!is.null(emp$diagnostico_ks) && nrow(emp$diagnostico_ks) > 0) {
       abas$instrumentos_ks <- emp$diagnostico_ks

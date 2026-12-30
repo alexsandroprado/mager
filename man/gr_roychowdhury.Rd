@@ -14,8 +14,8 @@ gr_roychowdhury(dados, grupos = c("setor", "ano"), n_min = 10)
 \item{n_min}{Número mínimo de observações completas por grupo.}
 }
 \value{
-Tibble com \code{firma}, \code{ano}, \code{setor}, \code{ab_prod}, \code{ab_desp}, \code{ab_cfo}
-e \code{rem}.
+Tibble com \code{firma}, \code{ano}, \code{setor}, \code{ab_prod}, \code{ab_desp}, \code{ab_cfo},
+\code{rem}, \code{rem_cfo_desp} e \code{rem_padronizado}.
 }
 \description{
 Estima, por grupo (por padrão, setor-ano), os níveis normais dos custos de
@@ -35,12 +35,24 @@ decisões operacionais: descontos e condições de crédito que antecipam
 vendas (fluxo de caixa operacional anormalmente baixo), produção acima do
 necessário para diluir os custos fixos (custos de produção anormalmente
 altos) e corte de despesas discricionárias (despesas anormalmente baixas).
-Os resíduos são \code{ab_prod}, \code{ab_desp} e \code{ab_cfo}. A medida agregada \code{rem}
-segue Paulo e Mota (2019): \code{ab_prod} menos \code{ab_desp}, de modo que valores
-maiores indicam decisões operacionais que aumentam o resultado. O fluxo de
-caixa anormal fica de fora da medida agregada porque os efeitos sobre ele
-têm sinais opostos (descontos e superprodução reduzem o caixa, o corte de
-despesas o aumenta).
+Os resíduos são \code{ab_prod}, \code{ab_desp} e \code{ab_cfo}. Há três medidas
+agregadas, todas com valores maiores para decisões operacionais que
+aumentam o resultado:
+\itemize{
+\item \code{rem}: \code{ab_prod} menos \code{ab_desp}, como em Zang (2012) e Paulo e Mota
+(2019). O fluxo de caixa anormal fica de fora porque os efeitos sobre
+ele têm sinais opostos (descontos e superprodução reduzem o caixa, o
+corte de despesas o aumenta);
+\item \code{rem_cfo_desp}: menos a soma de \code{ab_cfo} e \code{ab_desp}, combinação usada
+em estudos que seguem Cohen e Zarowin (2010). Por não somar produção e
+caixa, evita contar duas vezes a superprodução, que eleva os custos e
+reduz o caixa;
+\item \code{rem_padronizado}: soma dos três componentes padronizados (média zero e
+desvio-padrão um nas firmas-ano com os três), com \code{ab_cfo} e \code{ab_desp}
+multiplicados por -1, como em Cohen, Dey e Lys (2008) e Cohen e Zarowin
+(2010). Está em desvios-padrão, e não em proporção do ativo, e depende da
+amostra usada na padronização.
+}
 
 Roychowdhury (2006) estima as regressões por setor e ano, com pelo menos
 15 observações; as despesas discricionárias incluem, além das despesas de
@@ -52,10 +64,22 @@ prep <- gr_preparar(gr_dados_exemplo())
 head(gr_roychowdhury(prep))
 }
 \references{
+Cohen, D. A., Dey, A., & Lys, T. Z. (2008). Real and accrual-based
+earnings management in the pre- and post-Sarbanes-Oxley periods. \emph{The
+Accounting Review}, 83(3), 757-787.
+
+Cohen, D. A., & Zarowin, P. (2010). Accrual-based and real earnings
+management activities around seasoned equity offerings. \emph{Journal of
+Accounting and Economics}, 50(1), 2-19.
+
 Paulo, E., & Mota, R. H. G. (2019). Ciclos econômicos e estratégias de
 gerenciamento de resultados contábeis: um estudo nas companhias abertas
 brasileiras. \emph{Revista Contabilidade & Finanças}, 30(80), 216-233.
 
 Roychowdhury, S. (2006). Earnings management through real activities
 manipulation. \emph{Journal of Accounting and Economics}, 42(3), 335-370.
+
+Zang, A. Y. (2012). Evidence on the trade-off between real activities
+manipulation and accrual-based earnings management. \emph{The Accounting
+Review}, 87(2), 675-703.
 }

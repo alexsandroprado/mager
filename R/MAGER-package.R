@@ -13,14 +13,17 @@
 #' [cvm_painel_financeiras()] e [cvm_exportar_layout()].
 #'
 #' **Modelos** (prefixo `gr_`): [gr_preparar()], [gr_jones()],
-#' [gr_jones_modificado()], [gr_kothari()], [gr_kang_siva()],
-#' [gr_dechow_dichev()], [gr_qualidade_accruals()], [gr_mcnichols()],
-#' [gr_roychowdhury()], [gr_paulo()], [gr_estimar_todos()],
-#' [gr_testar_modelos()] (testes de especificação e de poder),
-#' [gr_preparar_dllp()], [gr_dllp()] e [gr_tabela()].
+#' [gr_jones_modificado()], [gr_kothari()], [gr_pareamento_desempenho()],
+#' [gr_kang_siva()], [gr_kasznik()], [gr_pae()], [gr_ball_shivakumar()],
+#' [gr_dechow_reversao()], [gr_dechow_dichev()], [gr_qualidade_accruals()],
+#' [gr_mcnichols()], [gr_roychowdhury()], [gr_paulo()], [gr_suavizacao()],
+#' [gr_estimar_todos()], [gr_testar_modelos()] (testes de especificação e de
+#' poder), [gr_preparar_dllp()], [gr_dllp()] e [gr_tabela()].
 #'
 #' **Análise dos resultados**: [gr_descontinuidade()] testa o salto da
-#' distribuição dos lucros em torno de zero, [gr_descritiva()] resume,
+#' distribuição dos lucros em torno de zero, [gr_teste_reversao()] testa o
+#' gerenciamento em anos de interesse pela reversão dos accruals (Dechow et
+#' al., 2012), [gr_descritiva()] resume,
 #' correlaciona e compara as medidas entre grupos e [gr_grafico()] faz os
 #' gráficos, inclusive os da qualidade dos accruals e dos testes de
 #' especificação e de poder, com notas de interpretação.
@@ -90,5 +93,9 @@ utils::globalVariables(c(
   "ab_prod", "ab_desp", "ab_cfo", "rem", "da_paulo", "ta_esc", "ta_t1_esc", "cfo_t1_esc",
   "dlucro_t1", "d_dlucro_t1", "receita_t2", "prod", "desp", "rec_esc",
   "rec_t1_esc", "drec_t1_esc", "int_esc", "prod_esc", "desp_esc", "roa2", "dlucro_x_d",
-  "dlucro", "dlucro_esc", "q_roa", "q_cresc", "q_cfo", "q_tam", "ativo_total_t1", "cfo_esc"
+  "dlucro", "dlucro_esc", "q_roa", "q_cresc", "q_cfo", "q_tam", "ativo_total_t1", "cfo_esc",
+  "ta_tm1", "dcfo_esc", "cfo_tm1_esc", "ta_tm1_esc", "dta_esc", "d_cfo_neg", "drec_dcr_esc",
+  "cfo_x_dneg", "da_kasznik", "da_pae", "da_ball_shivakumar", "da_dhks", "da_pareado",
+  "firma_par", "dif_roa", "valor_da", "rem_cfo_desp", "rem_padronizado", "em1", "em2", "em3",
+  "em4", "n_firmas"
 ))

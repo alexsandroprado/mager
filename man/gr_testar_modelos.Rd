@@ -27,7 +27,10 @@ gr_testar_modelos(
 se \code{preparar = FALSE}, o resultado de \code{\link[=gr_preparar]{gr_preparar()}}.}
 
 \item{modelos}{Modelos a comparar: \code{"jones"}, \code{"jones_modificado"},
-\code{"kothari"} (ROA de t), \code{"kothari_t1"} (ROA de t-1) e \code{"paulo"}.}
+\code{"jones_mod_pareado"} (Jones Modificado pareado pelo ROA de t, ver
+\code{\link[=gr_pareamento_desempenho]{gr_pareamento_desempenho()}}), \code{"kothari"} (ROA de t), \code{"kothari_t1"}
+(ROA de t-1), \code{"kasznik"}, \code{"pae"}, \code{"ball_shivakumar"},
+\code{"dechow_2012"} (ver \code{\link[=gr_dechow_reversao]{gr_dechow_reversao()}}) e \code{"paulo"}.}
 
 \item{n_amostra}{Firmas-ano por amostra.}
 
@@ -93,7 +96,9 @@ detectada. A parcela \code{vendas_prazo} da manipulação é tratada como venda 
 prazo e somada à variação da receita e das contas a receber (e à receita,
 no modelo de Paulo), como em Kothari, Leone e Wasley (2005). Como a
 manipulação também aumenta o lucro, o ROA de t (e o seu quadrado) recebe
-o mesmo acréscimo.
+o mesmo acréscimo; o fluxo de caixa operacional não muda, pois a
+manipulação é feita por accruals. No Jones Modificado pareado, o par é
+escolhido depois da manipulação, pelo ROA já alterado.
 }
 
 Todos os modelos são comparados na mesma base: as firmas-ano com accrual
@@ -102,16 +107,18 @@ Kang e Sivaramakrishnan, que cobre parte pequena da amostra, e o de
 McNichols, cuja variável dependente são os accruals de capital de giro.
 
 Cada repetição do teste de poder reestima os modelos: com os dados da CVM
-de 2014 a 2025, cerca de 2 segundos por repetição, ou 35 minutos com 250
-repetições e quatro níveis. Para uma avaliação rápida, use \code{n_rep} menor.
+de 2014 a 2025 e todos os modelos, cerca de 4 segundos por repetição, ou
+pouco mais de uma hora com 250 repetições e quatro níveis. Para uma avaliação rápida, use \code{n_rep} menor.
 Com \code{semente}, os resultados são reprodutíveis, e cada nível de
 manipulação usa uma semente própria, derivada de \code{semente} e do nível:
 acrescentar ou retirar níveis não altera os resultados dos demais, e os
 níveis podem ser rodados em sessões separadas.
 
-Limitações: a manipulação não é revertida no ano seguinte, e as amostras
-de CFO extremo tendem a rejeitar a hipótese nula em todos os modelos,
-porque os accruals totais são o lucro menos o CFO.
+Limitações: a manipulação não é revertida no ano seguinte. Como os
+accruals totais são o lucro menos o CFO, as amostras de CFO extremo tendem
+a rejeitar a hipótese nula nos modelos que não controlam o CFO, e as de
+ROA extremo, nos que não controlam o desempenho (ver a seção de
+resultados de referência da vinheta).
 }
 \examples{
 \donttest{
