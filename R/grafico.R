@@ -78,6 +78,8 @@
 #'   `"especificacao"`.
 #' @param ... Não utilizado.
 #' @return Objeto `ggplot`.
+#' @seealso [gr_descontinuidade()], [gr_descritiva()], [gr_testar_modelos()] e
+#'   [gr_qualidade_accruals()].
 #' @export
 #' @examplesIf requireNamespace("ggplot2", quietly = TRUE)
 #' res <- gr_estimar_todos(gr_dados_exemplo(n_firmas = 60))

@@ -57,3 +57,7 @@ res <- gr_estimar_todos(gr_dados_exemplo())
 gr_descritiva(res)
 gr_descritiva(res, "da_kothari", por = "setor")
 }
+\seealso{
+\code{\link[=gr_grafico]{gr_grafico()}} para os gráficos; \code{\link[=gr_exportar_resultados]{gr_exportar_resultados()}} para
+gravar as tabelas em Excel.
+}

@@ -43,6 +43,8 @@ formula_ef <- function(base, dados, efeitos = c("setor", "ano")) {
 #'   * `diagnostico_ks`: diagnóstico de instrumentos fracos de cada grupo do
 #'     modelo de Kang e Sivaramakrishnan (F de cada regressor, Cragg-Donald,
 #'     Sanderson-Windmeijer e se o grupo foi aceito).
+#' @seealso [gr_descritiva()], [gr_descontinuidade()] e [gr_grafico()] para a
+#'   análise dos resultados; [gr_tabela()] para a tabela dos coeficientes.
 #' @export
 #' @examples
 #' res <- gr_estimar_todos(gr_dados_exemplo())
@@ -224,6 +226,8 @@ resumo_fontes <- function(f) {
 #' Kanagaretnam, K., Lobo, G. J., & Mathieu, R. (2003). Managerial incentives
 #' for income smoothing through bank loan loss provisions. *Review of
 #' Quantitative Finance and Accounting*, 20(1), 63-80.
+#' @seealso [gr_descritiva()] e [gr_grafico()] para a análise da provisão
+#'   discricionária.
 #' @export
 #' @examples
 #' res <- gr_dllp(gr_dados_exemplo("bancos"))

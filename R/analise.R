@@ -125,6 +125,8 @@ exigir_numericas <- function(d, variaveis, contexto) {
 #' Durtschi, C., & Easton, P. (2005). Earnings management? The shapes of the
 #' frequency distributions of earnings metrics are not evidence ipso facto.
 #' *Journal of Accounting Research*, 43(4), 557-592.
+#' @seealso [gr_grafico()] para o histograma; [gr_exportar_resultados()] para
+#'   gravar as tabelas em Excel.
 #' @export
 #' @examples
 #' prep <- gr_preparar(gr_dados_exemplo())
@@ -284,6 +286,8 @@ print.gr_descontinuidade <- function(x, ...) {
 #'     (segundo grupo menos o primeiro) da medida com sinal e do valor
 #'     absoluto; caso contrário, `NULL`;
 #'   * `parametros`.
+#' @seealso [gr_grafico()] para os gráficos; [gr_exportar_resultados()] para
+#'   gravar as tabelas em Excel.
 #' @export
 #' @examples
 #' res <- gr_estimar_todos(gr_dados_exemplo())

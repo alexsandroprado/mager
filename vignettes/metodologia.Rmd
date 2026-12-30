@@ -11,7 +11,9 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE,
+                      fig.width = 7.4, fig.height = 4.8, out.width = "100%")
+tem_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
 ```
 
 # 1 INTRODUÇÃO
@@ -35,7 +37,8 @@ os efeitos do gerenciamento por meio das decisões operacionais sobre os
 Este documento descreve os procedimentos metodológicos implementados no pacote
 MAGER (Mensuração e Análise do Gerenciamento de Resultados), desde a coleta das Demonstrações Financeiras Padronizadas (DFP)
 no Portal de Dados Abertos da Comissão de Valores Mobiliários (CVM) até a
-estimação dos modelos e a inferência estatística. O objetivo é documentar, de
+estimação dos modelos, a inferência estatística e a análise das medidas obtidas
+(seção 10). O objetivo é documentar, de
 forma reprodutível, cada decisão adotada no tratamento dos dados e na
 especificação dos modelos, de modo que o texto possa servir de base para a
 seção de procedimentos metodológicos de trabalhos que utilizem o pacote. Nesse
@@ -881,7 +884,9 @@ no Jones Modificado), pois o acréscimo ao lucro decorrente da manipulação
 eleva o ROA de t, e parte dela passa a ser tratada como normal. Em suma,
 observa-se um *trade-off* entre especificação e poder, semelhante ao
 documentado por Kothari, Leone e Wasley (2005), razão pela qual se
-recomenda reportar resultados com mais de um modelo.
+recomenda reportar resultados com mais de um modelo. As duas tabelas podem ser
+visualizadas em gráficos com `gr_grafico(tst, "especificacao")` e `gr_grafico(tst)`,
+respectivamente.
 
 # 9 COMPARAÇÃO COM RESULTADOS PUBLICADOS
 
@@ -1214,7 +1219,9 @@ d <- gr_descontinuidade(res)             # salto em torno de zero (seção 10)
 gr_grafico(d)
 gr_descritiva(res)                       # descritivas e correlações
 gr_grafico(res, "da_kothari", por = "setor")
+gr_grafico(res, "aq_dd", por = "setor")  # qualidade dos accruals
 gr_grafico(tst)                          # poder dos modelos
+gr_grafico(tst, "especificacao")         # rejeições sem manipulação
 ```
 
 Como a CVM continua atualizando os arquivos depois de publicados, com
@@ -1257,6 +1264,19 @@ library(MAGER)
 res <- gr_estimar_todos(gr_dados_exemplo())
 res
 head(res$da)
+gr_descontinuidade(res)
+gr_descritiva(res, c("da_jones", "da_kothari", "rem"))
+```
+
+As Figuras 1 e 2 ilustram os gráficos do pacote com esses dados simulados, sem
+interpretação econômica:
+
+```{r, eval = tem_ggplot2, fig.cap = "Figura 1 - Descontinuidade na distribuição dos lucros (dados simulados)"}
+gr_grafico(gr_descontinuidade(res))
+```
+
+```{r, eval = tem_ggplot2, fig.cap = "Figura 2 - Accruals discricionários de uma firma e do seu setor (dados simulados)"}
+gr_grafico(res, "da_kothari", firma = 1)
 ```
 
 # REFERÊNCIAS

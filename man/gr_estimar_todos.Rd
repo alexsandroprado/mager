@@ -87,3 +87,7 @@ res <- gr_estimar_todos(gr_dados_exemplo())
 res
 head(res$da)
 }
+\seealso{
+\code{\link[=gr_descritiva]{gr_descritiva()}}, \code{\link[=gr_descontinuidade]{gr_descontinuidade()}} e \code{\link[=gr_grafico]{gr_grafico()}} para a
+análise dos resultados; \code{\link[=gr_tabela]{gr_tabela()}} para a tabela dos coeficientes.
+}

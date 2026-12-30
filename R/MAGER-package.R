@@ -22,7 +22,8 @@
 #' **Análise dos resultados**: [gr_descontinuidade()] testa o salto da
 #' distribuição dos lucros em torno de zero, [gr_descritiva()] resume,
 #' correlaciona e compara as medidas entre grupos e [gr_grafico()] faz os
-#' gráficos.
+#' gráficos, inclusive os da qualidade dos accruals e dos testes de
+#' especificação e de poder, com notas de interpretação.
 #'
 #' **Layout de planilha**: [gr_layout_modelo()] gera a planilha a ser
 #' preenchida, [gr_layout_ler()] lê e valida a planilha preenchida,

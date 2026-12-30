@@ -438,6 +438,8 @@ gr_dechow_dichev <- function(dados, grupos = "setor", n_min = 10) {
 #' Francis, J., LaFond, R., Olsson, P., & Schipper, K. (2005). The market
 #' pricing of accruals quality. *Journal of Accounting and Economics*, 39(2),
 #' 295-327.
+#' @seealso [gr_grafico()] com `"aq_dd"`, para comparar firmas e setores a
+#'   partir do resultado de [gr_estimar_todos()].
 #' @export
 #' @examples
 #' prep <- gr_preparar(gr_dados_exemplo())

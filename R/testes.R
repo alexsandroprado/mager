@@ -71,6 +71,8 @@ rotulos_testes <- c(jones = "Jones", jones_modificado = "Jones Modificado",
 #' Kothari, S. P., Leone, A. J., & Wasley, C. E. (2005). Performance matched
 #' discretionary accrual measures. *Journal of Accounting and Economics*,
 #' 39(1), 163-197.
+#' @seealso [gr_grafico()] para a curva de poder e, com
+#'   `tipo = "especificacao"`, o quadro das taxas de rejeição.
 #' @export
 #' @examples
 #' \donttest{

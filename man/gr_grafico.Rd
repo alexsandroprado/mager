@@ -137,3 +137,7 @@ gr_grafico(res, "da_kothari", firma = 1)
 gr_grafico(res, "aq_dd", firma = 1)
 \dontshow{\}) # examplesIf}
 }
+\seealso{
+\code{\link[=gr_descontinuidade]{gr_descontinuidade()}}, \code{\link[=gr_descritiva]{gr_descritiva()}}, \code{\link[=gr_testar_modelos]{gr_testar_modelos()}} e
+\code{\link[=gr_qualidade_accruals]{gr_qualidade_accruals()}}.
+}
