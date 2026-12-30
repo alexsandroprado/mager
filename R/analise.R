@@ -31,7 +31,7 @@ rotulos_medidas <- c(
   da_ks_iv = "Kang-Sivaramakrishnan", da_mcnichols = "McNichols", da_paulo = "Paulo",
   residuo_dd = "Dechow-Dichev", ab_prod = "Produ\u00E7\u00E3o anormal",
   ab_desp = "Despesas anormais", ab_cfo = "CFO anormal", rem = "REM (atividades reais)",
-  dllp = "PCLD discricion\u00E1ria", roa = "Lucro l\u00EDquido / Ativo(t-1)",
+  aq_dd = "Qualidade dos accruals (Dechow-Dichev)", dllp = "PCLD discricion\u00E1ria", roa = "Lucro l\u00EDquido / Ativo(t-1)",
   dlucro_esc = "\u0394Lucro l\u00EDquido / Ativo(t-1)"
 )
 # Título de um gráfico com uma só medida

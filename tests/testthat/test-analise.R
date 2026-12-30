@@ -169,3 +169,62 @@ test_that("as notas de interpretação correspondem aos resultados", {
   expect_match(nota(gr_grafico(gr_dllp(gr_dados_exemplo("bancos")), firma = 1001)), "reduz o lucro")
   expect_null(ggplot2::ggplot_build(gr_grafico(res_an, interpretar = FALSE))$plot$labels$caption)
 })
+
+test_that("gr_grafico mostra a qualidade dos accruals", {
+  skip_if_not_installed("ggplot2")
+  nota <- function(g) gsub("\n", " ", ggplot2::ggplot_build(g)$plot$labels$caption)
+  expect_no_warning(ggplot2::ggplot_build(gr_grafico(res_an, "aq_dd")))
+  aq <- res_an$aq
+  f <- aq$firma[5]
+  melhores <- round(100 * mean(aq$aq_dd[-5] < aq$aq_dd[5]))
+  expect_match(nota(gr_grafico(res_an, "aq_dd", firma = f)), paste0(" ", melhores, "% das demais"))
+
+  # Por grupo: cada firma conta uma vez, no grupo do seu último ano
+  r <- res_an
+  r$dados$grupo <- ifelse(r$dados$ano == max(r$dados$ano), "novo", "antigo")
+  ultimo <- tapply(r$dados$ano, r$dados$firma, max)
+  g <- gr_grafico(r, "aq_dd", por = "grupo")
+  expect_no_warning(ggplot2::ggplot_build(g))
+  novos <- names(ultimo)[ultimo == max(r$dados$ano)]
+  expect_equal(g$data$n[g$data$serie == "novo"], sum(aq$firma %in% novos))
+  expect_equal(g$data$valor[g$data$serie == "novo"], median(aq$aq_dd[aq$firma %in% novos]))
+
+  expect_error(gr_grafico(res_an, c("aq_dd", "da_jones")), "aq_dd")
+  expect_error(gr_grafico(res_an, "aq_dd", firma = 99999), "sem qualidade")
+})
+
+test_that("gr_grafico mostra o poder e a especificação dos modelos", {
+  skip_if_not_installed("ggplot2")
+  nota <- function(g) gsub("\n", " ", ggplot2::ggplot_build(g)$plot$labels$caption)
+  mods <- c("Jones", "Paulo")
+  tst <- structure(list(
+    especificacao = tibble::tibble(amostra = rep(c("Aleat\u00F3ria", "ROA: quartil superior"), each = 2),
+                                   modelo = rep(mods, 2), n_disponivel = 500,
+                                   rejeicao_positivo = c(0.05, 0.06, 0.98, 0.01),
+                                   rejeicao_negativo = c(0.024, 0.08, 0, 0.084)),
+    poder = tibble::tibble(nivel = rep(c(0.01, 0.025, 0.10), each = 2), modelo = rep(mods, 3),
+                           deteccao = c(0.1, 0.1, 0.85, 0.3, 1, 0.9)),
+    n_base = 500, parametros = list(n_amostra = 100, n_rep = 250, alfa = 0.05)), class = "gr_testes")
+  expect_equal(faixa_especificacao(tst$parametros), c(0.024, 0.08))
+  expect_match(nota(gr_grafico(tst)), "2,5% do ativo (Jones)", fixed = TRUE)
+  expect_no_match(nota(gr_grafico(tst)), "rejeitam demais")
+  mal <- tst; mal$especificacao$rejeicao_positivo[1] <- 0.15
+  expect_match(nota(gr_grafico(mal)), "infla o poder: Jones.", fixed = TRUE)
+  neg <- tst; neg$poder$nivel <- -neg$poder$nivel
+  expect_match(nota(gr_grafico(neg)), "2,5% do ativo (Jones)", fixed = TRUE)
+  fraco <- tst; fraco$poder$deteccao <- 0.2
+  expect_match(nota(gr_grafico(fraco)), "Nenhum modelo")
+
+  # Os limites da faixa contam como dentro do esperado
+  e <- gr_grafico(tst, "especificacao")
+  expect_no_warning(ggplot2::ggplot_build(e))
+  expect_equal(as.vector(table(e$data$classe)), c(2, 4, 2))
+  expect_match(nota(e), "Jones, 1 de 4; Paulo, 1 de 4", fixed = TRUE)
+  tst$poder <- tst$poder[0, ]
+  expect_error(gr_grafico(tst), "especificacao")
+
+  real <- suppressMessages(gr_testar_modelos(dados_an, modelos = c("jones", "kothari"), n_rep = 5,
+                                             niveis = 0.10, semente = 1))
+  expect_no_warning(ggplot2::ggplot_build(gr_grafico(real)))
+  expect_no_warning(ggplot2::ggplot_build(gr_grafico(real, "especificacao")))
+})

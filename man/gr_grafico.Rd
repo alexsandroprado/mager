@@ -5,6 +5,7 @@
 \alias{gr_grafico.gr_descontinuidade}
 \alias{gr_grafico.gr_resultado}
 \alias{gr_grafico.gr_dllp}
+\alias{gr_grafico.gr_testes}
 \title{Gráficos das medidas de gerenciamento de resultados}
 \usage{
 gr_grafico(x, ...)
@@ -29,10 +30,12 @@ gr_grafico(x, ...)
   interpretar = TRUE,
   ...
 )
+
+\method{gr_grafico}{gr_testes}(x, tipo = c("poder", "especificacao"), interpretar = TRUE, ...)
 }
 \arguments{
-\item{x}{Resultado de \code{\link[=gr_descontinuidade]{gr_descontinuidade()}}, \code{\link[=gr_estimar_todos]{gr_estimar_todos()}} ou
-\code{\link[=gr_dllp]{gr_dllp()}}.}
+\item{x}{Resultado de \code{\link[=gr_descontinuidade]{gr_descontinuidade()}}, \code{\link[=gr_estimar_todos]{gr_estimar_todos()}},
+\code{\link[=gr_dllp]{gr_dllp()}} ou \code{\link[=gr_testar_modelos]{gr_testar_modelos()}}.}
 
 \item{...}{Não utilizado.}
 
@@ -41,7 +44,7 @@ interpretação e a linha da média do período.}
 
 \item{variaveis}{Medidas do gráfico, até seis. O padrão é a primeira
 medida disponível entre Kothari, Jones e a PCLD discricionária. Com
-\code{por} ou \code{firma}, só uma.}
+\code{por} ou \code{firma}, só uma. \code{"aq_dd"} é a qualidade dos accruals.}
 
 \item{por}{Coluna que define os grupos, como \code{"setor"}.}
 
@@ -49,14 +52,18 @@ medida disponível entre Kothari, Jones e a PCLD discricionária. Com
 
 \item{absoluto}{Se \code{TRUE} (padrão), usa a média do valor absoluto; se
 \code{FALSE}, a média com sinal. Não se aplica a \code{firma}.}
+
+\item{tipo}{Com \code{\link[=gr_testar_modelos]{gr_testar_modelos()}}, \code{"poder"} (padrão) ou
+\code{"especificacao"}.}
 }
 \value{
 Objeto \code{ggplot}.
 }
 \description{
 Faz, com o pacote ggplot2, o histograma do teste de descontinuidade, a
-evolução das medidas por ano ou a sua comparação entre grupos e o perfil
-de uma firma em relação ao seu setor.
+evolução das medidas por ano ou a sua comparação entre grupos, o perfil
+de uma firma em relação ao seu setor, a qualidade dos accruals e os
+testes de especificação e de poder dos modelos.
 }
 \details{
 O gráfico depende do objeto e dos argumentos:
@@ -68,7 +75,13 @@ ano;
 \item com \code{por}, a mesma média por ano em cada grupo ou, com mais de seis
 grupos (caso dos setores), a média de todo o período, em ordem;
 \item com \code{firma}, a medida da firma em cada ano, com sinal, sobre a
-barra que vai do primeiro ao terceiro quartil do seu setor no ano.
+barra que vai do primeiro ao terceiro quartil do seu setor no ano;
+\item com a medida \code{"aq_dd"}, a qualidade dos accruals (tabela \code{aq} do
+resultado), que tem um só valor por firma: o histograma das firmas, com
+a posição de \code{firma}, se informada, ou a mediana e os quartis de cada
+grupo de \code{por} (o do último ano da firma);
+\item com \code{\link[=gr_testar_modelos]{gr_testar_modelos()}}, a curva de poder ou, com
+\code{tipo = "especificacao"}, as taxas de rejeição sem manipulação.
 }
 
 O padrão é o valor absoluto porque a média com sinal dos resíduos é zero
@@ -96,6 +109,18 @@ reduz.
 \item \strong{Perfil da firma}: o número de anos fora da barra, isto é, abaixo do
 primeiro ou acima do terceiro quartil do setor. Metade das firmas do
 setor está sempre fora: a posição é relativa, e não um teste.
+\item \strong{Qualidade dos accruals}: é um desvio-padrão, e valores maiores
+indicam pior qualidade. A nota converte a mediana para porcentagem do
+ativo médio e, com \code{firma}, informa a parcela das firmas com qualidade
+melhor que a dela.
+\item \strong{Poder}: a referência usual de 80\% de detecção e o nível do teste
+(\code{alfa}), que é a taxa esperada sem manipulação. A comparação só vale
+entre modelos bem especificados: um modelo que rejeita demais sem
+manipulação também parece mais poderoso.
+\item \strong{Especificação}: a faixa em que a taxa de rejeição de um modelo bem
+especificado fica em 95\% dos casos, pela distribuição binomial com
+\code{n_rep} amostras (de 2,4\% a 8\% com 250 amostras a 5\%). Acima dela, o
+modelo acusa gerenciamento onde não há; abaixo, rejeita de menos.
 }
 
 Não há na literatura um valor dos accruals discricionários a partir do
@@ -109,5 +134,6 @@ res <- gr_estimar_todos(gr_dados_exemplo(n_firmas = 60))
 gr_grafico(gr_descontinuidade(res))
 gr_grafico(res, "da_kothari", por = "setor")
 gr_grafico(res, "da_kothari", firma = 1)
+gr_grafico(res, "aq_dd", firma = 1)
 \dontshow{\}) # examplesIf}
 }
