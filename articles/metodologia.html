@@ -1944,16 +1944,22 @@ companhias, de modo que não permite, por si só, atribuir a diferença ao
 grupo.</p>
 <p>Os gráficos das medidas são obtidos com <code><a href="../reference/gr_grafico.html">gr_grafico()</a></code>: o
 histograma do teste de descontinuidade, a evolução anual, a comparação
-entre grupos e o perfil de uma companhia em relação aos quartis do seu
-setor. Cada gráfico traz uma nota com os parâmetros de interpretação:
-(i) no teste de descontinuidade, os valores críticos (z de 1,64 a 5% e
-de 2,33 a 1%, em módulo) e a conclusão; (ii) nas médias do valor
-absoluto, a conversão para porcentagem do deflator e a média do período;
-e (iii) no perfil da companhia, a direção do efeito da medida sobre o
-lucro e o número de anos fora dos quartis do setor. Ressalta-se que não
-há um valor dos <em>accruals</em> discricionários a partir do qual se
-conclua que houve gerenciamento, razão pela qual a leitura é sempre
-comparativa.</p>
+entre grupos, o perfil de uma companhia em relação aos quartis do seu
+setor, a qualidade dos <em>accruals</em> por companhia ou grupo
+(<code>"aq_dd"</code>) e os testes de especificação e de poder da seção
+8. Cada gráfico traz uma nota com os parâmetros de interpretação: (i) no
+teste de descontinuidade, os valores críticos (z de 1,64 a 5% e de 2,33
+a 1%, em módulo) e a conclusão; (ii) nas médias do valor absoluto, a
+conversão para porcentagem do deflator e a média do período; (iii) no
+perfil da companhia, a direção do efeito da medida sobre o lucro e o
+número de anos fora dos quartis do setor; (iv) na qualidade dos
+<em>accruals</em>, a mediana das companhias e a posição da companhia
+escolhida; e (v) nos testes dos modelos, a referência usual de 80% de
+detecção e a faixa em que a taxa de rejeição de um modelo bem
+especificado fica em 95% dos casos, obtida pela distribuição binomial
+(de 2,4% a 8,0% com 250 amostras a 5%). Ressalta-se que não há um valor
+dos <em>accruals</em> discricionários a partir do qual se conclua que
+houve gerenciamento, razão pela qual a leitura é sempre comparativa.</p>
 </div>
 </div>
 <div class="section level2">
@@ -2031,7 +2037,8 @@ um modelo como teste de robustez.</p>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gr_descontinuidade.html">gr_descontinuidade</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>             <span class="co"># salto em torno de zero (seção 10)</span></span>
 <span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gr_descritiva.html">gr_descritiva</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>                       <span class="co"># descritivas e correlações</span></span>
-<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"da_kothari"</span>, por <span class="op">=</span> <span class="st">"setor"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"da_kothari"</span>, por <span class="op">=</span> <span class="st">"setor"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gr_grafico.html">gr_grafico</a></span><span class="op">(</span><span class="va">tst</span><span class="op">)</span>                          <span class="co"># poder dos modelos</span></span></code></pre></div>
 <p>Como a CVM continua atualizando os arquivos depois de publicados, com
 entregas tardias e reapresentações (as DFPs dos últimos cinco anos são
 regravadas toda semana), a mesma chamada, feita em datas diferentes,

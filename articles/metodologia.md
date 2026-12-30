@@ -1218,15 +1218,22 @@ atribuir a diferença ao grupo.
 Os gráficos das medidas são obtidos com
 [`gr_grafico()`](https://alexsandroprado.site/mager/reference/gr_grafico.md):
 o histograma do teste de descontinuidade, a evolução anual, a comparação
-entre grupos e o perfil de uma companhia em relação aos quartis do seu
-setor. Cada gráfico traz uma nota com os parâmetros de interpretação:
-(i) no teste de descontinuidade, os valores críticos (z de 1,64 a 5% e
-de 2,33 a 1%, em módulo) e a conclusão; (ii) nas médias do valor
-absoluto, a conversão para porcentagem do deflator e a média do período;
-e (iii) no perfil da companhia, a direção do efeito da medida sobre o
-lucro e o número de anos fora dos quartis do setor. Ressalta-se que não
-há um valor dos *accruals* discricionários a partir do qual se conclua
-que houve gerenciamento, razão pela qual a leitura é sempre comparativa.
+entre grupos, o perfil de uma companhia em relação aos quartis do seu
+setor, a qualidade dos *accruals* por companhia ou grupo (`"aq_dd"`) e
+os testes de especificação e de poder da seção 8. Cada gráfico traz uma
+nota com os parâmetros de interpretação: (i) no teste de
+descontinuidade, os valores críticos (z de 1,64 a 5% e de 2,33 a 1%, em
+módulo) e a conclusão; (ii) nas médias do valor absoluto, a conversão
+para porcentagem do deflator e a média do período; (iii) no perfil da
+companhia, a direção do efeito da medida sobre o lucro e o número de
+anos fora dos quartis do setor; (iv) na qualidade dos *accruals*, a
+mediana das companhias e a posição da companhia escolhida; e (v) nos
+testes dos modelos, a referência usual de 80% de detecção e a faixa em
+que a taxa de rejeição de um modelo bem especificado fica em 95% dos
+casos, obtida pela distribuição binomial (de 2,4% a 8,0% com 250
+amostras a 5%). Ressalta-se que não há um valor dos *accruals*
+discricionários a partir do qual se conclua que houve gerenciamento,
+razão pela qual a leitura é sempre comparativa.
 
 ## 11 LIMITAÇÕES
 
@@ -1304,6 +1311,7 @@ d <- gr_descontinuidade(res)             # salto em torno de zero (seção 10)
 gr_grafico(d)
 gr_descritiva(res)                       # descritivas e correlações
 gr_grafico(res, "da_kothari", por = "setor")
+gr_grafico(tst)                          # poder dos modelos
 ```
 
 Como a CVM continua atualizando os arquivos depois de publicados, com

@@ -6,10 +6,12 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Gráficos das medidas de gerenciamento de resultados — gr_grafico"><meta name="description" content="Faz, com o pacote ggplot2, o histograma do teste de descontinuidade, a
-evolução das medidas por ano ou a sua comparação entre grupos e o perfil
-de uma firma em relação ao seu setor."><meta property="og:description" content="Faz, com o pacote ggplot2, o histograma do teste de descontinuidade, a
-evolução das medidas por ano ou a sua comparação entre grupos e o perfil
-de uma firma em relação ao seu setor."><meta property="og:image" content="https://alexsandroprado.site/mager/logo.png"></head><body>
+evolução das medidas por ano ou a sua comparação entre grupos, o perfil
+de uma firma em relação ao seu setor, a qualidade dos accruals e os
+testes de especificação e de poder dos modelos."><meta property="og:description" content="Faz, com o pacote ggplot2, o histograma do teste de descontinuidade, a
+evolução das medidas por ano ou a sua comparação entre grupos, o perfil
+de uma firma em relação ao seu setor, a qualidade dos accruals e os
+testes de especificação e de poder dos modelos."><meta property="og:image" content="https://alexsandroprado.site/mager/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Avance para o conteúdo</a>
 
 
@@ -48,8 +50,9 @@ de uma firma em relação ao seu setor."><meta property="og:image" content="http
 
     <div class="ref-description section level2">
     <p>Faz, com o pacote ggplot2, o histograma do teste de descontinuidade, a
-evolução das medidas por ano ou a sua comparação entre grupos e o perfil
-de uma firma em relação ao seu setor.</p>
+evolução das medidas por ano ou a sua comparação entre grupos, o perfil
+de uma firma em relação ao seu setor, a qualidade dos accruals e os
+testes de especificação e de poder dos modelos.</p>
     </div>
 
     <div class="section level2">
@@ -78,7 +81,10 @@ de uma firma em relação ao seu setor.</p>
 <span>  absoluto <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  interpretar <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># método S3 para a classe 'gr_testes'</span></span>
+<span><span class="fu">gr_grafico</span><span class="op">(</span><span class="va">x</span>, tipo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"poder"</span>, <span class="st">"especificacao"</span><span class="op">)</span>, interpretar <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -86,8 +92,8 @@ de uma firma em relação ao seu setor.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>Resultado de <code><a href="gr_descontinuidade.html">gr_descontinuidade()</a></code>, <code><a href="gr_estimar_todos.html">gr_estimar_todos()</a></code> ou
-<code><a href="gr_dllp.html">gr_dllp()</a></code>.</p></dd>
+<dd><p>Resultado de <code><a href="gr_descontinuidade.html">gr_descontinuidade()</a></code>, <code><a href="gr_estimar_todos.html">gr_estimar_todos()</a></code>,
+<code><a href="gr_dllp.html">gr_dllp()</a></code> ou <code><a href="gr_testar_modelos.html">gr_testar_modelos()</a></code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -102,7 +108,7 @@ interpretação e a linha da média do período.</p></dd>
 <dt id="arg-variaveis">variaveis<a class="anchor" aria-label="anchor" href="#arg-variaveis"></a></dt>
 <dd><p>Medidas do gráfico, até seis. O padrão é a primeira
 medida disponível entre Kothari, Jones e a PCLD discricionária. Com
-<code>por</code> ou <code>firma</code>, só uma.</p></dd>
+<code>por</code> ou <code>firma</code>, só uma. <code>"aq_dd"</code> é a qualidade dos accruals.</p></dd>
 
 
 <dt id="arg-por">por<a class="anchor" aria-label="anchor" href="#arg-por"></a></dt>
@@ -116,6 +122,11 @@ medida disponível entre Kothari, Jones e a PCLD discricionária. Com
 <dt id="arg-absoluto">absoluto<a class="anchor" aria-label="anchor" href="#arg-absoluto"></a></dt>
 <dd><p>Se <code>TRUE</code> (padrão), usa a média do valor absoluto; se
 <code>FALSE</code>, a média com sinal. Não se aplica a <code>firma</code>.</p></dd>
+
+
+<dt id="arg-tipo">tipo<a class="anchor" aria-label="anchor" href="#arg-tipo"></a></dt>
+<dd><p>Com <code><a href="gr_testar_modelos.html">gr_testar_modelos()</a></code>, <code>"poder"</code> (padrão) ou
+<code>"especificacao"</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -131,7 +142,13 @@ ano;</p></li>
 <li><p>com <code>por</code>, a mesma média por ano em cada grupo ou, com mais de seis
 grupos (caso dos setores), a média de todo o período, em ordem;</p></li>
 <li><p>com <code>firma</code>, a medida da firma em cada ano, com sinal, sobre a
-barra que vai do primeiro ao terceiro quartil do seu setor no ano.</p></li>
+barra que vai do primeiro ao terceiro quartil do seu setor no ano;</p></li>
+<li><p>com a medida <code>"aq_dd"</code>, a qualidade dos accruals (tabela <code>aq</code> do
+resultado), que tem um só valor por firma: o histograma das firmas, com
+a posição de <code>firma</code>, se informada, ou a mediana e os quartis de cada
+grupo de <code>por</code> (o do último ano da firma);</p></li>
+<li><p>com <code><a href="gr_testar_modelos.html">gr_testar_modelos()</a></code>, a curva de poder ou, com
+<code>tipo = "especificacao"</code>, as taxas de rejeição sem manipulação.</p></li>
 </ul><p>O padrão é o valor absoluto porque a média com sinal dos resíduos é zero
 em cada grupo de estimação, por construção (veja <code><a href="gr_descritiva.html">gr_descritiva()</a></code>, que
 também dá os números de cada gráfico).</p>
@@ -156,6 +173,18 @@ reduz.</p></li>
 <li><p><strong>Perfil da firma</strong>: o número de anos fora da barra, isto é, abaixo do
 primeiro ou acima do terceiro quartil do setor. Metade das firmas do
 setor está sempre fora: a posição é relativa, e não um teste.</p></li>
+<li><p><strong>Qualidade dos accruals</strong>: é um desvio-padrão, e valores maiores
+indicam pior qualidade. A nota converte a mediana para porcentagem do
+ativo médio e, com <code>firma</code>, informa a parcela das firmas com qualidade
+melhor que a dela.</p></li>
+<li><p><strong>Poder</strong>: a referência usual de 80% de detecção e o nível do teste
+(<code>alfa</code>), que é a taxa esperada sem manipulação. A comparação só vale
+entre modelos bem especificados: um modelo que rejeita demais sem
+manipulação também parece mais poderoso.</p></li>
+<li><p><strong>Especificação</strong>: a faixa em que a taxa de rejeição de um modelo bem
+especificado fica em 95% dos casos, pela distribuição binomial com
+<code>n_rep</code> amostras (de 2,4% a 8% com 250 amostras a 5%). Acima dela, o
+modelo acusa gerenciamento onde não há; abaixo, rejeita de menos.</p></li>
 </ul><p>Não há na literatura um valor dos accruals discricionários a partir do
 qual se conclua que houve gerenciamento. Por isso, as notas comparam com
 o setor, o período ou a média, e não classificam as firmas.</p>
@@ -171,6 +200,8 @@ o setor, o período ou a média, e não classificam as firmas.</p>
 <span class="r-plt img"><img src="gr_grafico-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">gr_grafico</span><span class="op">(</span><span class="va">res</span>, <span class="st">"da_kothari"</span>, firma <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="gr_grafico-3.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu">gr_grafico</span><span class="op">(</span><span class="va">res</span>, <span class="st">"aq_dd"</span>, firma <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="gr_grafico-4.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Índice"><h2>Nesta página</h2>

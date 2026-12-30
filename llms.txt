@@ -132,6 +132,12 @@ gr_grafico(d)                                          # histograma
 gr_grafico(res, c("da_jones", "da_kothari", "da_paulo"))  # evolução por ano
 gr_grafico(res, "da_kothari", por = "setor")           # comparação dos setores
 gr_grafico(res, "da_kothari", firma = 9512)            # uma firma e o seu setor
+gr_grafico(res, "aq_dd", firma = 9512)                 # qualidade dos accruals
+
+# Qual modelo usar? Especificação e poder (o teste completo leva cerca de 35 min)
+tst <- gr_testar_modelos(painel, semente = 2026)
+gr_grafico(tst)                                        # curva de poder
+gr_grafico(tst, "especificacao")                       # rejeições sem manipulação
 ```
 
 ![Histograma do lucro líquido sobre o ativo de t-1 nas companhias
