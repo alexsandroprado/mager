@@ -118,6 +118,7 @@ test_that("gr_suavizacao calcula as medidas de Leuz, Nanda e Wysocki", {
   expect_equal(res$suavizacao, sv)
   expect_error(gr_suavizacao(prep_fx, n_min_anos = 2), "n_min_anos")
   expect_error(gr_suavizacao(prep_fx, janela = 3), "janela")
+  expect_error(gr_suavizacao(prep_fx, nivel = "grupo", janela = 5), "janela")
 })
 
 test_that("as medidas agregadas de atividades reais seguem as definições", {
@@ -159,6 +160,13 @@ test_that("o teste de reversão detecta accruals inflados que revertem", {
   arq <- tempfile(fileext = ".xlsx")
   suppressMessages(gr_exportar_resultados(tr, arq))
   expect_equal(readxl::excel_sheets(arq), "teste")
+  # Aceita o resultado de gr_estimar_todos() e trata NA como sem evento
+  res <- suppressMessages(gr_estimar_todos(dados_fx))
+  res$dados$evento <- res$dados$ano == 2019L & res$dados$firma %in% unique(p$firma[p$evento])
+  expect_s3_class(gr_teste_reversao(res, "evento"), "gr_reversao")
+  pna <- p
+  pna$evento[!pna$evento] <- NA
+  expect_equal(gr_teste_reversao(pna, "evento")$teste, tr$teste)
   p$sem <- FALSE
   expect_error(gr_teste_reversao(p, "sem"), "nenhuma")
   p$texto <- "a"
@@ -194,4 +202,20 @@ test_that("os gráficos e as descritivas aceitam as novas medidas", {
   ds <- gr_descritiva(res)
   expect_true(all(c("da_kasznik", "da_pae", "da_dhks", "da_pareado", "rem_padronizado") %in%
                     ds$descritivas$variavel))
+})
+
+test_that("dados preparados sem as variáveis novas deixam os modelos com fluxo de caixa de fora", {
+  antigo <- dplyr::select(prep_fx, -dplyr::any_of(c("drec_dcr_esc", "dcfo_esc", "cfo_tm1_esc",
+                                                    "ta_tm1_esc", "dta_esc", "d_cfo_neg",
+                                                    "cfo_x_dneg")))
+  expect_message(res <- gr_estimar_todos(antigo, preparar = FALSE), "fluxo de caixa")
+  for (v in c("da_kasznik", "da_pae", "da_ball_shivakumar", "da_dhks")) {
+    expect_true(all(is.na(res$da[[v]])))
+  }
+  expect_gt(sum(!is.na(res$da$da_pareado)), 0)
+  expect_null(res$suavizacao)
+  expect_named(res$modelos, c("Jones (1991)", "Kothari et al. (2005)",
+                              "Kang-Sivaramakrishnan (IV)", "McNichols (2002)", "Paulo (2007)"))
+  expect_length(res$vcov, 5)
+  expect_output(print(res), "da_pareado")
 })

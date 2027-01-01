@@ -76,6 +76,7 @@ gr_suavizacao <- function(dados, nivel = c("firma", "grupo"), grupos = "setor", 
   }
   d <- tibble::as_tibble(dplyr::ungroup(dados))
   if (nivel == "grupo") {
+    if (!is.null(janela)) stop("`janela` s\u00F3 vale com nivel = \"firma\".", call. = FALSE)
     checar_preparado(d, grupos, "gr_suavizacao()")
     return(suavizacao_grupo(d, grupos, n_min_anos, n_min, limite))
   }

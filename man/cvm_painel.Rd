@@ -17,9 +17,9 @@ cvm_painel(
 \arguments{
 \item{anos}{Anos de DFP. O primeiro ano serve só como t-1; para cobrir o
 período T1 a T2 (inclusive no Dechow-Dichev e no McNichols, que usam o
-CFO de t+1), use \code{(T1 - 1):(T2 + 1)}. O Kang e Sivaramakrishnan, o Paulo
-e os custos de produção de Roychowdhury também exigem t-2: para
-incluí-los, use \code{(T1 - 2):(T2 + 1)}.}
+CFO de t+1), use \code{(T1 - 1):(T2 + 1)}. O Kang e Sivaramakrishnan, o
+Paulo, o Dechow et al. (2012) e os custos de produção de Roychowdhury
+também exigem t-2: para incluí-los, use \code{(T1 - 2):(T2 + 1)}.}
 
 \item{tipo}{\code{"con_ind"} (padrão), \code{"con"} ou \code{"ind"}. Ver
 \code{\link[=cvm_ler_demonstracao]{cvm_ler_demonstracao()}}.}

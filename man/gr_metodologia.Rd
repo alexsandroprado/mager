@@ -17,7 +17,9 @@ Caminho do documento (invisível).
 O pacote inclui uma vinheta com a metodologia completa: fonte e coleta dos
 dados, tratamentos aplicados, critérios de amostra, mensuração dos
 accruals, equações de todos os modelos, estimação, inferência, resultados
-de referência com os dados da CVM, limitações e referências (ABNT). O
+de referência com os dados da CVM (inclusive os testes de especificação e
+de poder), comparação com resultados publicados, análise das medidas,
+limitações e referências (ABNT). O
 texto pode servir de base para a seção de procedimentos metodológicos de
 trabalhos que utilizem o pacote.
 }

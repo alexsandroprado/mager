@@ -3,8 +3,9 @@
 #' Grava tabelas num arquivo DuckDB, para consultar depois com SQL ou dplyr
 #' sem refazer o download e a estimação. Aceita data frames e objetos de
 #' [gr_estimar_todos()] (gravados como `<nome>_dados`, `<nome>_da`,
-#' `<nome>_aq`, `<nome>_suavizacao` e `<nome>_diagnostico_ks`), de [gr_dllp()] (`<nome>_dados`),
-#' de [gr_testar_modelos()] (`<nome>_especificacao` e `<nome>_poder`) ou de
+#' `<nome>_aq`, `<nome>_suavizacao` e `<nome>_diagnostico_ks`), de
+#' [gr_dllp()] (`<nome>_dados`), de [gr_testar_modelos()]
+#' (`<nome>_especificacao` e `<nome>_poder`) ou de
 #' [gr_layout_estimar()] (as mesmas tabelas com `<nome>_empresas_` e
 #' `<nome>_bancos_dados`).
 #'
@@ -17,7 +18,7 @@
 #' @examples
 #' \donttest{
 #' if (requireNamespace("duckdb", quietly = TRUE) && requireNamespace("DBI", quietly = TRUE)) {
-#'   d <- gr_dados_exemplo()
+#'   d <- gr_dados_exemplo(n_firmas = 60)
 #'   res <- gr_estimar_todos(d)
 #'   gr_salvar_duckdb(tempfile(fileext = ".duckdb"), painel = d, resultado = res)
 #' }

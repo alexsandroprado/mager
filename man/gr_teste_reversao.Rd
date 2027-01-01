@@ -14,10 +14,11 @@ gr_teste_reversao(
 )
 }
 \arguments{
-\item{dados}{Painel preparado por \code{\link[=gr_preparar]{gr_preparar()}}, com a coluna \code{evento}.}
+\item{dados}{Painel preparado por \code{\link[=gr_preparar]{gr_preparar()}} (ou resultado de
+\code{\link[=gr_estimar_todos]{gr_estimar_todos()}}, cujo painel é \code{res$dados}), com a coluna \code{evento}.}
 
 \item{evento}{Nome da coluna (lógica ou 0/1) que indica as firmas-ano em
-que se supõe o gerenciamento.}
+que se supõe o gerenciamento. Valores ausentes contam como sem evento.}
 
 \item{reversao}{Número de anos de reversão (1 ou 2).}
 

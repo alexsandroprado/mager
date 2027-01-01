@@ -18,8 +18,9 @@ Caminho do arquivo (invisível).
 Grava tabelas num arquivo DuckDB, para consultar depois com SQL ou dplyr
 sem refazer o download e a estimação. Aceita data frames e objetos de
 \code{\link[=gr_estimar_todos]{gr_estimar_todos()}} (gravados como \verb{<nome>_dados}, \verb{<nome>_da},
-\verb{<nome>_aq}, \verb{<nome>_suavizacao} e \verb{<nome>_diagnostico_ks}), de \code{\link[=gr_dllp]{gr_dllp()}} (\verb{<nome>_dados}),
-de \code{\link[=gr_testar_modelos]{gr_testar_modelos()}} (\verb{<nome>_especificacao} e \verb{<nome>_poder}) ou de
+\verb{<nome>_aq}, \verb{<nome>_suavizacao} e \verb{<nome>_diagnostico_ks}), de
+\code{\link[=gr_dllp]{gr_dllp()}} (\verb{<nome>_dados}), de \code{\link[=gr_testar_modelos]{gr_testar_modelos()}}
+(\verb{<nome>_especificacao} e \verb{<nome>_poder}) ou de
 \code{\link[=gr_layout_estimar]{gr_layout_estimar()}} (as mesmas tabelas com \verb{<nome>_empresas_} e
 \verb{<nome>_bancos_dados}).
 }
@@ -29,7 +30,7 @@ Requer os pacotes \code{duckdb} e \code{DBI}.
 \examples{
 \donttest{
 if (requireNamespace("duckdb", quietly = TRUE) && requireNamespace("DBI", quietly = TRUE)) {
-  d <- gr_dados_exemplo()
+  d <- gr_dados_exemplo(n_firmas = 60)
   res <- gr_estimar_todos(d)
   gr_salvar_duckdb(tempfile(fileext = ".duckdb"), painel = d, resultado = res)
 }

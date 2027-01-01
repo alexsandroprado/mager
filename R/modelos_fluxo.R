@@ -67,9 +67,12 @@ gr_kasznik <- function(dados, grupos = c("setor", "ano"), n_min = 10, intercepto
 #'
 #' Como os accruals totais são o lucro menos o CFO, controlar o CFO de t
 #' reduz o viés das amostras com fluxo de caixa extremo, que os modelos da
-#' família Jones tendem a classificar como gerenciadoras (ver a seção de
-#' testes da vinheta). Os valores de t-1 também são divididos pelo ativo de
-#' t-1, como em Pae (2005).
+#' família Jones tendem a classificar como gerenciadoras. Em contrapartida,
+#' como a variação do lucro permanece nos resíduos, as amostras de ROA
+#' extremo passam a ser classificadas como gerenciadoras, o que também
+#' ocorre nos modelos de Kasznik (1999) e de Ball e Shivakumar (2006); ver os
+#' testes de especificação da vinheta e [gr_testar_modelos()]. Os valores de
+#' t-1 também são divididos pelo ativo de t-1, como em Pae (2005).
 #'
 #' @inheritParams gr_jones
 #' @return Tibble com `firma`, `ano`, `setor` e `da_pae`.
@@ -193,9 +196,10 @@ gr_dechow_reversao <- function(dados, grupos = c("setor", "ano"), n_min = 10, in
 #' são agrupados por firma (HC1), e os p-valores usam a distribuição t com
 #' G - 1 graus de liberdade, em que G é o número de firmas.
 #'
-#' @param dados Painel preparado por [gr_preparar()], com a coluna `evento`.
+#' @param dados Painel preparado por [gr_preparar()] (ou resultado de
+#'   [gr_estimar_todos()], cujo painel é `res$dados`), com a coluna `evento`.
 #' @param evento Nome da coluna (lógica ou 0/1) que indica as firmas-ano em
-#'   que se supõe o gerenciamento.
+#'   que se supõe o gerenciamento. Valores ausentes contam como sem evento.
 #' @param reversao Número de anos de reversão (1 ou 2).
 #' @param controles Regressores: `"jones"` (padrão), `"jones_modificado"`
 #'   (variação da receita menos a das contas a receber), `"kothari"` (Jones
@@ -226,6 +230,7 @@ gr_teste_reversao <- function(dados, evento, reversao = 2,
                               efeitos = c("setor", "ano"), alternativa = c("maior", "menor")) {
   controles <- match.arg(controles)
   alternativa <- match.arg(alternativa)
+  if (inherits(dados, "gr_resultado")) dados <- dados$dados
   if (!is.character(evento) || length(evento) != 1) {
     stop("gr_teste_reversao(): informe em `evento` o nome de uma coluna.", call. = FALSE)
   }
