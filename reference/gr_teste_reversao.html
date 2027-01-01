@@ -78,12 +78,13 @@ seguintes, e testa \(b - (c + d) = 0\).</p>
 
 
 <dl><dt id="arg-dados">dados<a class="anchor" aria-label="anchor" href="#arg-dados"></a></dt>
-<dd><p>Painel preparado por <code><a href="gr_preparar.html">gr_preparar()</a></code>, com a coluna <code>evento</code>.</p></dd>
+<dd><p>Painel preparado por <code><a href="gr_preparar.html">gr_preparar()</a></code> (ou resultado de
+<code><a href="gr_estimar_todos.html">gr_estimar_todos()</a></code>, cujo painel é <code>res$dados</code>), com a coluna <code>evento</code>.</p></dd>
 
 
 <dt id="arg-evento">evento<a class="anchor" aria-label="anchor" href="#arg-evento"></a></dt>
 <dd><p>Nome da coluna (lógica ou 0/1) que indica as firmas-ano em
-que se supõe o gerenciamento.</p></dd>
+que se supõe o gerenciamento. Valores ausentes contam como sem evento.</p></dd>
 
 
 <dt id="arg-reversao">reversao<a class="anchor" aria-label="anchor" href="#arg-reversao"></a></dt>

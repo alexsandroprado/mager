@@ -26,13 +26,15 @@ gr_teste_reversao(
 - dados:
 
   Painel preparado por
-  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md),
-  com a coluna `evento`.
+  [`gr_preparar()`](https://alexsandroprado.site/mager/reference/gr_preparar.md)
+  (ou resultado de
+  [`gr_estimar_todos()`](https://alexsandroprado.site/mager/reference/gr_estimar_todos.md),
+  cujo painel é `res$dados`), com a coluna `evento`.
 
 - evento:
 
   Nome da coluna (lógica ou 0/1) que indica as firmas-ano em que se
-  supõe o gerenciamento.
+  supõe o gerenciamento. Valores ausentes contam como sem evento.
 
 - reversao:
 

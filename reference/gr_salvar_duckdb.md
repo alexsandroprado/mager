@@ -41,11 +41,11 @@ Requer os pacotes `duckdb` e `DBI`.
 ``` r
 # \donttest{
 if (requireNamespace("duckdb", quietly = TRUE) && requireNamespace("DBI", quietly = TRUE)) {
-  d <- gr_dados_exemplo()
+  d <- gr_dados_exemplo(n_firmas = 60)
   res <- gr_estimar_todos(d)
   gr_salvar_duckdb(tempfile(fileext = ".duckdb"), painel = d, resultado = res)
 }
-#> Kang-Sivaramakrishnan: 0 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor >= 10 e Cragg-Donald >= 7.03).
-#> Tabelas gravadas em /tmp/RtmpCZrktl/file189c7396ec3a.duckdb: painel, resultado_dados, resultado_da, resultado_aq, resultado_suavizacao, resultado_diagnostico_ks
+#> Kang-Sivaramakrishnan: 5 de 36 grupos descartados por instrumento fraco (critério: F de cada regressor >= 10 e Cragg-Donald >= 7.03).
+#> Tabelas gravadas em /tmp/Rtmp5qtRdG/file18b762cb4adf.duckdb: painel, resultado_dados, resultado_da, resultado_aq, resultado_suavizacao, resultado_diagnostico_ks
 # }
 ```

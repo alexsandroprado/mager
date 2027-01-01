@@ -220,25 +220,26 @@ discretionary accrual measures. <em>Journal of Accounting and Economics</em>,
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># Poucas repetições, só para ilustrar; numa pesquisa, use o padrão</span></span></span>
 <span class="r-in"><span><span class="co"># (n_rep = 250) ou mais</span></span></span>
-<span class="r-in"><span><span class="va">tst</span> <span class="op">&lt;-</span> <span class="fu">gr_testar_modelos</span><span class="op">(</span><span class="fu"><a href="gr_dados_exemplo.html">gr_dados_exemplo</a></span><span class="op">(</span><span class="op">)</span>, modelos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"jones_modificado"</span>, <span class="st">"kothari"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span><span class="va">tst</span> <span class="op">&lt;-</span> <span class="fu">gr_testar_modelos</span><span class="op">(</span><span class="fu"><a href="gr_dados_exemplo.html">gr_dados_exemplo</a></span><span class="op">(</span>n_firmas <span class="op">=</span> <span class="fl">80</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                         modelos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"jones_modificado"</span>, <span class="st">"kothari"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         n_rep <span class="op">=</span> <span class="fl">10</span>, niveis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.10</span><span class="op">)</span>, semente <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Poder: manipulação de 2% do ativo (10 amostras)...</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Poder: manipulação de 10% do ativo (10 amostras)...</span>
 <span class="r-in"><span><span class="va">tst</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Testes de especificação e de poder dos modelos de accruals</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 amostras de 100 firmas-ano; base comum: 1200 firmas-ano; teste t unicaudal a 5 %</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 amostras de 100 firmas-ano; base comum: 800 firmas-ano; teste t unicaudal a 5 %</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Especificação: % de amostras sem manipulação que rejeitam DA = 0 (DA &gt; 0 / DA &lt; 0); o esperado é cerca de 5 %.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               Jones Modificado Kothari (ROA t)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Aleatória                     30% / 0%         10% / 0%       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ROA: quartil inferior         0% / 100%        0% / 0%        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ROA: quartil superior         100% / 0%        0% / 0%        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Crescimento: quartil inferior 0% / 0%          0% / 0%        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Crescimento: quartil superior 70% / 0%         10% / 10%      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CFO: quartil inferior         100% / 0%        100% / 0%      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> CFO: quartil superior         0% / 10%         0% / 100%      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Tamanho: quartil inferior     20% / 0%         10% / 0%       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Tamanho: quartil superior     30% / 0%         0% / 10%       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ROA: quartil inferior         0% / 100%        0% / 30%       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ROA: quartil superior         100% / 0%        0% / 10%       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Crescimento: quartil inferior 0% / 20%         0% / 0%        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Crescimento: quartil superior 100% / 0%        0% / 0%        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CFO: quartil inferior         90% / 0%         100% / 0%      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> CFO: quartil superior         0% / 30%         0% / 100%      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Tamanho: quartil inferior     0% / 10%         0% / 10%       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Tamanho: quartil superior     20% / 0%         0% / 0%        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Poder: % de amostras em que a manipulação induzida é detectada.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              Jones Modificado Kothari (ROA t)</span>

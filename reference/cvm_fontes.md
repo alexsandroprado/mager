@@ -70,7 +70,7 @@ cvm_fontes(pasta = tempdir())
 #> # A tibble: 1 × 6
 #>   arquivo        ano tamanho_bytes md5   baixado_em          conferido_em       
 #>   <chr>        <int>         <dbl> <chr> <dttm>              <dttm>             
-#> 1 cad_cia_abe…    NA       1497332 6b32… 2026-12-30 13:59:31 2026-12-30 13:59:31
+#> 1 cad_cia_abe…    NA       1497326 a55a… 2027-01-01 15:33:50 2027-01-01 15:33:50
 if (FALSE) { # \dontrun{
 painel <- cvm_painel(2014:2025)
 cvm_fontes(painel)

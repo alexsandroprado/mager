@@ -25,9 +25,9 @@ cvm_painel(
 
   Anos de DFP. O primeiro ano serve só como t-1; para cobrir o período
   T1 a T2 (inclusive no Dechow-Dichev e no McNichols, que usam o CFO de
-  t+1), use `(T1 - 1):(T2 + 1)`. O Kang e Sivaramakrishnan, o Paulo e os
-  custos de produção de Roychowdhury também exigem t-2: para incluí-los,
-  use `(T1 - 2):(T2 + 1)`.
+  t+1), use `(T1 - 1):(T2 + 1)`. O Kang e Sivaramakrishnan, o Paulo, o
+  Dechow et al. (2012) e os custos de produção de Roychowdhury também
+  exigem t-2: para incluí-los, use `(T1 - 2):(T2 + 1)`.
 
 - tipo:
 

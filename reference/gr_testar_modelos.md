@@ -180,25 +180,26 @@ taxas de rejeição.
 # \donttest{
 # Poucas repetições, só para ilustrar; numa pesquisa, use o padrão
 # (n_rep = 250) ou mais
-tst <- gr_testar_modelos(gr_dados_exemplo(), modelos = c("jones_modificado", "kothari"),
+tst <- gr_testar_modelos(gr_dados_exemplo(n_firmas = 80),
+                         modelos = c("jones_modificado", "kothari"),
                          n_rep = 10, niveis = c(0.02, 0.10), semente = 1)
 #> Poder: manipulação de 2% do ativo (10 amostras)...
 #> Poder: manipulação de 10% do ativo (10 amostras)...
 tst
 #> Testes de especificação e de poder dos modelos de accruals
-#> 10 amostras de 100 firmas-ano; base comum: 1200 firmas-ano; teste t unicaudal a 5 %
+#> 10 amostras de 100 firmas-ano; base comum: 800 firmas-ano; teste t unicaudal a 5 %
 #> 
 #> Especificação: % de amostras sem manipulação que rejeitam DA = 0 (DA > 0 / DA < 0); o esperado é cerca de 5 %.
 #>                               Jones Modificado Kothari (ROA t)
 #> Aleatória                     30% / 0%         10% / 0%       
-#> ROA: quartil inferior         0% / 100%        0% / 0%        
-#> ROA: quartil superior         100% / 0%        0% / 0%        
-#> Crescimento: quartil inferior 0% / 0%          0% / 0%        
-#> Crescimento: quartil superior 70% / 0%         10% / 10%      
-#> CFO: quartil inferior         100% / 0%        100% / 0%      
-#> CFO: quartil superior         0% / 10%         0% / 100%      
-#> Tamanho: quartil inferior     20% / 0%         10% / 0%       
-#> Tamanho: quartil superior     30% / 0%         0% / 10%       
+#> ROA: quartil inferior         0% / 100%        0% / 30%       
+#> ROA: quartil superior         100% / 0%        0% / 10%       
+#> Crescimento: quartil inferior 0% / 20%         0% / 0%        
+#> Crescimento: quartil superior 100% / 0%        0% / 0%        
+#> CFO: quartil inferior         90% / 0%         100% / 0%      
+#> CFO: quartil superior         0% / 30%         0% / 100%      
+#> Tamanho: quartil inferior     0% / 10%         0% / 10%       
+#> Tamanho: quartil superior     20% / 0%         0% / 0%        
 #> 
 #> Poder: % de amostras em que a manipulação induzida é detectada.
 #>              Jones Modificado Kothari (ROA t)

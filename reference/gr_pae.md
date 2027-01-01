@@ -49,9 +49,14 @@ accruals de t-1 pouco acrescentam.
 
 Como os accruals totais são o lucro menos o CFO, controlar o CFO de t
 reduz o viés das amostras com fluxo de caixa extremo, que os modelos da
-família Jones tendem a classificar como gerenciadoras (ver a seção de
-testes da vinheta). Os valores de t-1 também são divididos pelo ativo de
-t-1, como em Pae (2005).
+família Jones tendem a classificar como gerenciadoras. Em contrapartida,
+como a variação do lucro permanece nos resíduos, as amostras de ROA
+extremo passam a ser classificadas como gerenciadoras, o que também
+ocorre nos modelos de Kasznik (1999) e de Ball e Shivakumar (2006); ver
+os testes de especificação da vinheta e
+[`gr_testar_modelos()`](https://alexsandroprado.site/mager/reference/gr_testar_modelos.md).
+Os valores de t-1 também são divididos pelo ativo de t-1, como em Pae
+(2005).
 
 ## Referências
 
